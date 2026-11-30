@@ -1,1 +1,1 @@
-La web es la SPA Vite. Las pantallas viven en `app/` y el arranque en `src/`. Los datos remotos salen de la API con TanStack Query. No hay runtime Next en este paquete.
+La web es la SPA Vite con React Router. El código de aplicación vive en `src/`: pantallas en `pages/member/` y `pages/staff/`, rutas en `router.tsx`, componentes en `components/`, utilidades/hooks en `lib/` y `hooks/`, estilos globales en `styles/`, y arranque en `main.tsx`. Los datos remotos salen de la API con TanStack Query. El alias `@/` apunta a `src/`. No hay runtime Next en este paquete.

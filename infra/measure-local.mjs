@@ -3,7 +3,7 @@ import { gzipSync } from "node:zlib";
 import { readdirSync } from "node:fs";
 import { join } from "node:path";
 
-process.loadEnvFile("infra/local.env");
+process.loadEnvFile(".env");
 const origin = process.env.PUBLIC_ORIGIN;
 if (!origin || !["localhost", "127.0.0.1"].includes(new URL(origin).hostname))
   throw new Error("Measure restricted to the local composition");

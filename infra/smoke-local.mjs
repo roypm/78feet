@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-process.loadEnvFile("infra/local.env");
+process.loadEnvFile(".env");
 const env = process.env;
 const origin = env.PUBLIC_ORIGIN;
 if (

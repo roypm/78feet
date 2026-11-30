@@ -54,7 +54,7 @@ services:
     command: ['pnpm', '--filter', '@78feet/api', 'start']
     restart: unless-stopped
     depends_on:
-      migrate: {condition: service_completed_successfully}
+      seed: {condition: service_completed_successfully}
     healthcheck:
       test: ['CMD', 'node', '-e', 'fetch("http://127.0.0.1:3001/api/v1/ready").then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))']
       interval: 5s
@@ -97,7 +97,6 @@ services:
           path: pnpm-lock.yaml
   seed:
     <<: *app
-    profiles: [tools]
     environment:
       <<: *database-env
       ADMIN_LOGIN_ID: ${ADMIN_LOGIN_ID}

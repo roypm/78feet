@@ -8,7 +8,7 @@ const api = process.env.API_INTERNAL_URL ?? "http://127.0.0.1:3001";
 
 export default defineConfig({
   plugins: [react()],
-  resolve: { alias: { "@": root } },
+  resolve: { alias: { "@": path.join(root, "src") } },
   server: {
     host: "0.0.0.0",
     port: 3000,

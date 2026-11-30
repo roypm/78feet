@@ -2,8 +2,8 @@ import type { ReactNode } from "react";
 import { useQuery, type UseQueryResult } from "@tanstack/react-query";
 import { ApiError } from "@78feet/api-client";
 import { ErrorState } from "@/components/common/feedback/error-state";
-import MemberNotFound from "@/app/(member)/not-found";
-import StaffNotFound from "@/app/staff/not-found";
+import MemberNotFound from "@/pages/member/not-found-page";
+import StaffNotFound from "@/pages/staff/not-found-page";
 import { useAccount } from "@/lib/spa/session";
 
 type Account = NonNullable<ReturnType<typeof useAccount>>;

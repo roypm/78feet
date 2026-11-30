@@ -83,17 +83,17 @@ Hasta entonces: trabajo local con Docker, commits cuando se pida, ramas cortas s
 
 ## Refactor previo a Expo — secuencia vigente
 
-R0 y R1 cerradas como inventario/decisiones, con fallos previos registrados; no acreditan implementación del destino. [Plan y aceptación](../PLAN-REFACTOR.md), [evidencia R0](refactor-r0-r1/referencia.md), [identidad y contrato R1](trd.md#21-identidad-better-auth-decisión-validada-r1-implementación-r3r4).
+R0 y R1 cerradas como inventario/decisiones, con fallos previos registrados; no acreditan implementación del destino. [Plan y aceptación](historial/PLAN-REFACTOR.md), [evidencia R0](refactor-r0-r1/referencia.md), [identidad y contrato R1](trd.md#21-identidad-better-auth-decisión-validada-r1-implementación-r3r4).
 
 | Fase | Estado | Entrega y aceptación |
 |---|---|---|
 | R0 | cerrada | Inventario API/RSC/pantallas, fixtures, escenarios y checks con fallos/omitidos explícitos |
 | R1 | cerrada | Identidad de dos ámbitos comprobada, sesiones/transporte/paquetes/contrato definidos y docs coordinados |
-| R2 | completada (PLAN-REFACTOR §11) | Compose + Postgres fijado + health/readiness + variables y DB aislada; clon limpio arranca sin Neon ni secretos remotos; README reproducible |
-| R3 | completada (persistencia destino; evidencias en PLAN-REFACTOR §14) | Drizzle, tablas auth por ámbito, 16 entidades, índices SQL, seed determinista; migrar DB vacía, rollback y concurrencia pasan en Postgres aislado |
-| R4 | completada (PLAN-REFACTOR §17 y evidencia R4) | Fastify/auth/lecturas RSC/worker; matriz por método y rol, rutas email bloqueadas, reset/baja revocan, cero Next, OpenAPI/cliente reproducibles |
-| R5 | completada (PLAN-REFACTOR §18) | SPA Vite: acceso/shell/perfil, socio, operación diaria, socios/pagos y configuración/plantilla/biblioteca, con lecturas, mutaciones, invalidación y permisos |
-| R6 | completada (PLAN-REFACTOR §19) | Web recuperada, smoke por rol, mediciones del stack vigente, checks verdes y una sola implementación sin Next/Prisma/Neon/Vercel |
+| R2 | completada (plan archivado §11) | Compose + Postgres fijado + health/readiness + variables y DB aislada; clon limpio arranca sin Neon ni secretos remotos; README reproducible |
+| R3 | completada (persistencia destino; evidencias en plan archivado §14) | Drizzle, tablas auth por ámbito, 16 entidades, índices SQL, seed determinista; migrar DB vacía, rollback y concurrencia pasan en Postgres aislado |
+| R4 | completada (plan archivado §17 y evidencia R4) | Corte intermedio del backend Fastify/auth/worker y sus lecturas; matriz por método y rol, rutas email bloqueadas, reset/baja revocan y OpenAPI/cliente reproducibles. La SPA Vite vigente se cerró después, en R5–R6. |
+| R5 | completada (plan archivado §18) | SPA Vite: acceso/shell/perfil, socio, operación diaria, socios/pagos y configuración/plantilla/biblioteca, con lecturas, mutaciones, invalidación y permisos |
+| R6 | completada (plan archivado §19) | Web recuperada, smoke por rol, mediciones del stack vigente, checks verdes y una sola implementación sin Next/Prisma/Neon/Vercel |
 | R7 | pendiente | Expo por rol tras R6, Android real; no heredar aceptación de web responsive |
 | R8 | pendiente | Elegir alojamiento, TLS, secretos, backups/restauración y ensayo antes de publicar; después iOS según prioridad |
 

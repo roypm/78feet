@@ -7,8 +7,8 @@ import { Toaster } from "@/components/ui/sonner";
 import { ThemeProvider, useTheme, type Theme } from "@/components/providers/theme-provider";
 import { queryClient } from "@/lib/spa/query";
 import { useSession } from "@/lib/spa/session";
-import { createAppRouter } from "@/src/router";
-import "@/app/globals.css";
+import { createAppRouter } from "@/router";
+import "@/styles/globals.css";
 
 function storedTheme(): Theme {
   const match = document.cookie.match(/(?:^|; )theme=(system|light|dark)(?:;|$)/);

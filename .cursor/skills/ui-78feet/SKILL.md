@@ -40,8 +40,8 @@ Carrega **només** les que apliquen. Llegeix el `SKILL.md` (i refs enllaçades) 
 El vendor assumeix app nova. Aquí el projecte ja existeix.
 
 - CLI: `pnpm dlx shadcn@latest …`, sempre amb cwd `apps/web`.
-- Encara no hi ha `components.json`: `init` **dins** `apps/web` (Next ja hi és). No `--template vite`. No `--no-monorepo` que creï un app nou. No `--monorepo` shadcn (no volem el template de workspaces de shadcn). No preset decoratiu. Icones: Lucide.
-- Després d’init, mapeja tokens a `apps/web/app/globals.css` des de `docs/design-system.md` (primary `#ff931d`, neutros gray, semàntics només feedback, system font). No deixis el tema default (zinc/slate/violet).
+- El projecte ja té `components.json`; no tornis a inicialitzar shadcn ni generis un scaffold nou. Si canvia la configuració, conserva Vite i els aliases/workspaces existents. No `--template vite`, `--no-monorepo`, `--monorepo` ni presets decoratius. Icones: Lucide.
+- Els tokens de `docs/design-system.md` viuen a `apps/web/src/styles/globals.css` (primary `#ff931d`, neutros gray, semàntics només feedback, system font). No deixis el tema default (zinc/slate/violet).
 - Afegeix **només** el component que cal. v1: `Button`, `Card`, `Badge`, `Input`, `Select`, `Dialog`, Sonner, `Table`. No `add --all`. No primitives de chat.
 - Registry per defecte: `@shadcn`. No preguntis registre si el user vol un Button/Table/Dialog estàndard. Pregunta si demana un block de tercer (`@magicui`, `@tailark`, …).
 - Semantic tokens shadcn (`bg-primary`, `text-muted-foreground`) sí; hex solts a className no. El hex viu a les CSS variables.

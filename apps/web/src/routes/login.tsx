@@ -3,7 +3,7 @@ import { BrandMark } from "@/components/common/navigation/brand-mark";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { LoadingState } from "@/components/common/feedback/loading-state";
 import { useSession } from "@/lib/spa/session";
-import { LoginForm } from "@/app/login/login-form";
+import { LoginForm } from "@/components/auth/login-form";
 
 export function LoginRoute() {
   const session = useSession();

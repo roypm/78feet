@@ -11,7 +11,7 @@ La identidad visual salió del grilling de diseño (28/10/2026). Este documento 
 - **Web implementada:** Tailwind CSS 4, tokens CSS y componentes locales basados en shadcn/ui y Base UI. Iconos Lucide.
 - **App Expo pendiente:** NativeWind y `lucide-react-native` consumirán estos mismos valores cuando se implemente la app móvil.
 - La preferencia de tema se guarda en el perfil de cada cuenta: **Sistema por defecto**, con opciones Sistema, Claro y Oscuro. Sistema sigue la preferencia del dispositivo; Claro y Oscuro son anulaciones explícitas. CSS aplica Sistema desde la carga inicial y responde a cambios del sistema. Se cambia desde el pie del menú lateral o desde Apariencia en Mi perfil. Si falla el guardado se conserva el tema anterior.
-- Los valores de marca se declaran en `apps/web/app/globals.css`; las clases consumen los alias semánticos de Tailwind/shadcn (`bg-background`, `bg-card`, `text-foreground`, `border-border`, `bg-primary`).
+- Los valores de marca se declaran en `apps/web/src/styles/globals.css`; las clases consumen los alias semánticos de Tailwind/shadcn (`bg-background`, `bg-card`, `text-foreground`, `border-border`, `bg-primary`).
 
 ## 2. Color
 
@@ -23,7 +23,7 @@ La identidad visual salió del grilling de diseño (28/10/2026). Este documento 
 
 ### Superficies y texto
 
-Paleta neutra alineada con las capturas de la app móvil legacy (`assets/brand/reference/app-screenshot-*.png`). Mismos alias semánticos; solo cambian los hex en `globals.css`.
+Paleta neutra alineada con las capturas de la app móvil legacy (`assets/brand/reference/app-screenshot-*.png`). Mismos alias semánticos; solo cambian los hex en `apps/web/src/styles/globals.css`.
 
 | Rol | Claro | Oscuro | Alias principal |
 |---|---|---|---|

@@ -660,7 +660,7 @@ Los esquemas de enteros persistidos respetan el rango `Int` de PostgreSQL. Impor
 
 La migración vigente es la inicial de Drizzle. Los tests recrean `feet_test` desde cero, la aplican dos veces y comprueban los cuatro índices únicos parciales y los checks de negocio. Las regresiones de concurrencia se ejecutan contra ese PostgreSQL y verifican acceso paralelo, solapes, conservación de cambios puntuales, cancelaciones y cambio de tarifa durante una reserva. Git conserva el historial SQL anterior; el árbol activo no lo ejecuta.
 
-El filtrado de texto de Socios, Impagos y Biblioteca staff se aplica en el cliente a la página cargada; Equipo filtra la lista de cuentas cargada. Comparten la normalización de mayúsculas y acentos en `lib/ui/search.ts`, sin parámetros ni peticiones adicionales de búsqueda. Biblioteca staff solo indexa nombre y tipo, no el contenido del entrenamiento.
+El filtrado de texto de Socios, Impagos y Biblioteca staff se aplica en el cliente a la página cargada; Equipo filtra la lista de cuentas cargada. Comparten la normalización de mayúsculas y acentos en `apps/web/src/lib/ui/search.ts`, sin parámetros ni peticiones adicionales de búsqueda. Biblioteca staff solo indexa nombre y tipo, no el contenido del entrenamiento.
 
 Los GET de `/api/v1/admin/members`, `/api/v1/admin/unpaid`, `/api/v1/admin/trainings` y `/api/v1/trainings` devuelven siempre `{ items, pageInfo: { page, pageSize, total, totalPages } }`. `page=N` es opcional y por defecto vale 1. Impagos añade `asOf` y Biblioteca de socio añade `types`. Los selectores internos usan las funciones de servidor que necesitan listas completas.
 
@@ -668,19 +668,21 @@ El saldo de bonos del listado se calcula con agregaciones `SUM(quantity)` de cr�
 
 ### Organización de componentes web
 
-`apps/web/components` se organiza por responsabilidad: `ui` conserva los primitives locales de shadcn/Base UI; `common` reúne composiciones transversales en `layout`, `navigation`, `forms`, `dialogs`, `feedback`, `lists`, `filters` y `media`; `providers` contiene los proveedores de contexto.
+Todo el código de la SPA vive en `apps/web/src/`. Las pantallas de React Router están en `pages/`, agrupadas por área de acceso (`member` y `staff`) y nombradas por su función. `router.tsx` declara explícitamente las URLs y carga cada pantalla; las rutas no se derivan de nombres de carpetas o archivos. Los estilos globales viven en `styles/`, el código compartido en `components/`, las utilidades en `lib/` y los hooks genéricos en `hooks/`. El alias `@/` apunta a `src/`.
+
+`components/` se organiza por responsabilidad: `ui` conserva los primitives locales de shadcn/Base UI; `common` reúne composiciones transversales en `layout`, `navigation`, `forms`, `dialogs`, `feedback`, `lists`, `filters` y `media`; `providers` contiene los proveedores de contexto.
 
 Los componentes de negocio se agrupan en `account`, `calendar`, `bookings`, `classes`, `class-types`, `members`, `team`, `payments`, `tariffs`, `trainings` y `boxes`. Compartir una pieza entre socio y staff no la convierte en genérica: el calendario sigue en `calendar` y el selector de sede en `boxes`. Los shells específicos de rol permanecen junto a la navegación común. Cada módulo puede consumir componentes de otro módulo manteniendo la propiedad original, como los pagos que aparecen en la ficha de un socio.
 
 Los hooks y tipos específicos permanecen junto a sus componentes. Las subcarpetas se crean para conjuntos reales de piezas, como `calendar/calendar-board`, `boxes/hours` y `boxes/template-schedule`. Los helpers sin UI pertenecen a `lib` y las reglas de negocio a `packages/domain`. Se usan imports directos, sin archivos de reexportación generales.
 
-`common/layout/module-page.tsx` centraliza la composición visual de los dashboards de staff y socio: `ModulePage` enmarca el módulo dentro del shell, `ModuleHeader` agrupa título y descripción, y `ModuleBody` contiene el contenido. Las rutas normales, sus fallbacks de carga y los estados de error usan la misma jerarquía; los cuerpos de altura completa conservan el scroll interno de calendarios y formularios.
+`apps/web/src/components/common/layout/module-page.tsx` centraliza la composición visual de los dashboards de staff y socio: `ModulePage` enmarca el módulo dentro del shell, `ModuleHeader` agrupa título y descripción, y `ModuleBody` contiene el contenido. Las rutas normales, sus fallbacks de carga y los estados de error usan la misma jerarquía; los cuerpos de altura completa conservan el scroll interno de calendarios y formularios.
 
-`FormActions` compone Cancelar y el envío con espera para formularios; `ConfirmDialog` centraliza las confirmaciones, incluido su trigger opcional. Los formularios de registro y corrección de pagos comparten `PaymentFields` y el catálogo de métodos de `payments-view.ts`. `BoxTabs` prepara las opciones de sede y delega su presentación en `QueryFilter`, contando solo las sedes reales para decidir entre chips y desplegable.
+`FormActions` compone Cancelar y el envío con espera para formularios; `ConfirmDialog` centraliza las confirmaciones, incluido su trigger opcional. Los formularios de registro y corrección de pagos comparten `PaymentFields` y el catálogo de métodos de `apps/web/src/lib/box/payments-view.ts`. `BoxTabs` prepara las opciones de sede y delega su presentación en `QueryFilter`, contando solo las sedes reales para decidir entre chips y desplegable.
 
 La ficha de socio compone operaciones locales de edición personal, contraseña, tarifa, box de pago y estado de cuenta. Los diálogos conservan su propio estado de apertura y comparten el bloqueo de envío de la ficha. El alta de socio tiene un único propietario del estado de envío. Ficha y gestión de cupo comparten `formatAvailableQuota`; el editor de entrenamiento delega los cambios de cada fase en `TrainingPhaseEditor`, manteniendo el guardado y las confirmaciones en `TrainingEditor`.
 
-La ruta `/dev/component-composition` permite comprobar estas composiciones con datos demo, largos, vacíos, uno y envío pendiente, además de claro/oscuro. Solo está disponible en desarrollo; los formularios de muestra no envían peticiones y la ficha se presenta en lectura.
+La SPA no incluye rutas de demostración `/dev`; las composiciones compartidas se comprueban con pruebas de componentes.
 
 ### Organización de la edición de plantilla web
 
@@ -688,11 +690,11 @@ La ruta `/dev/component-composition` permite comprobar estas composiciones con d
 
 ### Listado de Excepciones (staff)
 
-`/staff/excepciones?pagina` pagina el listado (25 por página). `ExceptionsList` renderiza las instancias anómalas desde hoy (`listExceptionsPage`). La etiqueta corta del estado (`Extra`, `Modificada`, `Cancelada`) la expone `exceptionCardStatusLabel` en `lib/box/exceptions.ts`, con prioridad Cancelada sobre Extra y Modificada cuando varios `kinds` aplican.
+`/staff/excepciones?pagina` pagina el listado (25 por página). `ExceptionsList` renderiza las instancias anómalas desde hoy (`listExceptionsPage`). La etiqueta corta del estado (`Extra`, `Modificada`, `Cancelada`) la expone `exceptionCardStatusLabel` en `apps/web/src/lib/box/exceptions.ts`, con prioridad Cancelada sobre Extra y Modificada cuando varios `kinds` aplican.
 
 ### Organización de las acciones sobre clases puntuales
 
-El detalle de clase compone `InstanceDetailActions`, que presenta edición y cancelación o recuperación. `InstanceForm` presenta los campos y delega el estado y la confirmación de aforo a `useInstanceEdit`; la confirmación conserva el cuerpo que produjo `CONFIRM_REQUIRED` y solo lo reenvía con `confirmCapacity=true` al confirmar. `ExtraClassForm` gestiona el alta independiente. Las peticiones y la conversión de datos del formulario se concentran en `instance-mutations.ts`, tipadas con `PatchInstance` y `CreateInstance` del dominio.
+El detalle de clase compone `InstanceDetailActions`, que presenta edición y cancelación o recuperación. `InstanceForm` presenta los campos y delega el estado y la confirmación de aforo a `apps/web/src/components/classes/use-instance-edit.ts`; la confirmación conserva el cuerpo que produjo `CONFIRM_REQUIRED` y solo lo reenvía con `confirmCapacity=true` al confirmar. `ExtraClassForm` gestiona el alta independiente. Las peticiones y la conversión de datos del formulario se concentran en `apps/web/src/lib/box/instance-mutations.ts`, tipadas con `PatchInstance` y `CreateInstance` del dominio.
 
 ### Organización del calendario web
 
@@ -712,7 +714,7 @@ La aplicación no conserva contratos ni rutas retiradas. Las imágenes de tipos 
 
 ### Panel de filtros y ordenación
 
-`ListOptions` compone Popover, controles Select etiquetados y botones de aplicar/restablecer. El borrador vive solo mientras el panel está abierto; la selección aplicada procede de los parámetros del servidor. `orden` identifica opciones de una lista permitida por módulo; un valor desconocido usa el orden inicial. Los valores iniciales se omiten de la URL. Aplicar/restablecer construye una URL sin `pagina`; la paginación conserva filtros y orden. `list-sorting.ts` comparte etiquetas, normalización y criterios `orderBy` tipados. Las consultas ordenan en SQL antes de `LIMIT`/`OFFSET`, siempre con ID como desempate. Equipo aplica rol y estado en la consulta de usuarios, restringida a coach/admin.
+`ListOptions` compone Popover, controles Select etiquetados y botones de aplicar/restablecer. El borrador vive solo mientras el panel está abierto; la selección aplicada procede de los parámetros del servidor. `orden` identifica opciones de una lista permitida por módulo; un valor desconocido usa el orden inicial. Los valores iniciales se omiten de la URL. Aplicar/restablecer construye una URL sin `pagina`; la paginación conserva filtros y orden. `apps/web/src/lib/box/list-sorting.ts` comparte etiquetas, normalización y criterios `orderBy` tipados. Las consultas ordenan en SQL antes de `LIMIT`/`OFFSET`, siempre con ID como desempate. Equipo aplica rol y estado en la consulta de usuarios, restringida a coach/admin.
 
 ### Vacíos de listados
 
@@ -732,7 +734,7 @@ entre ámbitos, credenciales independientes y revocación al reset. También pas
 propagación de plantilla, biblioteca, pagos, imágenes privadas y materialización
 repetida/concurrente. La comparación contra las 19 migraciones SQL anteriores
 quedó registrada en R3 y ya no se ejecuta. Cierre y límites:
-[PLAN-REFACTOR §14](../PLAN-REFACTOR.md#14-r3--cierre-de-persistencia-del-destino),
+[Plan de refactor archivado §14](historial/PLAN-REFACTOR.md#14-r3--cierre-de-persistencia-del-destino),
 [evidencia](refactor-r3/verificacion.md) y [bloqueos](refactor-r3/bloqueos.md).
 
-El runtime local es Fastify, Better Auth, Drizzle y el worker. La web es la SPA Vite. Los contratos y el cliente generado se comprueban con `pnpm contracts:check`. [Aceptación R4](refactor-r4/verificacion.md), [SPA](../PLAN-REFACTOR.md) y corte R6 en el mismo plan.
+El runtime local es Fastify, Better Auth, Drizzle y el worker. La web es la SPA Vite. Los contratos y el cliente generado se comprueban con `pnpm contracts:check`. [Aceptación R4](refactor-r4/verificacion.md), la [evidencia SPA](historial/PLAN-REFACTOR.md) y el corte R6 están en el plan archivado.

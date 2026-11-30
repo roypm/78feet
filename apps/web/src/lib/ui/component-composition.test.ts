@@ -5,7 +5,6 @@ import { describe, expect, it, vi } from "vitest";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { FormActions } from "@/components/common/forms/form-actions";
 import { PaymentFields } from "@/components/payments/payment-fields";
-import DevCompositionPage from "@/app/dev/component-composition/page";
 import { ListOptions } from "@/components/common/lists/list-options";
 import { PERSON_SORTS } from "@/lib/box/list-sorting";
 import { ResourceImage } from "@/components/common/media/resource-image";
@@ -95,17 +94,6 @@ describe("selector de sede", () => {
   it("cambia a desplegable con cuatro sedes", () => {
     const html = render(createElement(BoxTabs, { boxes, boxId: "0", hrefFor }));
     expect(html).toContain('role="combobox"');
-  });
-});
-
-describe("muestras solo de desarrollo", () => {
-  it("no expone las muestras en producción", () => {
-    vi.stubEnv("NODE_ENV", "production");
-    try {
-      expect(() => DevCompositionPage()).toThrow("NOT_FOUND");
-    } finally {
-      vi.unstubAllEnvs();
-    }
   });
 });
 

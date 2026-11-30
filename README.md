@@ -1,19 +1,31 @@
 # 78feet
 
-Gestión de boxes de CrossFit. [PRD](docs/prd.md), [TRD](docs/trd.md) y [plan de refactor](PLAN-REFACTOR.md).
+Gestión de boxes de CrossFit. Consulta el [PRD](docs/prd.md) y el [TRD](docs/trd.md) para conocer el producto y su arquitectura.
+
+## Documentación
+
+Documentos vigentes del proyecto:
+
+- **Producto y experiencia:** [PRD](docs/prd.md), [flujo de la aplicación](docs/app-flow.md) y [sistema de diseño](docs/design-system.md).
+- **Arquitectura y ejecución:** [TRD](docs/trd.md) y [guía del entorno local](#entorno-local).
+- **Planificación:** [hoja de ruta](docs/hoja-de-ruta.md) y [auditoría web](docs/auditoria-web.md).
+- **Colaboración:** [instrucciones del repositorio](AGENTS.md) y [convenciones de Git](docs/git-flow.md).
+
+El [plan de refactor archivado](docs/historial/PLAN-REFACTOR.md), la [auditoría web](docs/auditoria-web.md) y las carpetas `docs/refactor-*` son historial y evidencia de etapas cerradas; no son el estado actual ni el backlog. `docs/grilling-results/` conserva los documentos de origen y no es fuente de verdad vigente. Para trabajo asistido, `.cursor/skills/` enruta las skills activas de `.agents/skills/`; `docs/setup-roy/` conserva el pack opcional instalado y su procedencia. La skill React requerida está en ese pack, en `docs/setup-roy/skills/vercel-react-best-practices/SKILL.md`.
 
 ## Entorno local
 
 Requisitos: Docker con Compose v2+ (`watch` requiere 2.22+), Node 22+ y pnpm 11.16.0. No requiere Neon ni secretos remotos.
 
-Copia `infra/local.env.example` a `infra/local.env` y completa sus variables. Está ignorado por Git y excluido de las imágenes. Usa la base `feet_dev`, puertos locales libres para DB/tests/web/API (referencia: 54329/54330/3000/3001) y credenciales exclusivas de desarrollo. `PUBLIC_ORIGIN` debe coincidir exactamente con la URL del navegador, por ejemplo `http://localhost:3000`. Genera dos secretos distintos de al menos 32 caracteres para `MEMBER_AUTH_SECRET` y `STAFF_AUTH_SECRET` (`openssl rand -hex 32`, dos veces). `ADMIN_EMAIL` es obligatorio. `NATIVE_ORIGINS` es una lista separada por comas de orígenes permitidos para el futuro cliente móvil; puede quedar vacía.
+Copia `.env.example` a `.env` y completa sus variables. Está ignorado por Git y excluido de las imágenes. Usa la base `feet_dev`, puertos locales libres para DB/tests/web/API (referencia: 54329/54330/3000/3001) y credenciales exclusivas de desarrollo. `PUBLIC_ORIGIN` debe coincidir exactamente con la URL del navegador, por ejemplo `http://localhost:3000`. Genera dos secretos distintos de al menos 32 caracteres para `MEMBER_AUTH_SECRET` y `STAFF_AUTH_SECRET` (`openssl rand -hex 32`, dos veces). `ADMIN_EMAIL` es obligatorio. `NATIVE_ORIGINS` es una lista separada por comas de orígenes permitidos para el futuro cliente móvil; puede quedar vacía.
 
 ```bash
-pnpm local:up       # construye; migra; espera DB/API; arranca worker y web
-pnpm local:seed     # catálogo y admin; repetible, no resetea contraseñas
+docker compose up   # construye, migra, siembra catálogo/admin y arranca todo
+pnpm local:up       # lo mismo en segundo plano
 pnpm local:dev      # sincroniza apps/web para recarga de Vite
 pnpm local:logs
 pnpm local:migrate
+pnpm local:seed     # repetir la carga inicial si hace falta; no resetea contraseñas
 pnpm local:test     # suite completa sobre feet_test aislada
 pnpm local:smoke    # datos ficticios en feet_dev; shell SPA y API por rol
 pnpm local:up && node infra/measure-local.mjs  # bytes del build y latencia local
@@ -24,7 +36,7 @@ Abre `/login` en el puerto web configurado. Selecciona Equipo para el admin y us
 
 Compose contiene `db`, `migrate`, `api`, `worker`, `web`, `seed`, `db-test` y `test`. API/worker usan Drizzle/pg y los mismos casos de uso. La web es la SPA Vite: recibe únicamente `API_INTERNAL_URL`, el proxy de desarrollo reenvía `/api` a Fastify y el navegador envía la cookie. No tiene credenciales de base ni secretos de autenticación. El API publica `/api/v1/health` (proceso) y `/api/v1/ready` (DB, 503 si falla). El healthcheck web comprueba `/login`.
 
-La DB de desarrollo persiste en `feet-local_dev-data`; `db-test` usa almacenamiento temporal y base `feet_test`. Los puertos PostgreSQL y API solo escuchan en loopback. Dentro de Docker los hosts DB son `db:5432` y `db-test:5432`. Los scripts usan exclusivamente `infra/local.env`; no cargan otros archivos privados. Tras cambios en API/worker/paquetes/dependencias ejecuta `pnpm local:up`; watch solo sincroniza la web.
+La DB de desarrollo persiste en `feet-local_dev-data`; `db-test` usa almacenamiento temporal y base `feet_test`. Los puertos PostgreSQL y API solo escuchan en loopback. Dentro de Docker los hosts DB son `db:5432` y `db-test:5432`. Compose y las herramientas locales usan `.env`; no cargan `.env.local`. Tras cambios en API/worker/paquetes/dependencias ejecuta `pnpm local:up`; watch solo sincroniza la web.
 
 Para borrar únicamente los datos de esta composición local:
 
@@ -58,4 +70,4 @@ El worker arranca recuperando el horizonte y después ejecuta a las 03:15 de Eur
 
 ## Estado
 
-R3–R6 completas. Better Auth es el único sistema de autenticación y el worker el único planificador. La web vigente es la SPA Vite y consulta solo la API. El esquema vive en Drizzle; no hay cliente Prisma, Next, Neon ni Vercel en el árbol activo. El alojamiento sigue pendiente. Ningún comando local modifica recursos remotos. Expo y su comprobación en dispositivo corresponden a R7. Evidencia del corte: [PLAN-REFACTOR §19](PLAN-REFACTOR.md).
+R3–R6 completas. Better Auth es el único sistema de autenticación y el worker el único planificador. La web vigente es la SPA Vite y consulta solo la API. El esquema vive en Drizzle; no hay cliente Prisma, Next, Neon ni Vercel en el árbol activo. El alojamiento sigue pendiente. Ningún comando local modifica recursos remotos. Expo y su comprobación en dispositivo corresponden a R7. Evidencia del corte: [plan archivado, §19](docs/historial/PLAN-REFACTOR.md).

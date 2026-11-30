@@ -8,14 +8,14 @@ import {
   useRouteError,
 } from "react-router";
 import { ErrorState } from "@/components/common/feedback/error-state";
-import RootNotFound from "@/app/not-found";
-import MemberNotFound from "@/app/(member)/not-found";
-import StaffNotFound from "@/app/staff/not-found";
+import RootNotFound from "@/pages/not-found-page";
+import MemberNotFound from "@/pages/member/not-found-page";
+import StaffNotFound from "@/pages/staff/not-found-page";
 import { queryClient } from "@/lib/spa/query";
 import { NewTrainingVisitProvider } from "@/components/trainings/new-training-visit";
-import { AdminGate, MemberGate, StaffGate } from "@/src/routes/gates";
-import { HomeRoute } from "@/src/routes/home";
-import { LoginRoute } from "@/src/routes/login";
+import { AdminGate, MemberGate, StaffGate } from "@/routes/gates";
+import { HomeRoute } from "@/routes/home";
+import { LoginRoute } from "@/routes/login";
 
 function TrainingLibraryLayout() {
   return (
@@ -49,14 +49,6 @@ function RouteError({ home }: { home: string }) {
   );
 }
 
-const devRoutes = import.meta.env.DEV
-  ? [
-      { path: "dev/access-fixture", lazy: page(() => import("@/app/dev/access-fixture/page")) },
-      { path: "dev/component-composition", lazy: page(() => import("@/app/dev/component-composition/page")) },
-      { path: "dev/members", lazy: page(() => import("@/app/dev/members/page")) },
-    ]
-  : [];
-
 export function createAppRouter(Root: ComponentType) {
   return createBrowserRouter([
     {
@@ -64,19 +56,18 @@ export function createAppRouter(Root: ComponentType) {
       children: [
         { index: true, Component: HomeRoute },
         { path: "login", Component: LoginRoute },
-        ...devRoutes,
         {
           Component: MemberGate,
           errorElement: <RouteError home="/calendario" />,
           children: [
-            { path: "calendario", lazy: page(() => import("@/app/(member)/calendario/page")) },
-            { path: "reservas", lazy: page(() => import("@/app/(member)/reservas/page")) },
-            { path: "historial", lazy: page(() => import("@/app/(member)/historial/page")) },
-            { path: "biblioteca", lazy: page(() => import("@/app/(member)/biblioteca/page")) },
-            { path: "biblioteca/:id", lazy: page(() => import("@/app/(member)/biblioteca/[id]/page")) },
-            { path: "tarifa", lazy: page(() => import("@/app/(member)/tarifa/page")) },
-            { path: "cuenta", lazy: page(() => import("@/app/(member)/cuenta/page")) },
-            { path: "clases/:id", lazy: page(() => import("@/app/(member)/clases/[id]/page")) },
+            { path: "calendario", lazy: page(() => import("@/pages/member/calendar-page")) },
+            { path: "reservas", lazy: page(() => import("@/pages/member/bookings-page")) },
+            { path: "historial", lazy: page(() => import("@/pages/member/booking-history-page")) },
+            { path: "biblioteca", lazy: page(() => import("@/pages/member/library-page")) },
+            { path: "biblioteca/:id", lazy: page(() => import("@/pages/member/library-item-page")) },
+            { path: "tarifa", lazy: page(() => import("@/pages/member/tariff-page")) },
+            { path: "cuenta", lazy: page(() => import("@/pages/member/account-page")) },
+            { path: "clases/:id", lazy: page(() => import("@/pages/member/class-detail-page")) },
             { path: "*", Component: MemberNotFound },
           ],
         },
@@ -85,36 +76,36 @@ export function createAppRouter(Root: ComponentType) {
           Component: StaffGate,
           errorElement: <RouteError home="/staff/hoy" />,
           children: [
-            { path: "hoy", lazy: page(() => import("@/app/staff/hoy/page")) },
-            { path: "semana", lazy: page(() => import("@/app/staff/semana/page")) },
-            { path: "excepciones", lazy: page(() => import("@/app/staff/excepciones/page")) },
-            { path: "clases/:id", lazy: page(() => import("@/app/staff/clases/[id]/page")) },
-            { path: "perfil", lazy: page(() => import("@/app/staff/perfil/page")) },
-            { path: "socios", lazy: page(() => import("@/app/staff/socios/page")) },
-            { path: "socios/:id", lazy: page(() => import("@/app/staff/socios/[id]/page")) },
-            { path: "socios/:id/pagos", lazy: page(() => import("@/app/staff/socios/[id]/pagos/page")) },
-            { path: "impagos", lazy: page(() => import("@/app/staff/impagos/page")) },
-            { path: "cobros", lazy: page(() => import("@/app/staff/cobros/page")) },
+            { path: "hoy", lazy: page(() => import("@/pages/staff/today-page")) },
+            { path: "semana", lazy: page(() => import("@/pages/staff/week-page")) },
+            { path: "excepciones", lazy: page(() => import("@/pages/staff/exceptions-page")) },
+            { path: "clases/:id", lazy: page(() => import("@/pages/staff/class-detail-page")) },
+            { path: "perfil", lazy: page(() => import("@/pages/staff/profile-page")) },
+            { path: "socios", lazy: page(() => import("@/pages/staff/members-page")) },
+            { path: "socios/:id", lazy: page(() => import("@/pages/staff/member-detail-page")) },
+            { path: "socios/:id/pagos", lazy: page(() => import("@/pages/staff/member-payments-page")) },
+            { path: "impagos", lazy: page(() => import("@/pages/staff/unpaid-members-page")) },
+            { path: "cobros", lazy: page(() => import("@/pages/staff/payments-page")) },
             {
               path: "biblioteca",
               Component: TrainingLibraryLayout,
               children: [
-                { index: true, lazy: page(() => import("@/app/staff/biblioteca/page")) },
-                { path: "nuevo", lazy: page(() => import("@/app/staff/biblioteca/nuevo/page")) },
-                { path: ":id", lazy: page(() => import("@/app/staff/biblioteca/[id]/page")) },
-                { path: ":id/editar", lazy: page(() => import("@/app/staff/biblioteca/[id]/editar/page")) },
+                { index: true, lazy: page(() => import("@/pages/staff/training-library-page")) },
+                { path: "nuevo", lazy: page(() => import("@/pages/staff/training-create-page")) },
+                { path: ":id", lazy: page(() => import("@/pages/staff/training-detail-page")) },
+                { path: ":id/editar", lazy: page(() => import("@/pages/staff/training-edit-page")) },
               ],
             },
-            { path: "plantilla", lazy: page(() => import("@/app/staff/plantilla/page")) },
+            { path: "plantilla", lazy: page(() => import("@/pages/staff/template-page")) },
             {
               Component: AdminGate,
               children: [
-                { path: "equipo", lazy: page(() => import("@/app/staff/equipo/page")) },
-                { path: "equipo/:id", lazy: page(() => import("@/app/staff/equipo/[id]/page")) },
-                { path: "boxes", lazy: page(() => import("@/app/staff/boxes/page")) },
-                { path: "tipos", lazy: page(() => import("@/app/staff/tipos/page")) },
-                { path: "horario", lazy: page(() => import("@/app/staff/horario/page")) },
-                { path: "tarifas", lazy: page(() => import("@/app/staff/tarifas/page")) },
+                { path: "equipo", lazy: page(() => import("@/pages/staff/team-page")) },
+                { path: "equipo/:id", lazy: page(() => import("@/pages/staff/team-member-page")) },
+                { path: "boxes", lazy: page(() => import("@/pages/staff/boxes-page")) },
+                { path: "tipos", lazy: page(() => import("@/pages/staff/class-types-page")) },
+                { path: "horario", lazy: page(() => import("@/pages/staff/opening-hours-page")) },
+                { path: "tarifas", lazy: page(() => import("@/pages/staff/tariffs-page")) },
               ],
             },
             { path: "*", Component: StaffNotFound },

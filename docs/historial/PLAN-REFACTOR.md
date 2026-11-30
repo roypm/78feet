@@ -2,6 +2,13 @@
 
 Estado actualizado: 13 de noviembre de 2026. R0–R6 completadas; cierre R3 en §14, R4 en §17, R5 en §18 y R6 en §19. Los cortes anteriores se conservan como historial; §19 describe el runtime vigente.
 
+> **Documento histórico de refactor, no especificación vigente.** Las secciones de inventario y propuesta
+> describen cortes anteriores del repositorio y pueden mencionar tecnologías ya retiradas. Para el
+> producto y el runtime actuales, prevalecen [PRD](../prd.md), [TRD](../trd.md),
+> [flujo](../app-flow.md), [sistema de diseño](../design-system.md) y
+> [hoja de ruta](../hoja-de-ruta.md). Este plan conserva decisiones y evidencia de cómo se llegó al
+> estado actual; no debe usarse como lista de trabajo vigente.
+
 ## 1. Encargo y decisiones recuperadas
 
 Este documento continúa el hilo «Lenguaje backend y Prisma», interrumpido mientras se preparaba el plan. El encargo es definir con profundidad cómo sustituir el stack, recuperar el punto funcional actual y después continuar lo que falta. No presupone que el nuevo stack ya exista.
@@ -55,7 +62,7 @@ Corte R0 comprobado: HEAD `fb8c5e4ccf83c0e6aeb2cc15d7e0cf72f1933ab7`; `git statu
 | Biblioteca | Listados socio/staff, nombre único o fecha Madrid, fases y bloques, confirmación al desvincular | rutas `trainings`, `admin/trainings` |
 | Operación | Materialización idempotente, seed, migraciones, imágenes autenticadas, errores estables | cron actual, Prisma, tests |
 
-Cada fila tiene referencia por endpoint, lectura/pantalla y escenario en [el inventario R0](docs/refactor-r0-r1/referencia.md). Las rutas API actuales no cubren necesariamente todas las lecturas usadas por los componentes de servidor: hay que inventariar ambos caminos.
+Cada fila tiene referencia por endpoint, lectura/pantalla y escenario en [el inventario R0](../refactor-r0-r1/referencia.md). Las rutas API actuales no cubren necesariamente todas las lecturas usadas por los componentes de servidor: hay que inventariar ambos caminos.
 
 ### 2.3 Invariantes que no se negocian en el portado
 
@@ -282,22 +289,22 @@ Workflow aplicado: `docs/setup-roy/workflows/01-feature-sdd-ponytail.md`, SDD au
 
 ### R0 — completada como referencia, producto con fallos previos
 
-- [Inventario](docs/refactor-r0-r1/referencia.md): todos los métodos/rutas API con acceso y fuente; páginas/layouts con servicios importados; huecos HTTP de lecturas RSC, matriz funcional por rol y fixtures/escenarios de aceptación.
-- `pnpm test`: dominio **81 pasan** (9 archivos). Web **25 fallan, 142 pasan y 2 omitidos** (11 archivos fallan, 35 pasan). Fallos de timeouts, hooks, RESTRICT al limpiar y unicidad de membresía; no atribuirlos sin diagnóstico a una sola causa. Las integraciones sí cargaron variables; los dos omitidos son de foto tras fallo de preparación. [Log](docs/refactor-r0-r1/resultados.md#tests).
-- `pnpm typecheck`: **pasa** dominio/web. [Log](docs/refactor-r0-r1/resultados.md#tipos).
-- `pnpm --filter web lint`: **falla**, 21 errores y 1 warning. [Log](docs/refactor-r0-r1/resultados.md#lint).
-- `pnpm build`: **interrumpido por SIGTERM**, sin resultado de compilación ni CSS; no verde. [Log](docs/refactor-r0-r1/resultados.md#build).
+- [Inventario](../refactor-r0-r1/referencia.md): todos los métodos/rutas API con acceso y fuente; páginas/layouts con servicios importados; huecos HTTP de lecturas RSC, matriz funcional por rol y fixtures/escenarios de aceptación.
+- `pnpm test`: dominio **81 pasan** (9 archivos). Web **25 fallan, 142 pasan y 2 omitidos** (11 archivos fallan, 35 pasan). Fallos de timeouts, hooks, RESTRICT al limpiar y unicidad de membresía; no atribuirlos sin diagnóstico a una sola causa. Las integraciones sí cargaron variables; los dos omitidos son de foto tras fallo de preparación. [Log](../refactor-r0-r1/resultados.md#tests).
+- `pnpm typecheck`: **pasa** dominio/web. [Log](../refactor-r0-r1/resultados.md#tipos).
+- `pnpm --filter web lint`: **falla**, 21 errores y 1 warning. [Log](../refactor-r0-r1/resultados.md#lint).
+- `pnpm build`: **interrumpido por SIGTERM**, sin resultado de compilación ni CSS; no verde. [Log](../refactor-r0-r1/resultados.md#build).
 - No se ejecutó smoke visual/autenticado ni dispositivo. No hay medidas fiables de bytes/latencia por el build interrumpido y ausencia de captura de red. Se fija presupuesto relativo de no regresión en mismo entorno/dataset; medición reproducible obligatoria antes del corte R6. No inventar valores p50/p95. Los checks se lanzaron en paralelo; posible contención, causa no aislada.
 
 ### R1 — completada como decisión y validación aislada
 
-- [TRD §2](docs/trd.md) fija responsabilidades, contrato Zod → Fastify/OpenAPI → tipos generados/fetch, DTO públicos, caché/invalidación, versiones compatibles por metadatos, auth y transporte web/móvil. Compatibilidad de rangos no acredita build conjunto.
-- [Probe](docs/refactor-r0-r1/auth-probe.mjs) ejecutado con Better Auth **1.7.22** fuera del monorepo: dos ámbitos admiten mismo email real no verificado; DNI/usuario y contraseñas independientes; siete rutas de correo/autoregistro bloqueadas por HTTP (404). [Resultado](docs/refactor-r0-r1/resultados.md#probe-de-identidad). Sin callback/transporte de correo. Esto valida encaje de biblioteca, no su integración de producción.
+- [TRD §2](../trd.md) fija responsabilidades, contrato Zod → Fastify/OpenAPI → tipos generados/fetch, DTO públicos, caché/invalidación, versiones compatibles por metadatos, auth y transporte web/móvil. Compatibilidad de rangos no acredita build conjunto.
+- [Probe](../refactor-r0-r1/auth-probe.mjs) ejecutado con Better Auth **1.7.22** fuera del monorepo: dos ámbitos admiten mismo email real no verificado; DNI/usuario y contraseñas independientes; siete rutas de correo/autoregistro bloqueadas por HTTP (404). [Resultado](../refactor-r0-r1/resultados.md#probe-de-identidad). Sin callback/transporte de correo. Esto valida encaje de biblioteca, no su integración de producción.
 - Identidad resuelta: socio y staff conservan cuentas de negocio y permisos excluyentes, con ámbitos/tablas/cookies distintos. Correo obligatorio por cuenta; sin email sintético, acceso por correo, envío/recepción/verificación/recuperación. Staff no admite identificador con `@`. Email no prueba propiedad ni enlaza permisos. Reset/baja revoca sesiones de la cuenta afectada sin alterar su otra cuenta.
 - PRD, TRD, app-flow, design-system y hoja de ruta coordinados: actual Next/Prisma/JWT separado del destino; biblioteca paginada y concurrencia sin excepción de sobreconsumo; móvil todos los roles tras R6; Docker local incluido y alojamiento pendiente. Grilling intacto.
 - No se instalaron dependencias del destino en el repo ni se crearon paquetes/infraestructura de R2. Aceptación posterior obligatoria: adapter Drizzle/Postgres, atomicidad del alta, revocación, concurrencia de intentos, CSRF y aislamiento de ámbitos en R3/R4; Expo/SecureStore en dispositivo en R7. Estos tests no se presentan como superados por el probe de memoria.
 
-Próximas entregas y criterios: [secuencia vigente](docs/hoja-de-ruta.md#refactor-previo-a-expo--secuencia-vigente). R2 debe dejar clon limpio operativo local y DB de tests aislada; R3 debe migrar/sembrar y probar invariantes; R4 debe completar API/auth/worker y contratos. No comenzar R5 sin las anteriores ni Expo sin R6. **R2 implementada según el cierre siguiente; sin commit ni push.**
+Próximas entregas y criterios: [secuencia vigente](../hoja-de-ruta.md#refactor-previo-a-expo--secuencia-vigente). R2 debe dejar clon limpio operativo local y DB de tests aislada; R3 debe migrar/sembrar y probar invariantes; R4 debe completar API/auth/worker y contratos. No comenzar R5 sin las anteriores ni Expo sin R6. **R2 implementada según el cierre siguiente; sin commit ni push.**
 
 ## 11. Cierre R2 — entorno local Docker
 
@@ -354,7 +361,7 @@ Pendiente para cerrar R3: resto de consultas/proyecciones/listados/agregaciones 
 
 El encargo pide completar R4 mediante workflow 01. Al contrastar el árbol se confirma que R3 sigue abierta: `packages/db` contiene esquema/auth-schema, conexión, migrador, seed de catálogo, consumo y reserva/cancelación; no los demás casos de uso. El usuario autoriza completar primero R3 y después R4. No se interpreta esa autorización como cierre de R3.
 
-[Entregas funcionales y aceptación](docs/refactor-r4/entregas.md): E0 persistencia R3 → E1 identidad → E2 perfil/calendario/reservas → E3 socios/cobros/equipo → E4 operación/configuración/biblioteca → E5 cierre de contratos/cliente → E6 worker → E7 convergencia. El contrato se construye desde E1 junto a cada operación. Se incluyen lecturas RSC, sustitución de consumidores de auth antes de retirar JWT y retirada del cron al activar worker. R5 permanece fuera de alcance.
+[Entregas funcionales y aceptación](../refactor-r4/entregas.md): E0 persistencia R3 → E1 identidad → E2 perfil/calendario/reservas → E3 socios/cobros/equipo → E4 operación/configuración/biblioteca → E5 cierre de contratos/cliente → E6 worker → E7 convergencia. El contrato se construye desde E1 junto a cada operación. Se incluyen lecturas RSC, sustitución de consumidores de auth antes de retirar JWT y retirada del cron al activar worker. R5 permanece fuera de alcance.
 
 Implementación de este corte: se amplía `packages/db/src/integration.test.ts` con carrera de clases solapadas entre sedes, comprobación del error OVERLAP y consumo final, cancelación ajena rechazada sin cambio de estado, cancelación propia tardía con rollback y cancelación staff sin devolución que mantiene el consumo. No cambia la lógica de negocio ni incorpora otro runtime.
 
@@ -372,9 +379,9 @@ Se retoma la autorización R3 → R4. Los casos de uso extraídos viven ahora en
 
 Implementado: reserva/cancelación/consumo; tarifa, créditos, ajustes, baja/reactivación; identidad y credencial Better Auth atómicas, reset/revocación por ámbito y seed de admin; extra/edición/cancelación/recuperación/restauración; horario/cierres y materialización; publicación de plantilla con propagación del dominio; biblioteca/fases/bloques y confirmaciones; catálogos/slugs; pagos/sede histórica; perfil/contacto/preferencias e imágenes privadas; proyecciones, opciones y listados paginados/ordenados, calendario/detalle/historial/resumen/impagos. La validación HTTP, DTO de salida y permisos por ruta se verifican en R4, no por existir estas funciones.
 
-[Auditoría de bloqueos](docs/refactor-r3/bloqueos.md): sede → clases ordenadas → socios ordenados en operaciones multiclase; clase → socio en reserva/cancelación; tarifa/baja solo modifican reservas tras bloquear socio, sin adquirir clases. Sede usa NO KEY UPDATE para permitir el KEY SHARE de las FK de preferencias/sede de pago y evitar el ciclo sede/socio. Biblioteca coordina nombres y sedes antes de tocar clases/entrenamientos.
+[Auditoría de bloqueos](../refactor-r3/bloqueos.md): sede → clases ordenadas → socios ordenados en operaciones multiclase; clase → socio en reserva/cancelación; tarifa/baja solo modifican reservas tras bloquear socio, sin adquirir clases. Sede usa NO KEY UPDATE para permitir el KEY SHARE de las FK de preferencias/sede de pago y evitar el ciclo sede/socio. Biblioteca coordina nombres y sedes antes de tocar clases/entrenamientos.
 
-[Evidencia reproducible](docs/refactor-r3/verificacion.md): `TEST_DATABASE_URL=postgresql://local_test:local_test_password@127.0.0.1:55439/feet_test pnpm test:db` pasa sin omisiones, con PostgreSQL local 17.6. Incluye reconstrucción de las 19 migraciones en un schema temporal y comparación completa de columnas de negocio, FK/acciones, PK, checks, índices y predicados. Diferencias explícitas: identidad Better Auth y generación UUID en PostgreSQL en lugar de Prisma cliente.
+[Evidencia reproducible](../refactor-r3/verificacion.md): `TEST_DATABASE_URL=postgresql://local_test:local_test_password@127.0.0.1:55439/feet_test pnpm test:db` pasa sin omisiones, con PostgreSQL local 17.6. Incluye reconstrucción de las 19 migraciones en un schema temporal y comparación completa de columnas de negocio, FK/acciones, PK, checks, índices y predicados. Diferencias explícitas: identidad Better Auth y generación UUID en PostgreSQL en lugar de Prisma cliente.
 
 Pasan carreras de última plaza/cupo/bono, doble cancelación, solape entre sedes, correcciones de crédito/ajuste, tarifa/reserva, baja/reserva, edición de aforo/reserva, restauración/reserva, nombres normalizados y materialización simultánea/repetida. Se comprueban rollback, estado final, devoluciones y no resurrección de reservas/sesiones. Adapter Better Auth real: acceso username, mismo correo entre ámbitos, contraseñas independientes, siete rutas HTTP bloqueadas, reset revoca sesión, alta fallida no deja identidad huérfana. Seed de catálogo/admin repetido no duplica cuentas.
 
@@ -399,7 +406,7 @@ El usuario autoriza commit y push del estado acumulado, con R3 cerrada y R4 dete
 
 ## 17. R4 — API, identidad, contratos y worker completados
 
-Se completa el encargo mediante workflow 01 (SDD auto → implementación Ponytail full → break-ui + fix del acceso/contacto → convergencia con Ponytail off). [Entregas E0–E7, dependencias y aceptación](docs/refactor-r4/entregas.md); [evidencias reproducibles y límites](docs/refactor-r4/verificacion.md).
+Se completa el encargo mediante workflow 01 (SDD auto → implementación Ponytail full → break-ui + fix del acceso/contacto → convergencia con Ponytail off). [Entregas E0–E7, dependencias y aceptación](../refactor-r4/entregas.md); [evidencias reproducibles y límites](../refactor-r4/verificacion.md).
 
 Fastify sirve todas las operaciones anteriores salvo cron, retirado, y las lecturas que antes solo hacían RSC: 81 operaciones OpenAPI con ID único. Zod valida entradas y DTO públicos de salida; cliente generado reproducible con credenciales, abort, errores tipados y sin reintentar mutaciones. Perfiles/imágenes privadas, calendario/reservas, socios/tarifas/pagos, equipo, sedes/horario/tipos, plantillas/clases y biblioteca consumen los casos de uso/transacciones R3.
 
@@ -429,6 +436,6 @@ Se retiran del árbol activo Prisma (esquema, migraciones, seed y la comparació
 
 La matriz R0 sigue cubierta por la API salvo el cron, que responde 404. El smoke local comprueba el shell de la SPA, las denegaciones por rol y una reserva real. La batería de `feet_test` recrea la base, migra dos veces, siembra y corre las carreras. El worker del Compose materializa con `created: 0` sobre datos ya presentes.
 
-Cifras, comandos y límites: [verificación R6](docs/refactor-r6/verificacion.md). R0 no aportó una línea base de bytes ni de latencia; no se inventa el antes. La precarga inicial pesa 270363 B gzip y no incluye los editores. En el navegador se recorrieron login de admin, Equipo, redirección de rol, Hoy vacío en pantalla estrecha, foco, tema, un diálogo y el logout.
+Cifras, comandos y límites: [verificación R6](../refactor-r6/verificacion.md). R0 no aportó una línea base de bytes ni de latencia; no se inventa el antes. La precarga inicial pesa 270363 B gzip y no incluye los editores. En el navegador se recorrieron login de admin, Equipo, redirección de rol, Hoy vacío en pantalla estrecha, foco, tema, un diálogo y el logout.
 
 **R6 cerrada.** El hito «web recuperada» queda cumplido con los límites escritos en la evidencia. Expo es R7. El alojamiento es R8. stop ponytail / normal mode.
