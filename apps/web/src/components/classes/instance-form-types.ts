@@ -3,6 +3,7 @@ export type Training = { id: string; name: string; classTypeId: string };
 export type Coach = { id: string; name: string };
 
 export type EditableInstance = {
+  consumptionOverride: boolean | null;
   id: string;
   date: string;
   startAt: string;

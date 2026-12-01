@@ -39,6 +39,14 @@ beforeEach(() => {
 });
 
 describe("evaluateBooking", () => {
+  it("reserves without consumption or membership while preserving capacity and overlap guards", () => {
+    const instance=makeInstance({date:"2026-10-27",kind:"directed",capacity:1});
+    const params={now:atBoxTime("2026-10-26","09:00"),instance,membership:null,tariff:null,userId,bookings:[],instancesById:instanceMap([instance]),consumption:{usedDirected:0,usedOpen:0,packBalance:0},consumesQuota:false};
+    expect(evaluateBooking(params)).toEqual({pool:"free"});
+    expectCode(()=>evaluateBooking({...params,bookings:[makeBooking({instanceId:instance.id,userId:"other",pool:"free"})]}),"FULL");
+    expectCode(()=>evaluateBooking({...params,bookings:[makeBooking({instanceId:instance.id,userId,pool:"free"})]}),"OVERLAP");
+  });
+
   it("assigns quota_directed while the weekly limit has room", () => {
     const instance = makeInstance({ date: "2026-10-27", kind: "directed", title: "WOD" });
     const result = evaluateBooking({

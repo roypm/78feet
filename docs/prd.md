@@ -133,6 +133,12 @@ El catálogo de tarifas lo administra **solo el admin**. El ciclo de consumo (se
 - El staff ve la lista de **impagos del periodo** (herramienta de cobranza) y, al registrar un pago, el periodo sugerido según la tarifa.
 - Tarifas **sin cobro** y socios **solo bono** no tienen semáforo periódico; los bonos se registran como pago único al comprar o recargar saldo.
 
+### Clases sin consumo
+
+Cada tipo de clase define si sus reservas consumen cupo o bono (habitual) o no consumen nada. Cada sesión elige Según el tipo, Consume cupo o bono o Sin consumo. Las sesiones materializadas heredan el tipo; las excepciones propias se conservan al cambiar el tipo. Una clase sin consumo admite cualquier socio activo, incluso sin membresía, cupo ni saldo, y mantiene aforo, solapes y reglas de cancelación. No registra un cobro ni altera la tarifa del socio.
+
+Cambiar el consumo de un tipo o la excepción de una sesión exige siempre confirmar el impacto, incluso con cero reservas. El aviso indica las sesiones futuras afectadas y las reservas activas que se cancelarán; devuelve el cupo o bono utilizado y pide a los socios volver a reservar. Solo se modifican sesiones futuras; las empezadas conservan su condición y consumo histórico. Si las reservas o sesiones afectadas cambian entre aviso y guardado, se exige una confirmación actualizada. Crear una sesión o un tipo muestra la condición elegida antes de guardar. Restaurar el horario desde la plantilla conserva la excepción explícita de consumo; si el cambio de tipo alteraría el consumo heredado, debe editarse y confirmarse primero desde el formulario.
+
 ## 5. Calendario
 
 ### 5.1 Tipos de clase
@@ -213,7 +219,7 @@ Un socio puede reservar una instancia si:
 1. la instancia está programada y **no empezó**;
 2. **quedan plazas**;
 3. no tiene **otra reserva solapada** en el tiempo (no puede estar en dos sesiones a la vez);
-4. tiene **cupo del periodo de consumo o saldo de bono** disponible para el mes o semana de la clase.
+4. si la clase consume, tiene membresía y **cupo del periodo de consumo o saldo de bono** disponible para el mes o semana de la clase; una clase sin consumo no exige tarifa ni saldo.
 
 - **No hay lista de espera**: si está llena, no hay más opción.
 - El staff puede **crear reservas a nombre de un socio** (teléfono, mostrador), con las mismas reglas de cupo, **desde el detalle de la clase** (Semana, Hoy o Excepciones). No hay pantalla aparte de «Reservas» en el panel.
@@ -246,7 +252,7 @@ Las pantallas del socio y del staff están en [`app-flow.md`](./app-flow.md).
 | # | Regla |
 |---|---|
 | 1 | Una sola empresa. Puede haber más de un box. Tarifas, biblioteca, tipos de clase y equipo son de la empresa. Horario, cierres, plantilla y clases son de cada box. |
-| 2 | Una tarifa activa por socio, más un saldo de bono opcional. |
+| 2 | Como máximo una tarifa activa por socio, más un saldo de bono opcional. Las clases sin consumo admiten socios activos sin tarifa. |
 | 3 | El cupo se cuenta por la fecha de la clase: semana natural para tarifa semanal y mes natural para tarifa mensual. |
 | 4 | Dirigidas y opens tienen contadores separados; cada uno puede ser número, cero o Ilimitadas. El cupo del periodo se consume antes que el saldo de bono. Un cupo ilimitado no bloquea la reserva. |
 | 5 | El cupo no se acumula; el saldo de bono no caduca. |

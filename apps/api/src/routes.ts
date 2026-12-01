@@ -41,9 +41,12 @@ const file = z.string().meta({ format: "binary" }).optional();
 const classForm = z.object({
   name: z.string().min(1),
   kind: z.enum(["directed", "open"]),
+  consumesQuota: z.enum(["true", "false"]).optional(),
   image: file,
 });
 const classPatchForm = z.object({
+  consumesQuota: z.enum(["true", "false"]).optional(),
+  consumptionConfirmation: z.string().optional(),
   name: z.string().min(1).optional(),
   image: file,
 });
@@ -714,7 +717,7 @@ export function registerRoutes(
     admin,
     c.typeDto,
     async ({ body, image }) => {
-      const row = await catalog.createClassType(db, body, image);
+      const row = await catalog.createClassType(db, { ...body, consumesQuota: body.consumesQuota === undefined ? undefined : body.consumesQuota === "true" }, image);
       return { ...row, imageUrl: imageUrl(row.imageKey) };
     },
     {
@@ -729,7 +732,7 @@ export function registerRoutes(
     "/admin/class-types/:id",
     admin,
     c.typeDto,
-    async ({ params, body, image }) => {
+    async ({ params, body, image, user }) => {
       const [current] = await db
         .select()
         .from(classType)
@@ -738,8 +741,9 @@ export function registerRoutes(
       const row = await catalog.updateClassType(
         db,
         params.id,
-        { name: body.name ?? current.name },
+        { ...body, name: body.name ?? current.name, consumesQuota: body.consumesQuota === undefined ? undefined : body.consumesQuota === "true" },
         image,
+        user.id,
       );
       return { ...row, imageUrl: imageUrl(row.imageKey) };
     },

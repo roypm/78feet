@@ -6,11 +6,13 @@ export const dateTime = z.iso.datetime({ offset: true });
 export const error = z.object({
   error: z.object({ code: z.string(), message: z.string() }),
   detachCount: z.number().int().nonnegative().optional(),
+  confirmationToken: z.string().optional(),
 });
 export const ok = z.object({ ok: z.boolean() });
 export const identified = z.object({ id });
 export const boxDto = z.object({ id, name: z.string(), slug: z.string() });
 export const typeDto = z.object({
+  consumesQuota: z.boolean(),
   id,
   name: z.string(),
   slug: z.string(),
@@ -77,6 +79,8 @@ export const trainingDto = z.object({
 });
 export const trainingCard = trainingDto.omit({ phases: true });
 export const classDto = z.object({
+  consumesQuota: z.boolean(),
+  consumptionOverride: z.boolean().nullable(),
   id,
   boxId: id,
   boxName: z.string(),
@@ -121,7 +125,7 @@ export const bookingDto = z.object({
   id,
   instanceId: id,
   userId: id,
-  pool: z.enum(["quota_directed", "quota_open", "pack"]),
+  pool: z.enum(["quota_directed", "quota_open", "pack", "free"]),
   status: z.enum(["active", "cancelled"]),
   createdBy: id,
   createdAt: dateTime,

@@ -25,6 +25,7 @@ export function memberHasOverlap(params: {
 }
 
 export function evaluateBooking(params: {
+  consumesQuota?: boolean;
   now: Date;
   instance: ClassInstance;
   membership: MembershipSnapshot | null;
@@ -42,7 +43,7 @@ export function evaluateBooking(params: {
   if (instanceHasStarted(params.now, params.instance.startAt)) {
     throw new DomainError("FORBIDDEN");
   }
-  if (!params.membership || params.membership.endedAt !== null || !params.tariff) {
+  if (params.consumesQuota !== false && (!params.membership || params.membership.endedAt !== null || !params.tariff)) {
     throw new DomainError("NO_MEMBERSHIP");
   }
   if (
@@ -58,6 +59,9 @@ export function evaluateBooking(params: {
   if (activeBookingsOnInstance(params.bookings, params.instance.id).length >= params.instance.capacity) {
     throw new DomainError("FULL");
   }
+
+  if (params.consumesQuota === false) return { pool: "free" };
+  if (!params.tariff) throw new DomainError("NO_MEMBERSHIP");
 
   const pool = assignPool({
     consumptionModel: params.tariff.consumptionModel,

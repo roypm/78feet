@@ -1,3 +1,8 @@
+import {
+  lockConsumptionRules,
+  confirmConsumptionChange,
+  cancelConsumptionBookings,
+} from "./class-consumption.ts";
 import { validateImage } from "./profiles.ts";
 import { randomUUID } from "node:crypto";
 import { asc, desc, eq, sql } from "drizzle-orm";
@@ -114,16 +119,41 @@ export async function updateClassType(
   id: string,
   input: ClassTypePatch,
   image?: { mimeType: string; data: Buffer } | null,
+  actorId?: string,
+  now = new Date(),
 ) {
   const values = classTypePatchSchema.parse(input);
   if (image) validateImage(image.data, image.mimeType);
   return db.transaction(async (tx) => {
+    await lockConsumptionRules(tx);
     const [existing] = await tx
       .select()
       .from(classType)
       .where(eq(classType.id, id))
-      .for("update");
+      .for("no key update");
     if (!existing) throw new DomainError("FORBIDDEN");
+    const { consumptionConfirmation, ...update } = values;
+    if (
+      values.consumesQuota !== undefined &&
+      values.consumesQuota !== existing.consumesQuota
+    ) {
+      if (!actorId) throw new DomainError("FORBIDDEN");
+      const affected = await tx.execute<{ id: string }>(
+        sql`SELECT id FROM class_instance WHERE class_type_id=${id}::uuid AND consumption_override IS NULL AND start_at>${now} AND status='scheduled' ORDER BY id`,
+      );
+      const ids = affected.rows.map((i) => i.id);
+      await tx.execute(
+        sql`UPDATE class_instance SET consumption_override=${existing.consumesQuota} WHERE class_type_id=${id}::uuid AND consumption_override IS NULL AND start_at<=${now}`,
+      );
+      await confirmConsumptionChange(
+        tx,
+        ids,
+        `type:${id}:${existing.consumesQuota}:${values.consumesQuota}`,
+        consumptionConfirmation,
+      );
+      await cancelConsumptionBookings(tx, ids, actorId, now);
+      // Freeze the previous rule on past sessions so their display remains historical.
+    }
     let imageKey = existing.imageKey;
     if (image !== undefined) {
       imageKey = image ? `db_${randomUUID()}` : null;
@@ -132,7 +162,7 @@ export async function updateClassType(
     }
     const [updated] = await tx
       .update(classType)
-      .set({ ...values, imageKey })
+      .set({ ...update, imageKey })
       .where(eq(classType.id, id))
       .returning();
     if (existing.imageKey && existing.imageKey !== imageKey)

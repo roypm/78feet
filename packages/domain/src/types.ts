@@ -6,7 +6,7 @@ export type TariffBilling = "monthly" | "quarterly" | "semiannual" | "annual" | 
 export type PaymentBilling = "monthly" | "quarterly" | "semiannual" | "annual" | "one_time";
 export type ClassKind = "directed" | "open";
 export type InstanceStatus = "scheduled" | "cancelled";
-export type BookingPool = "quota_directed" | "quota_open" | "pack";
+export type BookingPool = "quota_directed" | "quota_open" | "pack" | "free";
 export type BookingStatus = "active" | "cancelled";
 export type EndedReason = "change" | "cancelled";
 

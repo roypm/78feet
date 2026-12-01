@@ -1107,6 +1107,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -1163,6 +1164,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -1178,6 +1180,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -1193,6 +1196,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -1208,6 +1212,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -1245,6 +1250,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -1290,6 +1296,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -1305,6 +1312,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -1320,6 +1328,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -1335,6 +1344,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -1350,6 +1360,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -1365,6 +1376,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -1380,6 +1392,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -1395,6 +1408,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -1410,6 +1424,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -1468,6 +1483,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -1483,6 +1499,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -1498,6 +1515,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -1513,6 +1531,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -1528,6 +1547,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -1543,6 +1563,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -1558,6 +1579,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -1573,6 +1595,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -1588,6 +1611,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -1628,6 +1652,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -1643,6 +1668,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -1658,6 +1684,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -1673,6 +1700,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -1688,6 +1716,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -1703,6 +1732,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -1718,6 +1748,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -1733,6 +1764,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -1748,6 +1780,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -1797,6 +1830,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -1812,6 +1846,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -1827,6 +1862,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -1842,6 +1878,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -1857,6 +1894,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -1872,6 +1910,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -1887,6 +1926,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -1902,6 +1942,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -1917,6 +1958,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -1957,6 +1999,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -1972,6 +2015,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -1987,6 +2031,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -2002,6 +2047,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -2017,6 +2063,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -2032,6 +2079,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -2047,6 +2095,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -2062,6 +2111,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -2077,6 +2127,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -2129,6 +2180,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -2144,6 +2196,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -2159,6 +2212,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -2174,6 +2228,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -2189,6 +2244,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -2204,6 +2260,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -2219,6 +2276,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -2234,6 +2292,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -2249,6 +2308,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -2320,6 +2380,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -2335,6 +2396,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -2350,6 +2412,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -2365,6 +2428,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -2380,6 +2444,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -2395,6 +2460,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -2410,6 +2476,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -2425,6 +2492,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -2440,6 +2508,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -2475,7 +2544,7 @@ export interface operations {
                             /** Format: uuid */
                             userId: string;
                             /** @enum {string} */
-                            pool: "quota_directed" | "quota_open" | "pack";
+                            pool: "quota_directed" | "quota_open" | "pack" | "free";
                             /** @enum {string} */
                             status: "active" | "cancelled";
                             /** Format: uuid */
@@ -2531,6 +2600,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -2546,6 +2616,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -2561,6 +2632,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -2576,6 +2648,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -2591,6 +2664,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -2606,6 +2680,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -2621,6 +2696,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -2636,6 +2712,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -2651,6 +2728,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -2686,7 +2764,7 @@ export interface operations {
                             /** Format: uuid */
                             userId: string;
                             /** @enum {string} */
-                            pool: "quota_directed" | "quota_open" | "pack";
+                            pool: "quota_directed" | "quota_open" | "pack" | "free";
                             /** @enum {string} */
                             status: "active" | "cancelled";
                             /** Format: uuid */
@@ -2742,6 +2820,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -2757,6 +2836,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -2772,6 +2852,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -2787,6 +2868,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -2802,6 +2884,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -2817,6 +2900,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -2832,6 +2916,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -2847,6 +2932,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -2862,6 +2948,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -2887,6 +2974,8 @@ export interface operations {
                 };
                 content: {
                     "application/json": {
+                        consumesQuota: boolean;
+                        consumptionOverride: boolean | null;
                         /** Format: uuid */
                         id: string;
                         /** Format: uuid */
@@ -2930,6 +3019,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -2945,6 +3035,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -2960,6 +3051,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -2975,6 +3067,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -2990,6 +3083,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -3005,6 +3099,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -3020,6 +3115,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -3035,6 +3131,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -3050,6 +3147,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -3073,6 +3171,8 @@ export interface operations {
                 };
                 content: {
                     "application/json": {
+                        consumesQuota: boolean;
+                        consumptionOverride: boolean | null;
                         /** Format: uuid */
                         id: string;
                         /** Format: uuid */
@@ -3144,6 +3244,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -3159,6 +3260,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -3174,6 +3276,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -3189,6 +3292,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -3204,6 +3308,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -3219,6 +3324,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -3234,6 +3340,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -3249,6 +3356,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -3264,6 +3372,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -3299,7 +3408,7 @@ export interface operations {
                         /** Format: uuid */
                         userId: string;
                         /** @enum {string} */
-                        pool: "quota_directed" | "quota_open" | "pack";
+                        pool: "quota_directed" | "quota_open" | "pack" | "free";
                         /** @enum {string} */
                         status: "active" | "cancelled";
                         /** Format: uuid */
@@ -3343,6 +3452,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -3358,6 +3468,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -3373,6 +3484,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -3388,6 +3500,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -3403,6 +3516,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -3418,6 +3532,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -3433,6 +3548,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -3448,6 +3564,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -3463,6 +3580,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -3493,7 +3611,7 @@ export interface operations {
                         /** Format: uuid */
                         userId: string;
                         /** @enum {string} */
-                        pool: "quota_directed" | "quota_open" | "pack";
+                        pool: "quota_directed" | "quota_open" | "pack" | "free";
                         /** @enum {string} */
                         status: "active" | "cancelled";
                         /** Format: uuid */
@@ -3537,6 +3655,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -3552,6 +3671,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -3567,6 +3687,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -3582,6 +3703,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -3597,6 +3719,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -3612,6 +3735,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -3627,6 +3751,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -3642,6 +3767,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -3657,6 +3783,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -3694,7 +3821,7 @@ export interface operations {
                         /** Format: uuid */
                         userId: string;
                         /** @enum {string} */
-                        pool: "quota_directed" | "quota_open" | "pack";
+                        pool: "quota_directed" | "quota_open" | "pack" | "free";
                         /** @enum {string} */
                         status: "active" | "cancelled";
                         /** Format: uuid */
@@ -3738,6 +3865,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -3753,6 +3881,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -3768,6 +3897,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -3783,6 +3913,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -3798,6 +3929,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -3813,6 +3945,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -3828,6 +3961,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -3843,6 +3977,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -3858,6 +3993,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -3890,7 +4026,7 @@ export interface operations {
                         /** Format: uuid */
                         userId: string;
                         /** @enum {string} */
-                        pool: "quota_directed" | "quota_open" | "pack";
+                        pool: "quota_directed" | "quota_open" | "pack" | "free";
                         /** @enum {string} */
                         status: "active" | "cancelled";
                         /** Format: uuid */
@@ -3934,6 +4070,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -3949,6 +4086,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -3964,6 +4102,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -3979,6 +4118,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -3994,6 +4134,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -4009,6 +4150,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -4024,6 +4166,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -4039,6 +4182,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -4054,6 +4198,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -4144,6 +4289,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -4159,6 +4305,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -4174,6 +4321,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -4189,6 +4337,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -4204,6 +4353,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -4219,6 +4369,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -4234,6 +4385,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -4249,6 +4401,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -4264,6 +4417,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -4354,6 +4508,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -4369,6 +4524,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -4384,6 +4540,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -4399,6 +4556,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -4414,6 +4572,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -4429,6 +4588,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -4444,6 +4604,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -4459,6 +4620,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -4474,6 +4636,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -4515,6 +4678,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -4530,6 +4694,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -4545,6 +4710,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -4560,6 +4726,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -4575,6 +4742,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -4590,6 +4758,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -4605,6 +4774,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -4620,6 +4790,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -4635,6 +4806,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -4711,6 +4883,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -4726,6 +4899,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -4741,6 +4915,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -4756,6 +4931,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -4771,6 +4947,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -4786,6 +4963,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -4801,6 +4979,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -4816,6 +4995,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -4831,6 +5011,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -4918,6 +5099,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -4933,6 +5115,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -4948,6 +5131,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -4963,6 +5147,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -4978,6 +5163,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -4993,6 +5179,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -5008,6 +5195,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -5023,6 +5211,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -5038,6 +5227,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -5111,6 +5301,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -5126,6 +5317,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -5141,6 +5333,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -5156,6 +5349,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -5171,6 +5365,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -5186,6 +5381,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -5201,6 +5397,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -5216,6 +5413,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -5231,6 +5429,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -5291,6 +5490,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -5306,6 +5506,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -5321,6 +5522,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -5336,6 +5538,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -5351,6 +5554,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -5366,6 +5570,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -5381,6 +5586,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -5396,6 +5602,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -5411,6 +5618,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -5471,6 +5679,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -5486,6 +5695,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -5501,6 +5711,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -5516,6 +5727,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -5531,6 +5743,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -5546,6 +5759,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -5561,6 +5775,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -5576,6 +5791,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -5591,6 +5807,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -5657,6 +5874,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -5672,6 +5890,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -5687,6 +5906,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -5702,6 +5922,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -5717,6 +5938,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -5732,6 +5954,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -5747,6 +5970,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -5762,6 +5986,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -5777,6 +6002,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -5826,6 +6052,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -5841,6 +6068,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -5856,6 +6084,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -5871,6 +6100,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -5886,6 +6116,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -5901,6 +6132,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -5916,6 +6148,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -5931,6 +6164,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -5946,6 +6180,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -5991,6 +6226,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -6006,6 +6242,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -6021,6 +6258,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -6036,6 +6274,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -6051,6 +6290,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -6066,6 +6306,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -6081,6 +6322,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -6096,6 +6338,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -6111,6 +6354,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -6154,6 +6398,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -6169,6 +6414,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -6184,6 +6430,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -6199,6 +6446,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -6214,6 +6462,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -6229,6 +6478,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -6244,6 +6494,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -6259,6 +6510,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -6274,6 +6526,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -6316,6 +6569,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -6331,6 +6585,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -6346,6 +6601,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -6361,6 +6617,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -6376,6 +6633,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -6391,6 +6649,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -6406,6 +6665,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -6421,6 +6681,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -6436,6 +6697,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -6498,6 +6760,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -6513,6 +6776,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -6528,6 +6792,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -6543,6 +6808,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -6558,6 +6824,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -6573,6 +6840,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -6588,6 +6856,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -6603,6 +6872,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -6618,6 +6888,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -6691,6 +6962,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -6706,6 +6978,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -6721,6 +6994,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -6736,6 +7010,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -6751,6 +7026,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -6766,6 +7042,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -6781,6 +7058,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -6796,6 +7074,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -6811,6 +7090,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -6871,6 +7151,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -6886,6 +7167,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -6901,6 +7183,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -6916,6 +7199,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -6931,6 +7215,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -6946,6 +7231,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -6961,6 +7247,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -6976,6 +7263,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -6991,6 +7279,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -7064,6 +7353,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -7079,6 +7369,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -7094,6 +7385,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -7109,6 +7401,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -7124,6 +7417,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -7139,6 +7433,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -7154,6 +7449,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -7169,6 +7465,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -7184,6 +7481,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -7226,6 +7524,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -7241,6 +7540,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -7256,6 +7556,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -7271,6 +7572,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -7286,6 +7588,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -7301,6 +7604,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -7316,6 +7620,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -7331,6 +7636,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -7346,6 +7652,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -7396,6 +7703,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -7411,6 +7719,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -7426,6 +7735,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -7441,6 +7751,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -7456,6 +7767,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -7471,6 +7783,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -7486,6 +7799,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -7501,6 +7815,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -7516,6 +7831,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -7581,6 +7897,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -7596,6 +7913,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -7611,6 +7929,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -7626,6 +7945,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -7641,6 +7961,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -7656,6 +7977,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -7671,6 +7993,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -7686,6 +8009,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -7701,6 +8025,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -7768,6 +8093,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -7783,6 +8109,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -7798,6 +8125,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -7813,6 +8141,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -7828,6 +8157,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -7843,6 +8173,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -7858,6 +8189,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -7873,6 +8205,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -7888,6 +8221,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -7958,6 +8292,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -7973,6 +8308,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -7988,6 +8324,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -8003,6 +8340,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -8018,6 +8356,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -8033,6 +8372,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -8048,6 +8388,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -8063,6 +8404,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -8078,6 +8420,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -8142,6 +8485,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -8157,6 +8501,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -8172,6 +8517,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -8187,6 +8533,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -8202,6 +8549,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -8217,6 +8565,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -8232,6 +8581,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -8247,6 +8597,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -8262,6 +8613,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -8358,6 +8710,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -8373,6 +8726,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -8388,6 +8742,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -8403,6 +8758,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -8418,6 +8774,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -8433,6 +8790,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -8448,6 +8806,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -8463,6 +8822,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -8478,6 +8838,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -8517,6 +8878,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -8532,6 +8894,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -8547,6 +8910,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -8562,6 +8926,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -8577,6 +8942,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -8592,6 +8958,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -8607,6 +8974,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -8622,6 +8990,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -8637,6 +9006,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -8698,6 +9068,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -8713,6 +9084,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -8728,6 +9100,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -8743,6 +9116,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -8758,6 +9132,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -8773,6 +9148,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -8788,6 +9164,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -8803,6 +9180,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -8818,6 +9196,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -8885,6 +9264,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -8900,6 +9280,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -8915,6 +9296,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -8930,6 +9312,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -8945,6 +9328,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -8960,6 +9344,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -8975,6 +9360,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -8990,6 +9376,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -9005,6 +9392,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -9045,6 +9433,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -9060,6 +9449,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -9075,6 +9465,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -9090,6 +9481,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -9105,6 +9497,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -9120,6 +9513,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -9135,6 +9529,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -9150,6 +9545,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -9165,6 +9561,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -9211,6 +9608,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -9226,6 +9624,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -9241,6 +9640,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -9256,6 +9656,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -9271,6 +9672,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -9286,6 +9688,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -9301,6 +9704,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -9316,6 +9720,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -9331,6 +9736,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -9379,6 +9785,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -9394,6 +9801,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -9409,6 +9817,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -9424,6 +9833,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -9439,6 +9849,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -9454,6 +9865,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -9469,6 +9881,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -9484,6 +9897,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -9499,6 +9913,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -9551,6 +9966,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -9566,6 +9982,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -9581,6 +9998,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -9596,6 +10014,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -9611,6 +10030,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -9626,6 +10046,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -9641,6 +10062,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -9656,6 +10078,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -9671,6 +10094,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -9742,6 +10166,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -9757,6 +10182,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -9772,6 +10198,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -9787,6 +10214,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -9802,6 +10230,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -9817,6 +10246,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -9832,6 +10262,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -9847,6 +10278,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -9862,6 +10294,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -9883,6 +10316,7 @@ export interface operations {
                 };
                 content: {
                     "application/json": {
+                        consumesQuota: boolean;
                         /** Format: uuid */
                         id: string;
                         name: string;
@@ -9906,6 +10340,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -9921,6 +10356,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -9936,6 +10372,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -9951,6 +10388,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -9966,6 +10404,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -9981,6 +10420,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -9996,6 +10436,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -10011,6 +10452,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -10026,6 +10468,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -10044,6 +10487,8 @@ export interface operations {
                     name: string;
                     /** @enum {string} */
                     kind: "directed" | "open";
+                    /** @enum {string} */
+                    consumesQuota?: "true" | "false";
                     /** Format: binary */
                     image?: Blob;
                 };
@@ -10057,6 +10502,7 @@ export interface operations {
                 };
                 content: {
                     "application/json": {
+                        consumesQuota: boolean;
                         /** Format: uuid */
                         id: string;
                         name: string;
@@ -10080,6 +10526,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -10095,6 +10542,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -10110,6 +10558,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -10125,6 +10574,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -10140,6 +10590,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -10155,6 +10606,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -10170,6 +10622,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -10185,6 +10638,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -10200,6 +10654,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -10239,6 +10694,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -10254,6 +10710,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -10269,6 +10726,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -10284,6 +10742,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -10299,6 +10758,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -10314,6 +10774,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -10329,6 +10790,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -10344,6 +10806,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -10359,6 +10822,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -10376,6 +10840,9 @@ export interface operations {
         requestBody: {
             content: {
                 "multipart/form-data": {
+                    /** @enum {string} */
+                    consumesQuota?: "true" | "false";
+                    consumptionConfirmation?: string;
                     name?: string;
                     /** Format: binary */
                     image?: Blob;
@@ -10390,6 +10857,7 @@ export interface operations {
                 };
                 content: {
                     "application/json": {
+                        consumesQuota: boolean;
                         /** Format: uuid */
                         id: string;
                         name: string;
@@ -10413,6 +10881,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -10428,6 +10897,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -10443,6 +10913,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -10458,6 +10929,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -10473,6 +10945,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -10488,6 +10961,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -10503,6 +10977,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -10518,6 +10993,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -10533,6 +11009,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -10577,6 +11054,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -10592,6 +11070,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -10607,6 +11086,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -10622,6 +11102,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -10637,6 +11118,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -10652,6 +11134,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -10667,6 +11150,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -10682,6 +11166,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -10697,6 +11182,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -10734,6 +11220,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -10749,6 +11236,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -10764,6 +11252,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -10779,6 +11268,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -10794,6 +11284,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -10809,6 +11300,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -10824,6 +11316,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -10839,6 +11332,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -10854,6 +11348,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -10891,6 +11386,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -10906,6 +11402,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -10921,6 +11418,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -10958,6 +11456,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -10973,6 +11472,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -10988,6 +11488,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -11048,6 +11549,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -11063,6 +11565,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -11078,6 +11581,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -11093,6 +11597,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -11108,6 +11613,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -11123,6 +11629,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -11138,6 +11645,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -11153,6 +11661,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -11168,6 +11677,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -11228,6 +11738,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -11243,6 +11754,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -11258,6 +11770,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -11273,6 +11786,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -11288,6 +11802,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -11303,6 +11818,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -11318,6 +11834,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -11333,6 +11850,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -11348,6 +11866,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -11403,6 +11922,7 @@ export interface operations {
                             }[];
                         }[];
                         classType: {
+                            consumesQuota: boolean;
                             /** Format: uuid */
                             id: string;
                             name: string;
@@ -11432,6 +11952,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -11447,6 +11968,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -11462,6 +11984,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -11477,6 +12000,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -11492,6 +12016,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -11507,6 +12032,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -11522,6 +12048,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -11537,6 +12064,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -11552,6 +12080,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -11594,6 +12123,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -11609,6 +12139,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -11624,6 +12155,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -11639,6 +12171,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -11654,6 +12187,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -11669,6 +12203,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -11684,6 +12219,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -11699,6 +12235,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -11714,6 +12251,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -11757,6 +12295,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -11772,6 +12311,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -11787,6 +12327,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -11802,6 +12343,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -11817,6 +12359,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -11832,6 +12375,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -11847,6 +12391,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -11862,6 +12407,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -11877,6 +12423,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -11919,6 +12466,7 @@ export interface operations {
                             }[];
                         }[];
                         classType: {
+                            consumesQuota: boolean;
                             /** Format: uuid */
                             id: string;
                             name: string;
@@ -11948,6 +12496,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -11963,6 +12512,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -11978,6 +12528,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -11993,6 +12544,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -12008,6 +12560,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -12023,6 +12576,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -12038,6 +12592,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -12053,6 +12608,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -12068,6 +12624,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -12110,6 +12667,7 @@ export interface operations {
                             }[];
                         }[];
                         classType: {
+                            consumesQuota: boolean;
                             /** Format: uuid */
                             id: string;
                             name: string;
@@ -12139,6 +12697,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -12154,6 +12713,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -12169,6 +12729,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -12184,6 +12745,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -12199,6 +12761,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -12214,6 +12777,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -12229,6 +12793,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -12244,6 +12809,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -12259,6 +12825,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -12301,6 +12868,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -12316,6 +12884,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -12331,6 +12900,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -12346,6 +12916,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -12361,6 +12932,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -12376,6 +12948,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -12391,6 +12964,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -12406,6 +12980,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -12421,6 +12996,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -12479,6 +13055,7 @@ export interface operations {
                                 }[];
                             }[];
                             classType: {
+                                consumesQuota: boolean;
                                 /** Format: uuid */
                                 id: string;
                                 name: string;
@@ -12510,6 +13087,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -12525,6 +13103,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -12540,6 +13119,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -12555,6 +13135,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -12570,6 +13151,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -12585,6 +13167,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -12600,6 +13183,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -12615,6 +13199,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -12630,6 +13215,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -12659,6 +13245,8 @@ export interface operations {
                 content: {
                     "application/json": {
                         items: {
+                            consumesQuota: boolean;
+                            consumptionOverride: boolean | null;
                             /** Format: uuid */
                             id: string;
                             /** Format: uuid */
@@ -12711,6 +13299,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -12726,6 +13315,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -12741,6 +13331,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -12756,6 +13347,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -12771,6 +13363,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -12786,6 +13379,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -12801,6 +13395,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -12816,6 +13411,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -12831,6 +13427,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -12846,6 +13443,7 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": {
+                    consumptionOverride?: boolean | null;
                     date: string;
                     startTime: string;
                     endTime: string;
@@ -12884,6 +13482,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -12899,6 +13498,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -12914,6 +13514,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -12929,6 +13530,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -12944,6 +13546,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -12959,6 +13562,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -12974,6 +13578,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -12989,6 +13594,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -13004,6 +13610,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -13027,6 +13634,8 @@ export interface operations {
                 };
                 content: {
                     "application/json": {
+                        consumesQuota: boolean;
+                        consumptionOverride: boolean | null;
                         /** Format: uuid */
                         id: string;
                         /** Format: uuid */
@@ -13115,6 +13724,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -13130,6 +13740,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -13145,6 +13756,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -13160,6 +13772,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -13175,6 +13788,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -13190,6 +13804,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -13205,6 +13820,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -13220,6 +13836,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -13235,6 +13852,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -13275,6 +13893,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -13290,6 +13909,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -13305,6 +13925,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -13320,6 +13941,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -13335,6 +13957,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -13350,6 +13973,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -13365,6 +13989,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -13380,6 +14005,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -13395,6 +14021,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -13412,6 +14039,8 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": {
+                    consumptionOverride?: boolean | null;
+                    consumptionConfirmation?: string;
                     startTime?: string;
                     endTime?: string;
                     /** Format: uuid */
@@ -13454,6 +14083,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -13469,6 +14099,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -13484,6 +14115,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -13499,6 +14131,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -13514,6 +14147,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -13529,6 +14163,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -13544,6 +14179,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -13559,6 +14195,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -13574,6 +14211,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -13615,6 +14253,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -13630,6 +14269,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -13645,6 +14285,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -13660,6 +14301,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -13675,6 +14317,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -13690,6 +14333,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -13705,6 +14349,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -13720,6 +14365,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -13735,6 +14381,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -13759,6 +14406,8 @@ export interface operations {
                 };
                 content: {
                     "application/json": {
+                        consumesQuota: boolean;
+                        consumptionOverride: boolean | null;
                         /** Format: uuid */
                         id: string;
                         /** Format: uuid */
@@ -13802,6 +14451,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -13817,6 +14467,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -13832,6 +14483,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -13847,6 +14499,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -13862,6 +14515,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -13877,6 +14531,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -13892,6 +14547,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -13907,6 +14563,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -13922,6 +14579,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -13946,6 +14604,8 @@ export interface operations {
                 };
                 content: {
                     "application/json": {
+                        consumesQuota: boolean;
+                        consumptionOverride: boolean | null;
                         /** Format: uuid */
                         id: string;
                         /** Format: uuid */
@@ -13999,6 +14659,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -14014,6 +14675,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -14029,6 +14691,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -14044,6 +14707,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -14059,6 +14723,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -14074,6 +14739,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -14089,6 +14755,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -14104,6 +14771,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -14119,6 +14787,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -14174,6 +14843,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -14189,6 +14859,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -14204,6 +14875,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -14219,6 +14891,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -14234,6 +14907,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -14249,6 +14923,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -14264,6 +14939,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -14279,6 +14955,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -14294,6 +14971,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -14350,6 +15028,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -14365,6 +15044,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -14380,6 +15060,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -14395,6 +15076,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -14410,6 +15092,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -14425,6 +15108,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -14440,6 +15124,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -14455,6 +15140,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -14470,6 +15156,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -14513,6 +15200,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -14528,6 +15216,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -14543,6 +15232,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -14558,6 +15248,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -14573,6 +15264,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -14588,6 +15280,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -14603,6 +15296,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -14618,6 +15312,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -14633,6 +15328,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -14689,6 +15385,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -14704,6 +15401,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -14719,6 +15417,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -14734,6 +15433,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -14749,6 +15449,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -14764,6 +15465,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -14779,6 +15481,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -14794,6 +15497,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -14809,6 +15513,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -14880,6 +15585,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -14895,6 +15601,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -14910,6 +15617,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -14925,6 +15633,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -14940,6 +15649,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -14955,6 +15665,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -14970,6 +15681,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -14985,6 +15697,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };
@@ -15000,6 +15713,7 @@ export interface operations {
                             message: string;
                         };
                         detachCount?: number;
+                        confirmationToken?: string;
                     };
                 };
             };

@@ -11,6 +11,8 @@ import type { Database } from "@78feet/db/connection";
 import { getTraining } from "./trainings.ts";
 
 export type CalendarClass = {
+  consumesQuota: boolean;
+  consumptionOverride: boolean | null;
   id: string;
   boxId: string;
   boxName: string;
@@ -35,7 +37,7 @@ export type CalendarClass = {
 };
 async function calendarRows(db: Database, where: SQL, viewerId: string | null) {
   return (
-    await db.execute<CalendarClass>(sql`SELECT i.id,i.box_id AS "boxId",bx.name AS "boxName",i.date::text,i.start_at::text AS "startAt",i.end_at::text AS "endAt",t.name,i.class_type_id AS "classTypeId",CASE WHEN t.image_key IS NULL THEN NULL ELSE '/api/v1/class-type-images/'||t.image_key END AS "imageUrl",i.kind,i.status,i.capacity,
+    await db.execute<CalendarClass>(sql`SELECT coalesce(i.consumption_override,t.consumes_quota) AS "consumesQuota",i.consumption_override AS "consumptionOverride",i.id,i.box_id AS "boxId",bx.name AS "boxName",i.date::text,i.start_at::text AS "startAt",i.end_at::text AS "endAt",t.name,i.class_type_id AS "classTypeId",CASE WHEN t.image_key IS NULL THEN NULL ELSE '/api/v1/class-type-images/'||t.image_key END AS "imageUrl",i.kind,i.status,i.capacity,
     coalesce(b.n,0)::int AS "bookedCount",greatest(0,i.capacity-coalesce(b.n,0))::int AS "freeSpots",c.first_name||' '||c.last_name AS "coachName",
     EXISTS(SELECT 1 FROM booking mine WHERE mine.instance_id=i.id AND mine.user_id=${viewerId}::uuid AND mine.status='active') AS "bookedByMe",(i.template_id IS NULL OR i.edited_at IS NOT NULL) AS "isException",i.training_id AS "trainingId",(i.template_id IS NULL) AS "isExtra",(i.template_id IS NOT NULL AND i.edited_at IS NOT NULL) AS "isModified",CASE WHEN img.updated_at IS NULL THEN NULL ELSE '/api/v1/profile-images/'||c.id||'?v='||floor(extract(epoch FROM img.updated_at)*1000)::text END AS "coachProfileImageUrl"
     FROM class_instance i JOIN class_type t ON t.id=i.class_type_id JOIN box bx ON bx.id=i.box_id LEFT JOIN "user" c ON c.id=i.coach_id LEFT JOIN user_profile_image img ON img.user_id=c.id

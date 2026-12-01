@@ -4,7 +4,7 @@ import { sql } from "drizzle-orm"
 
 const bytea = customType<{ data: Buffer }>({ dataType: () => "bytea" });
 
-export const bookingPool = pgEnum("BookingPool", ['quota_directed', 'quota_open', 'pack'])
+export const bookingPool = pgEnum("BookingPool", ['quota_directed', 'quota_open', 'pack', 'free'])
 export const bookingStatus = pgEnum("BookingStatus", ['active', 'cancelled'])
 export const classKind = pgEnum("ClassKind", ['directed', 'open'])
 export const endedReason = pgEnum("EndedReason", ['change', 'cancelled'])
@@ -181,6 +181,7 @@ export const membership = pgTable("membership", {
 ]);
 
 export const classInstance = pgTable("class_instance", {
+	consumptionOverride: boolean("consumption_override"),
 	id: uuid().defaultRandom().primaryKey().notNull(),
 	templateId: uuid("template_id"),
 	date: date().notNull(),
@@ -280,6 +281,7 @@ export const training = pgTable("training", {
 ]);
 
 export const classType = pgTable("class_type", {
+	consumesQuota: boolean("consumes_quota").default(true).notNull(),
 	id: uuid().defaultRandom().primaryKey().notNull(),
 	name: text().notNull(),
 	kind: classKind().notNull(),

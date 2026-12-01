@@ -27,7 +27,7 @@ export const tariffBillingSchema = z.enum(["monthly", "quarterly", "semiannual",
 export const paymentBillingSchema = z.enum(["monthly", "quarterly", "semiannual", "annual", "one_time"]);
 export const classKindSchema = z.enum(["directed", "open"]);
 export const instanceStatusSchema = z.enum(["scheduled", "cancelled"]);
-export const bookingPoolSchema = z.enum(["quota_directed", "quota_open", "pack"]);
+export const bookingPoolSchema = z.enum(["quota_directed", "quota_open", "pack", "free"]);
 export const bookingStatusSchema = z.enum(["active", "cancelled"]);
 export const errorCodeSchema = z.enum(ERROR_CODES);
 
@@ -262,10 +262,13 @@ export const applyTemplateDraftSchema = z.object({
 export const classTypeWriteSchema = z.object({
   name: z.string().trim().min(1, "El nombre es obligatorio"),
   kind: classKindSchema,
+  consumesQuota: z.boolean().optional(),
 });
 
 export const classTypePatchSchema = z
   .object({
+    consumesQuota: z.boolean().optional(),
+    consumptionConfirmation: z.string().optional(),
     name: z.string().trim().min(1, "El nombre es obligatorio").optional(),
   })
   .refine((value) => Object.keys(value).length > 0, { message: "Nada para actualizar" });
@@ -301,6 +304,8 @@ export const trainingListQuerySchema = z.object({
 
 export const patchInstanceSchema = z
   .object({
+    consumptionOverride: z.boolean().nullable().optional(),
+    consumptionConfirmation: z.string().optional(),
     startTime: clockSchema.optional(),
     endTime: clockSchema.optional(),
     classTypeId: z.string().uuid().optional(),
@@ -316,6 +321,7 @@ export const patchInstanceSchema = z
   });
 
 export const createInstanceSchema = z.object({
+  consumptionOverride: z.boolean().nullable().optional(),
   date: isoDateSchema,
   startTime: clockSchema,
   endTime: clockSchema,

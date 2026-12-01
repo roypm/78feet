@@ -30,7 +30,11 @@ export class DomainError extends Error {
   readonly code: ErrorCode;
   readonly details: Record<string, unknown> | undefined;
 
-  constructor(code: ErrorCode, message: string = errorMessages[code], details?: Record<string, unknown>) {
+  constructor(
+    code: ErrorCode,
+    message: string = errorMessages[code],
+    details?: Record<string, unknown>,
+  ) {
     super(message);
     this.name = "DomainError";
     this.code = code;
@@ -41,11 +45,18 @@ export class DomainError extends Error {
 export function apiErrorBody(error: DomainError): {
   error: { code: ErrorCode; message: string };
   detachCount?: number;
+  confirmationToken?: string;
 } {
-  const body: { error: { code: ErrorCode; message: string }; detachCount?: number } = {
+  const body: {
+    error: { code: ErrorCode; message: string };
+    detachCount?: number;
+    confirmationToken?: string;
+  } = {
     error: { code: error.code, message: error.message },
   };
   const detachCount = error.details?.detachCount;
   if (typeof detachCount === "number") body.detachCount = detachCount;
+  if (typeof error.details?.confirmationToken === "string")
+    body.confirmationToken = error.details.confirmationToken;
   return body;
 }

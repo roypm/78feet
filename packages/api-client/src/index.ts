@@ -7,6 +7,7 @@ export class ApiError extends Error {
     readonly code: string,
     message: string,
     readonly detachCount?: number,
+    readonly confirmationToken?: string,
   ) {
     super(message);
     this.name = "ApiError";
@@ -63,12 +64,14 @@ export function createApiClient(options: ClientOptions = {}) {
         const value = body as {
           error?: { code?: string; message?: string };
           detachCount?: number;
+          confirmationToken?: string;
         } | null;
         throw new ApiError(
           response.status,
           value?.error?.code ?? "HTTP_ERROR",
           value?.error?.message ?? "No se pudo completar la operación",
           value?.detachCount,
+          value?.confirmationToken,
         );
       }
     },
@@ -102,12 +105,14 @@ export async function requestJson<T>(
     const value = body as {
       error?: { code?: string; message?: string };
       detachCount?: number;
+      confirmationToken?: string;
     } | null;
     throw new ApiError(
       response.status,
       value?.error?.code ?? "HTTP_ERROR",
       value?.error?.message ?? "No se pudo completar la operación",
       value?.detachCount,
+      value?.confirmationToken,
     );
   }
   return response.json() as Promise<T>;

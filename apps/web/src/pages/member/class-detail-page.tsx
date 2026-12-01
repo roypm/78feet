@@ -38,6 +38,7 @@ export default function Page() {
             toolbar={<p className="text-sm tabular-nums text-muted-foreground">{detail.bookedCount}/{detail.capacity} · {freeSpotLabel(detail.freeSpots)}</p>}
           />
           <ModuleBody>
+            {!detail.consumesQuota ? <Badge variant="outline">Sin consumo · No descuenta cupo ni bono</Badge> : null}
             {detail.coachName ? (
               <div className="flex min-w-0 items-center gap-3">
                 <ProfileAvatar name={detail.coachName} imageUrl={detail.coachProfileImageUrl} />

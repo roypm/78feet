@@ -288,7 +288,7 @@ Invariante: un entrenamiento guardado tiene al menos una fase y cada fase al men
 | `id` | uuid | |
 | `instance_id` | uuid | FK `class_instance` |
 | `user_id` | uuid | FK `user` (siempre rol `member`) |
-| `pool` | enum | `quota_directed` \| `quota_open` \| `pack` |
+| `pool` | enum | `quota_directed` \| `quota_open` \| `pack` \| `free` |
 | `status` | enum | `active` \| `cancelled` |
 | `created_by` | uuid | el propio socio o un staff |
 | `created_at` | timestamptz | |
@@ -406,11 +406,13 @@ reservar(u, instance):
   require instance.status == 'scheduled'
   require instance.start_at > now()
   require instance.kind in ('directed', 'open')
-  require membership(u) vigente, sino 409 NO_MEMBERSHIP
+  si la clase consume: require membership(u) vigente, sino 409 NO_MEMBERSHIP
   require no solape con otra reserva activa de u, sino 409 OVERLAP
   require plazas libres (ver 4.4), sino 409 FULL
 
-  if membership.consumption_model in ('weekly_quota', 'monthly_quota'):
+  if consumo_efectivo(instance) == false:
+      pool = 'free'  # no requiere membresía ni saldo
+  else if membership.consumption_model in ('weekly_quota', 'monthly_quota'):
       period = week(instance) if weekly_quota else month(instance)
       limit = kind == 'directed' ? tariff.quota_directed : tariff.quota_open
       if limit is null or used(period, kind) < limit + adjustment(user, period, kind):
@@ -738,3 +740,9 @@ quedó registrada en R3 y ya no se ejecuta. Cierre y límites:
 [evidencia](refactor-r3/verificacion.md) y [bloqueos](refactor-r3/bloqueos.md).
 
 El runtime local es Fastify, Better Auth, Drizzle y el worker. La web es la SPA Vite. Los contratos y el cliente generado se comprueban con `pnpm contracts:check`. [Aceptación R4](refactor-r4/verificacion.md), la [evidencia SPA](historial/PLAN-REFACTOR.md) y el corte R6 están en el plan archivado.
+
+### Consumo por tipo y sesión
+
+`class_type.consumes_quota` define el consumo habitual (true por defecto). `class_instance.consumption_override` es nullable: null hereda, true consume y false no consume. Los DTO de calendario y detalle exponen `consumesQuota` efectivo y `consumptionOverride`; el catálogo expone `consumesQuota`. Una reserva sin consumo guarda `BookingPool.free`, excluido de los agregados de cupo y bono. Conserva el pool al cancelar, editar el tipo o cambiar la tarifa. La API sigue exigiendo socio activo, horario futuro, aforo y ausencia de solapes; solo omite la membresía y asignación de cupo cuando la clase no consume.
+
+Las mutaciones de consumo, reservas y edición de sesiones adquieren el advisory lock transaccional 783004 antes de las filas de clases y socios. El cambio de tipo bloquea la fila con NO KEY UPDATE, conserva las sesiones pasadas fijando su condición anterior y afecta solo a las futuras programadas sin excepción. El primer intento devuelve CONFIRM_REQUIRED con recuento, mensaje y `confirmationToken`: SHA-256 del contexto, IDs de sesiones y reservas. La confirmación debe coincidir con el impacto recalculado bajo bloqueo; en caso contrario se devuelve un nuevo aviso. El guardado cancela reservas y marca devolución en la misma transacción. No hay recálculo automático de reservas existentes ni modificación de saldos por clases gratuitas. Restaurar la plantilla conserva la excepción de consumo; si un tipo distinto cambiaría el consumo heredado, el editor de sesión debe confirmarlo antes.

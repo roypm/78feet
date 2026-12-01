@@ -58,6 +58,7 @@ export default function Page() {
               }
             />
             <ModuleBody>
+              {!instance.consumesQuota ? <Badge variant="outline">Sin consumo · No descuenta cupo ni bono</Badge> : null}
               <section className="flex items-start gap-4 rounded-lg bg-card p-4 ring-1 ring-foreground/10">
                 <ClassTypeThumb imageUrl={instance.imageUrl} className="size-16 shrink-0 rounded-md" />
                 <div className="min-w-0 flex-1">

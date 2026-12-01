@@ -14,11 +14,11 @@ export const invalidationScopes = {
   tariff: ["member", "members", "bookings", "summary", "history"],
   payment: ["payments", "unpaid", "summary", "member"],
   template: ["templates", "calendar", "day", "week", "instances", "bookings"],
-  schedule: ["instances", "instance", "calendar", "day", "week", "exceptions"],
+  schedule: ["bookings", "summary", "instances", "instance", "calendar", "day", "week", "exceptions"],
   roster: ["instance", "calendar", "day", "week", "bookings", "summary"],
   member: ["member", "members", "summary"],
   staff: ["staff"],
-  catalog: ["boxes", "hours", "types", "tariffs", "coaches", "calendar", "day", "week", "templates", "instances"],
+  catalog: ["instance", "bookings", "summary", "exceptions", "boxes", "hours", "types", "tariffs", "coaches", "calendar", "day", "week", "templates", "instances"],
   training: ["trainings", "training"],
 } as const;
 

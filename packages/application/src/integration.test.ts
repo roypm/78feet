@@ -1,3 +1,4 @@
+import { verifyClassConsumption } from "./class-consumption.integration.ts";
 import assert from 'node:assert/strict';
 import { verifyQueryPlans } from './performance.integration.ts';
 import { recordPayment, patchPayment, deletePayment } from './payments.ts';
@@ -237,6 +238,7 @@ try {
   assert.equal((await c.pool.query('SELECT count(*)::int n FROM \"user\" WHERE id=$1',[fixtureIds.admin])).rows[0].n,1,'account seed is idempotent');
   await verifyIdentity(c.db);
   await verifyQueryPlans(c.pool,c.db);
+  await verifyClassConsumption(c.db,c.pool);
   console.log('PASS: capacity confirmation/rollback/refund, recovery, extra history/deletion, repeated/concurrent materialization, template restore, opening rollback/closure');
   console.log('PASS: credit and adjustment races, tariff/reservation race, tariff rollback, deactivation/reservation race, realm-scoped revocation, reactivation without resurrection');
   console.log('PASS: cross-box overlap race, foreign cancellation denied, late cancellation rollback, staff cancellation without refund');
