@@ -7,7 +7,7 @@ Gestión de boxes de CrossFit. Consulta el [PRD](docs/prd.md) y el [TRD](docs/tr
 Documentos vigentes del proyecto:
 
 - **Producto y experiencia:** [PRD](docs/prd.md), [flujo de la aplicación](docs/app-flow.md) y [sistema de diseño](docs/design-system.md).
-- **Arquitectura y ejecución:** [TRD](docs/trd.md) y [guía del entorno local](#entorno-local).
+- **Arquitectura y ejecución:** [TRD](docs/trd.md), [auditoría de despliegue](docs/auditoria-despliegue.md) y [guía del entorno local](#entorno-local).
 - **Planificación:** [hoja de ruta](docs/hoja-de-ruta.md) y [auditoría web](docs/auditoria-web.md).
 - **Colaboración:** [instrucciones del repositorio](AGENTS.md) y [convenciones de Git](docs/git-flow.md).
 
