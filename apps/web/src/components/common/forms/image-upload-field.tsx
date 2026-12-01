@@ -82,8 +82,9 @@ export function ImageUploadField({ label = "Imagen", name = "image", currentImag
 
   return (
     <Field label={label} htmlFor={id} invalid={Boolean(error)} disabled={disabled} error={error} errorId={`${id}-error`}>
+      {/* Omit unselected files: FormData otherwise sends an empty image upload. */}
       <input
-        ref={inputRef} id={id} type="file" name={name} accept={CLASS_IMAGE_ACCEPT} required={required} disabled={disabled}
+        ref={inputRef} id={id} type="file" name={selection ? name : undefined} accept={CLASS_IMAGE_ACCEPT} required={required} disabled={disabled}
         tabIndex={-1} className="sr-only" aria-describedby={`${id}-hint${error ? ` ${id}-error` : ""}`}
         aria-invalid={Boolean(error)} onChange={onChange} onInvalid={onInvalid}
       />
