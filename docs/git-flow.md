@@ -23,7 +23,7 @@ va delante y sale de esta tabla:
 | `test` | ✅ | `✅ test: cancelación con devolución` |
 | `perf` | ⚡ | `⚡ perf: índice en booking` |
 | `style` | 💄 | `💄 style: formato del roster` |
-| `build` | 📦 | `📦 build: bump prisma` |
+| `build` | 📦 | `📦 build: actualizar Fastify` |
 | `ci` | 👷 | `👷 ci: cron de materialize` |
 | `chore` | 🔧 | `🔧 chore: gitignore` |
 | `revert` | ⏪ | `⏪ revert: mover reservas a sucesor` |
@@ -36,10 +36,10 @@ Antes de `git add` y de cada commit, revisar `git status` y `git diff`. Esto es 
 
 No commitear ni pushear:
 
-- **Secretos.** `.env`, `.env.local`, contraseñas, tokens, claves privadas, connection strings, `DATABASE_URL` con credenciales, `JWT_SECRET`, `ADMIN_PASSWORD`, `CRON_SECRET`.
-- **Lo que no es del repo.** `node_modules`, `.next`, builds, logs, caché, archivos locales del editor, datos reales de socios.
+- **Secretos.** `.env`, `.env.local`, contraseñas, tokens, claves privadas, connection strings, `DATABASE_URL` con credenciales, `MEMBER_AUTH_SECRET`, `STAFF_AUTH_SECRET`, `ADMIN_PASSWORD`.
+- **Lo que no es del repo.** `node_modules`, `dist`, builds, logs, caché, archivos locales del editor, datos reales de socios.
 
-`.env.example` sí puede entrar, con los valores vacíos y solo los nombres de las variables. `.neon` guarda el proyecto y la rama, no la contraseña de la base.
+`.env.example` sí puede entrar, con los valores vacíos y solo los nombres de las variables.
 
 Si un secreto ya está en un commit, no se pushea. Hay que sacarlo del historial y rotar esa clave.
 

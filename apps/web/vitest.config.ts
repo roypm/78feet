@@ -1,19 +1,15 @@
 import path from "node:path";
-import { config as loadEnv } from "dotenv";
 import { defineConfig } from "vitest/config";
 
-loadEnv({ path: path.resolve(__dirname, ".env") });
-loadEnv({ path: path.resolve(__dirname, ".env.local") });
-loadEnv({ path: path.resolve(__dirname, "../../.env.local") });
-
+// Web tests exercise presentation only; PostgreSQL acceptance lives in API/application.
 export default defineConfig({
   test: {
     environment: "node",
-    include: ["lib/**/*.test.ts", "prisma/**/*.test.ts"],
+    include: ["src/lib/**/*.test.ts"],
   },
   resolve: {
     alias: {
-      "@": path.resolve(__dirname),
+      "@": path.resolve(__dirname, "src"),
     },
   },
 });

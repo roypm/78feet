@@ -16,9 +16,9 @@ Una llesca por pasada. Cada una deja el repo en un estado que se puede probar an
 | 5 | Pantallas del socio (web) | hecha | Calendario, detalle, mis reservas, historial, mi tarifa — [app-flow](./app-flow.md) |
 | 6 | Panel de staff | hecha | Hoy, semana, detalle de clase (roster y reservas staff), excepciones, catálogo de tipos de clase, socios, cuentas y perfiles de Equipo, impagos, horario semanal y excepciones por fecha del box, y Biblioteca (staff y socio) |
 | 7–20 | Auditoría de la web | hecha | [auditoria-web](./auditoria-web.md); detalle por llesca en la sección de abajo |
-| 21 | App Expo | pendiente | Seis pestañas del socio (incluye Historial y Biblioteca), mismo cliente de `@78feet/domain`, Android primero |
+| 21 | App Expo | pendiente | Socio, coach y admin, navegación nativa por rol, cliente API común, Android primero; requiere R6 |
 
-Fuera de esta lista (v1): pagos online, notificaciones, asistencia, lista de espera, iOS, Docker.
+Fuera de esta lista (v1): pagos online, notificaciones, asistencia, lista de espera, iOS en la primera entrega Android. Docker local está incluido en R2.
 
 <a id="auditoria-web"></a>
 
@@ -65,20 +65,36 @@ No empiezan hasta que la 18 esté hecha. Dependen del box en datos o en pantalla
 | 19 | Plantilla: duplicar y publicar por box | hecha | Duplicar abre el alta copiando tipo, hora, aforo y coach del mismo día y box, sin guardar sola; Aplicar y Cancelar cambio afectan solo el box en pantalla |
 | 20 | Excepciones: card | hecha | Estado junto al nombre; segunda línea con box, día, hora, aforo y coach; sin pastillas a la derecha ni fila extra de modalidad |
 
-Expo (llesca 21) puede empezar: el bloque de auditoría web (7–20) está cerrado y el modelo de box y sus reglas están en dominio y en la web staff.
+Expo (llesca 21 / R7) espera a R6. Las llescas 0–20 son historial; no certifican que los checks actuales pasen.
 
 ## Mantenimiento posterior a v1
 
 | Tarea | Cuándo abordarla | Hecho cuando |
 |---|---|---|
-| Medir latencia de extremo a extremo de la propagación | Cuando haya una rama Neon de pruebas segura | Comparar guardado de plantilla con un conjunto representativo de clases y reservas, registrar tiempos y confirmar que se mantienen las reglas de cupo |
+| Medir latencia de extremo a extremo de la propagación | Cuando haya un entorno de pruebas representativo, distinto del local | Comparar guardado de plantilla con un conjunto representativo de clases y reservas, registrar tiempos y confirmar que se mantienen las reglas de cupo |
 
-## Cuando toque desplegar (no saltar)
+## Cuando toque desplegar (R8, no saltar)
 
-Hasta entonces: `main` local, commits cuando se pida, ramas cortas por llesca si hace falta. **No** abrir un GitFlow `develop` + `main` ahora.
+Hasta entonces: trabajo local con Docker, commits cuando se pida, ramas cortas si hace falta. El alojamiento no está elegido. No se borran recursos remotos que ya existan y ningún comando de este repositorio los modifica.
 
-Cuando Vercel (o un staging) entre en juego:
+- **Git `main`** será lo que se despliegue a producción. Trabajo en ramas cortas + PR, no commits a medio hacer en `main`.
+- Una rama git de staging solo tiene sentido cuando exista un entorno de pruebas estable. Elegir ese entorno es parte de R8, no una instrucción actual.
+- El esquema o el seed que pueda romper datos se ensaya en una copia desechable de ese entorno, no en la base que vaya a usarse en producción.
 
-- **Git `main`** = lo que se despliega a producción. Trabajo en ramas cortas + PR, no commits a medio hacer en `main`.
-- Rama git `develop` **solo** si hay un entorno de staging estable (preview Vercel + Neon no-prod) para que staff pruebe antes de producción.
-- **Neon `production`** ≠ rama git. Esquema o seed que pueda romper datos: `neon checkout dev --create`, no un `develop` de git. Son dos ejes distintos.
+## Refactor previo a Expo — secuencia vigente
+
+R0 y R1 cerradas como inventario/decisiones, con fallos previos registrados; no acreditan implementación del destino. [Plan y aceptación](historial/PLAN-REFACTOR.md), [evidencia R0](refactor-r0-r1/referencia.md), [identidad y contrato R1](trd.md#21-identidad-better-auth-decisión-validada-r1-implementación-r3r4).
+
+| Fase | Estado | Entrega y aceptación |
+|---|---|---|
+| R0 | cerrada | Inventario API/RSC/pantallas, fixtures, escenarios y checks con fallos/omitidos explícitos |
+| R1 | cerrada | Identidad de dos ámbitos comprobada, sesiones/transporte/paquetes/contrato definidos y docs coordinados |
+| R2 | completada (plan archivado §11) | Compose + Postgres fijado + health/readiness + variables y DB aislada; clon limpio arranca sin Neon ni secretos remotos; README reproducible |
+| R3 | completada (persistencia destino; evidencias en plan archivado §14) | Drizzle, tablas auth por ámbito, 16 entidades, índices SQL, seed determinista; migrar DB vacía, rollback y concurrencia pasan en Postgres aislado |
+| R4 | completada (plan archivado §17 y evidencia R4) | Corte intermedio del backend Fastify/auth/worker y sus lecturas; matriz por método y rol, rutas email bloqueadas, reset/baja revocan y OpenAPI/cliente reproducibles. La SPA Vite vigente se cerró después, en R5–R6. |
+| R5 | completada (plan archivado §18) | SPA Vite: acceso/shell/perfil, socio, operación diaria, socios/pagos y configuración/plantilla/biblioteca, con lecturas, mutaciones, invalidación y permisos |
+| R6 | completada (plan archivado §19) | Web recuperada, smoke por rol, mediciones del stack vigente, checks verdes y una sola implementación sin Next/Prisma/Neon/Vercel |
+| R7 | pendiente | Expo por rol tras R6, Android real; no heredar aceptación de web responsive |
+| R8 | pendiente | Elegir alojamiento, TLS, secretos, backups/restauración y ensayo antes de publicar; después iOS según prioridad |
+
+Las menciones a Neon o Vercel en las llescas 0–20 describen cómo se construyó aquella web. No son instrucciones del sistema vigente. No se borran recursos remotos. R2–R6 están completas. La siguiente fase es Expo (R7). No se inicia en este corte.
