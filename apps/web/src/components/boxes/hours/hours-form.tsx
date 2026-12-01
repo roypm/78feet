@@ -4,6 +4,7 @@ import { DatePicker } from "@/components/common/forms/date-picker";
 import { PendingButton } from "@/components/common/feedback/pending-button";
 
 import { EmptyState } from "@/components/common/feedback/empty-state";
+import { HelpPopover } from "@/components/common/feedback/help-popover";
 
 import { useState, type FormEvent } from "react";
 import { useActionFeedback } from "@/hooks/use-action-feedback";
@@ -89,11 +90,17 @@ export function HoursForm({ initialConfig, today, boxId }: { initialConfig: BoxH
         <fieldset disabled={pending} aria-busy={pending} className="contents">
           <section className="flex flex-col gap-3" aria-labelledby="weekly-hours-title">
             <div>
-              <h2 id="weekly-hours-title" className="font-semibold">
-                Horario habitual
-              </h2>
+              <div className="flex items-center gap-1">
+                <h2 id="weekly-hours-title" className="font-semibold">
+                  Horario habitual
+                </h2>
+                <HelpPopover label="Horario habitual">
+                  Añadí uno o más tramos por día. Un día sin tramos permanece
+                  cerrado. Los cambios se aplican al guardar.
+                </HelpPopover>
+              </div>
               <p className="text-sm text-muted-foreground">
-                Añadí uno o más tramos por día. Un día sin tramos permanece cerrado. Los cambios se aplican al guardar.
+                Un día sin tramos queda cerrado.
               </p>
             </div>
             <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
@@ -183,11 +190,18 @@ export function HoursForm({ initialConfig, today, boxId }: { initialConfig: BoxH
           <section className="flex flex-col gap-3" aria-labelledby="date-exceptions-title">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h2 id="date-exceptions-title" className="font-semibold">
-                  Excepciones por fecha
-                </h2>
+                <div className="flex items-center gap-1">
+                  <h2 id="date-exceptions-title" className="font-semibold">
+                    Excepciones por fecha
+                  </h2>
+                  <HelpPopover label="Excepciones por fecha">
+                    Al añadir una fecha, se copian los tramos habituales de ese
+                    día; podés ajustarlos o quitarlos para cerrar.
+                  </HelpPopover>
+                </div>
                 <p className="text-sm text-muted-foreground">
-                  Al añadir una fecha, se copian los tramos habituales de ese día; podés ajustarlos o quitarlos para cerrar.
+                  La fecha empieza con el horario habitual; podés ajustarlo o
+                  quitarlo para cerrar.
                 </p>
               </div>
               <Button type="button" variant="outline" className="min-h-10" onClick={addException}>

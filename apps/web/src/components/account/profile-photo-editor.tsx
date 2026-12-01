@@ -4,6 +4,7 @@ import { ImagePlus, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { PendingButton } from "@/components/common/feedback/pending-button";
 import { ProfileAvatar } from "@/components/common/media/profile-avatar";
+import { HelpPopover } from "@/components/common/feedback/help-popover";
 import { Button } from "@/components/ui/button";
 import { useActionFeedback } from "@/hooks/use-action-feedback";
 import {
@@ -14,9 +15,11 @@ import {
 export function ProfilePhotoEditor({
   name,
   imageUrl,
+  roleLabel,
 }: {
   name: string;
   imageUrl: string | null;
+  roleLabel?: string;
 }) {
   const inputRef = useRef<HTMLInputElement>(null);
   const { router, pending, begin, setPending } = useActionFeedback();
@@ -105,15 +108,27 @@ export function ProfilePhotoEditor({
   const displayedImageUrl = preview?.url ?? currentImageUrl;
 
   return (
-    <section className="flex min-w-0 flex-col gap-4 rounded-lg bg-card p-4 ring-1 ring-foreground/10 sm:flex-row sm:items-center">
+    <section
+      aria-label={roleLabel ? "Identidad de tu perfil" : "Foto de perfil"}
+      className="flex min-w-0 flex-col gap-4 rounded-xl bg-card p-4 ring-1 ring-foreground/10 sm:flex-row sm:items-center"
+    >
       <ProfileAvatar name={name} imageUrl={displayedImageUrl} size="lg" />
       <div className="flex min-w-0 flex-col gap-2">
-        <div>
-          <h2 className="font-medium">Foto de perfil</h2>
-          <p className="text-sm text-muted-foreground">
-            Se muestra recortada al centro en el roster de las clases.
-          </p>
+        <div className="flex items-center gap-1">
+          <h2
+            className={
+              roleLabel ? "wrap-anywhere text-lg font-semibold" : "font-medium"
+            }
+          >
+            {roleLabel ? name : "Foto de perfil"}
+          </h2>
+          <HelpPopover label="Foto de perfil">
+            La foto se muestra recortada al centro en el roster de las clases.
+          </HelpPopover>
         </div>
+        {roleLabel ? (
+          <p className="text-sm text-muted-foreground">{roleLabel}</p>
+        ) : null}
         <input
           ref={inputRef}
           type="file"

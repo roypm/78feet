@@ -1,5 +1,6 @@
 import { Check } from "lucide-react";
 import { useState } from "react";
+import { HelpPopover } from "@/components/common/feedback/help-popover";
 import { useRouter } from "@/lib/spa/router";
 import { toast } from "sonner";
 import { cn } from "cn";
@@ -53,11 +54,13 @@ export function BoxPreferencePanel({
 
   return (
     <section className="rounded-lg bg-card p-4 ring-1 ring-foreground/10 md:p-6">
-      <h2 className="mb-1 font-medium">Sede por defecto</h2>
-      <p className="mb-3 text-sm text-muted-foreground">
-        Con qué sede se abre el calendario y las pantallas del box. Elegir otra
-        en el selector no cambia este ajuste.
-      </p>
+      <div className="mb-3 flex items-center gap-1">
+        <h2 className="font-medium">Sede por defecto</h2>
+        <HelpPopover label="Sede por defecto">
+          Esta sede se abre al entrar al calendario y a las pantallas del box.
+          Elegir otra sede en el selector no cambia este ajuste.
+        </HelpPopover>
+      </div>
       <fieldset
         disabled={pending}
         aria-busy={pending}

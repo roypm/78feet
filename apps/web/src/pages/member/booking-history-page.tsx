@@ -1,6 +1,7 @@
 import { useSearchParams } from "react-router";
 import { Badge } from "@/components/ui/badge";
 import { LoadingState } from "@/components/common/feedback/loading-state";
+import { HelpPopover } from "@/components/common/feedback/help-popover";
 import { ListEmptyBlock } from "@/components/common/lists/list-empty-block";
 import { ListPagination } from "@/components/common/lists/list-pagination";
 import { NavigationLink as Link } from "@/components/common/navigation/navigation-link";
@@ -20,7 +21,7 @@ function historyNote(booking: HistoryBookingView): string | null {
 
 const pending = (
   <ModulePage>
-    <ModuleHeader title="Historial" description="Clases que ya empezaron, agrupadas por mes." />
+    <ModuleHeader title="Historial" description="Clases pasadas agrupadas por mes." />
     <ModuleBody width="full">
       <LoadingState variant="list" label="Cargando tu historial…" />
     </ModuleBody>
@@ -37,7 +38,20 @@ export default function Page() {
         const months = groupHistoryByMonth(bookings);
         return (
           <ModulePage>
-            <ModuleHeader title="Historial" description="Clases que ya empezaron, agrupadas por mes. No registra asistencia." />
+            <ModuleHeader
+              title="Historial"
+              description={
+                <div className="flex min-w-0 items-center gap-1">
+                  <p className="min-w-0 wrap-break-word text-sm leading-5 text-muted-foreground">
+                    Clases pasadas agrupadas por mes.
+                  </p>
+                  <HelpPopover label="Sobre el historial">
+                    Muestra tus reservas de clases que ya empezaron. No registra
+                    si asististe o no.
+                  </HelpPopover>
+                </div>
+              }
+            />
             <ModuleBody width="full">
               {months.length === 0 ? (
                 <ListEmptyBlock title="Todavía no hay reservas anteriores" href="/calendario" action="Ver calendario" />

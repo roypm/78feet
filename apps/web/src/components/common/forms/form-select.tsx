@@ -1,6 +1,16 @@
-import { useEffect, useId, useRef, useState, type InvalidEvent, type ReactNode } from "react";
+import {
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type InvalidEvent,
+  type ReactNode,
+} from "react";
 import { Field } from "@/components/common/forms/field";
-import { REQUIRED_FIELD_MESSAGE, suppressNativeInvalid } from "@/lib/ui/field-validity";
+import {
+  REQUIRED_FIELD_MESSAGE,
+  suppressNativeInvalid,
+} from "@/lib/ui/field-validity";
 import {
   Select,
   SelectContent,
@@ -24,6 +34,7 @@ export function FormSelect({
   placeholder = "Seleccionar…",
   children,
   labelClassName,
+  help,
   error: externalError,
 }: {
   label: string;
@@ -37,6 +48,7 @@ export function FormSelect({
   placeholder?: string;
   children?: ReactNode;
   labelClassName?: string;
+  help?: ReactNode;
   error?: string;
 }) {
   const id = useId();
@@ -47,7 +59,7 @@ export function FormSelect({
   // Native single selects fall back to their first option when no default matches.
   const initialValue = options.some((option) => option.value === defaultValue)
     ? defaultValue
-    : options[0]?.value ?? "";
+    : (options[0]?.value ?? "");
   const [uncontrolled, setUncontrolled] = useState(initialValue ?? "");
   const current = value ?? uncontrolled;
   const validityError = required && !current ? REQUIRED_FIELD_MESSAGE : "";
@@ -79,7 +91,16 @@ export function FormSelect({
   }
 
   return (
-    <Field label={label} htmlFor={id} invalid={Boolean(shownError)} disabled={disabled} error={shownError} errorId={errorId} labelClassName={labelClassName}>
+    <Field
+      label={label}
+      help={help}
+      htmlFor={id}
+      invalid={Boolean(shownError)}
+      disabled={disabled}
+      error={shownError}
+      errorId={errorId}
+      labelClassName={labelClassName}
+    >
       <div className="relative">
         <input
           ref={hiddenRef}
@@ -97,7 +118,9 @@ export function FormSelect({
           name={name}
           value={value}
           defaultValue={initialValue}
-          onValueChange={(next) => { if (next !== null) choose(next); }}
+          onValueChange={(next) => {
+            if (next !== null) choose(next);
+          }}
           disabled={disabled}
         >
           <SelectTrigger
@@ -109,7 +132,8 @@ export function FormSelect({
             <SelectValue>
               {(selected) => (
                 <span className="min-w-0 truncate">
-                  {options.find((option) => option.value === selected)?.label ?? placeholder}
+                  {options.find((option) => option.value === selected)?.label ??
+                    placeholder}
                 </span>
               )}
             </SelectValue>

@@ -58,8 +58,8 @@ export function ModuleHeader({
           </div>
         ) : null}
       </div>
-      <div className="mt-1.5 flex min-w-0 flex-col gap-2">
-        <div className={cn("flex min-w-0 items-center", DESC_ROW_MIN_H)}>
+      {description || belowToolbar ? <div className="mt-1.5 flex min-w-0 flex-col gap-2">
+        {description ? <div className={cn("flex min-w-0 items-center", DESC_ROW_MIN_H)}>
           {description ? (
             typeof description === "string" ? (
               <p className="min-w-0 wrap-break-word text-sm leading-5 text-muted-foreground">{description}</p>
@@ -67,9 +67,9 @@ export function ModuleHeader({
               description
             )
           ) : null}
-        </div>
+        </div> : null}
         {belowToolbar}
-      </div>
+      </div> : null}
     </header>
   );
 }

@@ -1,5 +1,6 @@
 import { PendingButton } from "@/components/common/feedback/pending-button";
 import { EmptyState } from "@/components/common/feedback/empty-state";
+import { HelpPopover } from "@/components/common/feedback/help-popover";
 
 import { useState, type FormEvent } from "react";
 import { useActionFeedback } from "@/hooks/use-action-feedback";
@@ -346,10 +347,15 @@ function TrainingEditor({ types, training }: TrainingFormProps) {
                       })),
                     ]}
                   />
-                  <p className="text-sm text-muted-foreground">
-                    Ordena la sesión por fases. En cada bloque, escribe las indicaciones que necesita el grupo: series y
-                    repeticiones, carga o intensidad, descansos y tiempo límite cuando corresponda.
-                  </p>
+                  <div className="flex items-center gap-1">
+                    <h2 className="font-medium">Contenido del entrenamiento</h2>
+                    <HelpPopover label="Estructura del entrenamiento">
+                      Ordena la sesión por fases. En cada bloque, escribe las
+                      indicaciones que necesita el grupo: series y repeticiones,
+                      carga o intensidad, descansos y tiempo límite cuando
+                      corresponda.
+                    </HelpPopover>
+                  </div>
 
                   {training?.hasAssignedClasses ? (
                     <p className="rounded-lg bg-muted/50 p-3 text-sm text-muted-foreground">

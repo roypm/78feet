@@ -98,6 +98,7 @@ export function UnpaidMembersTable({
                   </TableCell>
                   <TableCell className="w-0 whitespace-nowrap px-3 py-2.5 align-middle text-right">
                     <MarkPaidButton
+                      compact
                       userId={member.id}
                       billingPeriod={member.billingPeriod}
                       periodStart={member.periodStart}

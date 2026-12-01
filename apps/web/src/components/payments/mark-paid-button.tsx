@@ -19,12 +19,16 @@ export function MarkPaidButton({
   periodStart,
   periodLabel,
   amountCents,
+  variant = "outline",
+  compact = false,
 }: {
   userId: string;
   billingPeriod: SubscriptionBilling;
   periodStart: string;
   periodLabel: string;
   amountCents: number;
+  variant?: "default" | "outline";
+  compact?: boolean;
 }) {
   const { router, pending, begin, setPending } = useActionFeedback();
   const [open, setOpen] = useState(false);
@@ -53,7 +57,9 @@ export function MarkPaidButton({
       setOpen(false);
       router.refresh("payment");
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "No se pudo registrar");
+      toast.error(
+        error instanceof Error ? error.message : "No se pudo registrar",
+      );
     } finally {
       setPending(false);
     }
@@ -65,14 +71,22 @@ export function MarkPaidButton({
       onOpenChange={setOpen}
       busy={pending}
       trigger={
-        <Button type="button" variant="outline" className="min-h-11">
+        <Button
+          type="button"
+          variant={variant}
+          size={compact ? "sm" : "default"}
+          className={compact ? "min-h-11 sm:min-h-8" : "min-h-11"}
+        >
           Marcar como pagado
         </Button>
       }
       title="Registrar pago"
       description={`${periodLabel}. Tarifa ${formatPrice(amountCents)}.`}
     >
-      <form onSubmit={(event) => void submit(event)} className="flex flex-col gap-4">
+      <form
+        onSubmit={(event) => void submit(event)}
+        className="flex flex-col gap-4"
+      >
         <fieldset disabled={pending} aria-busy={pending} className="contents">
           <input type="hidden" name="periodStart" value={periodStart} />
           <Field label="Periodo">

@@ -4,6 +4,7 @@ import { useState, type FormEvent, type ReactNode } from "react";
 import { useActionFeedback } from "@/hooks/use-action-feedback";
 import { toast } from "sonner";
 import { api } from "@/lib/box/api";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { FormInput } from "@/components/common/forms/form-control";
@@ -28,7 +29,7 @@ function ProfileField({ label, value }: { label: string; value: ReactNode }) {
   return (
     <div className="min-w-0">
       <dt className="text-sm text-muted-foreground">{label}</dt>
-      <dd className="wrap-break-word">{value}</dd>
+      <dd className="min-w-0 wrap-anywhere">{value}</dd>
     </div>
   );
 }
@@ -76,7 +77,7 @@ export function StaffProfile({ person }: { person: StaffProfileData }) {
         <Button
           type="button"
           variant="outline"
-          className="min-h-11"
+          className="min-h-11 md:min-h-8"
           disabled={pending}
         >
           Editar perfil
@@ -131,53 +132,57 @@ export function StaffProfile({ person }: { person: StaffProfileData }) {
   );
 
   return (
-    <section className="rounded-lg bg-card p-4 ring-1 ring-foreground/10 md:p-6">
-      <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-        <div className="flex min-w-0 flex-wrap items-center gap-2">
-          <ProfileAvatar
-            name={`${person.firstName} ${person.lastName}`}
-            imageUrl={person.profileImageUrl}
-            size="sm"
-          />
-          <Badge variant="secondary">
-            {person.role === "admin" ? "Admin" : "Coach"}
-          </Badge>
-          <Badge variant={person.status === "active" ? "secondary" : "outline"}>
-            {person.status === "active" ? "Activo" : "Inactivo"}
-          </Badge>
-        </div>
-        {editDialog}
-      </div>
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-        <div>
-          <h2 className="mb-3 text-sm font-medium">
-            Datos personales y contacto
-          </h2>
-          <dl className="flex flex-col gap-3">
-            <ProfileField
-              label="Nombre"
-              value={`${person.firstName} ${person.lastName}`}
-            />
-            <ProfileField label="DNI" value={emptyField(person.dni)} />
-            <ProfileField label="Teléfono" value={displayPhone(person.phone)} />
-            <ProfileField label="Correo" value={emptyField(person.email)} />
-          </dl>
-        </div>
-        <div>
-          <h2 className="mb-3 text-sm font-medium">Acceso al panel</h2>
-          <dl className="flex flex-col gap-3">
-            <ProfileField label="Usuario" value={person.loginId} />
-            <ProfileField
-              label="Tipo de cuenta"
-              value={person.role === "admin" ? "Admin" : "Coach"}
-            />
-            <ProfileField
-              label="Estado"
-              value={person.status === "active" ? "Activo" : "Inactivo"}
-            />
-          </dl>
-        </div>
-      </div>
-    </section>
+    <div className="flex w-full min-w-0 flex-col gap-3 md:gap-4">
+      <section aria-label="Identidad del equipo">
+        <Card>
+          <CardContent>
+            <div className="flex min-w-0 items-center gap-3">
+              <ProfileAvatar
+                name={`${person.firstName} ${person.lastName}`}
+                imageUrl={person.profileImageUrl}
+              />
+              <div className="min-w-0">
+                <h2 className="wrap-anywhere text-lg font-semibold">
+                  {person.firstName} {person.lastName}
+                </h2>
+                <div className="mt-1 flex flex-wrap items-center gap-2">
+                  <span className="text-sm text-muted-foreground">
+                    {person.role === "admin" ? "Admin" : "Coach"}
+                  </span>
+                  <Badge variant="outline">
+                    {person.status === "active" ? "Activo" : "Inactivo"}
+                  </Badge>
+                </div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      </section>
+      <section aria-label="Información personal">
+        <Card>
+          <CardHeader className="border-b">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <CardTitle>
+                <h2>Información personal</h2>
+              </CardTitle>
+              {editDialog}
+            </div>
+          </CardHeader>
+          <CardContent>
+            <dl className="grid min-w-0 grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
+              <ProfileField label="Nombre" value={person.firstName} />
+              <ProfileField label="Apellidos" value={person.lastName} />
+              <ProfileField label="DNI" value={emptyField(person.dni)} />
+              <ProfileField label="Correo" value={emptyField(person.email)} />
+              <ProfileField
+                label="Teléfono"
+                value={displayPhone(person.phone)}
+              />
+              <ProfileField label="Usuario de acceso" value={person.loginId} />
+            </dl>
+          </CardContent>
+        </Card>
+      </section>
+    </div>
   );
 }

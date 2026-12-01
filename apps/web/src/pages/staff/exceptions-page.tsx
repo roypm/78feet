@@ -3,6 +3,7 @@ import { addDays, localDateString } from "@78feet/domain";
 import { ExtraClassForm } from "@/components/classes/extra-class-form";
 import { ExceptionsList } from "@/components/classes/exceptions-list";
 import { LoadingState } from "@/components/common/feedback/loading-state";
+import { HelpPopover } from "@/components/common/feedback/help-popover";
 import { ListEmptyBlock } from "@/components/common/lists/list-empty-block";
 import { ListPagination } from "@/components/common/lists/list-pagination";
 import { ModuleBody, ModuleHeader, ModulePage, ModulePrimaryAction } from "@/components/common/layout/module-page";
@@ -36,7 +37,21 @@ export default function Page() {
     <QueryBody query={query} accountReady={account !== null} pending={pending} home="/staff/hoy">
       {({ today, result, classTypes, coaches, boxes }) => (
         <ModulePage>
-          <ModuleHeader title="Excepciones" description="Solo lo que no sigue la plantilla al pie de la letra: clases extra, instancias modificadas o canceladas. Podés añadir una extra en cualquier fecha futura, también más allá del calendario visible en Semana." />
+          <ModuleHeader
+            title="Excepciones"
+            description={
+              <div className="flex min-w-0 items-center gap-1">
+                <p className="min-w-0 wrap-break-word text-sm leading-5 text-muted-foreground">
+                  Clases fuera de la plantilla semanal.
+                </p>
+                <HelpPopover label="Sobre excepciones">
+                  Aquí aparecen las clases extra y las sesiones modificadas o
+                  canceladas. Podés añadir una clase extra en cualquier fecha
+                  futura, incluso más allá del calendario visible en Semana.
+                </HelpPopover>
+              </div>
+            }
+          />
           <ModuleBody width="full" inset="content">
             {classTypes.length === 0 ? (
               <ListEmptyBlock

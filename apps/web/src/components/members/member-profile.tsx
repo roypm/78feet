@@ -1,3 +1,4 @@
+import { HelpPopover } from "@/components/common/feedback/help-popover";
 import { FormActions } from "@/components/common/forms/form-actions";
 
 import { PendingButton } from "@/components/common/feedback/pending-button";
@@ -36,6 +37,13 @@ import {
   BonoGestionDialog,
 } from "@/components/members/member-quota-gestion";
 import { cn } from "cn";
+import {
+  Card,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+  CardContent,
+} from "@/components/ui/card";
 import { ProfileAvatar } from "@/components/common/media/profile-avatar";
 
 type Tariff = {
@@ -72,39 +80,54 @@ export type MemberProfileData = {
 function ProfileSection({
   title,
   children,
+  description,
   action,
-  className,
 }: {
   title: string;
   children: ReactNode;
+  description?: string;
   action?: ReactNode;
-  className?: string;
 }) {
   return (
-    <section
-      className={cn(
-        "rounded-lg bg-card p-4 ring-1 ring-foreground/10",
-        className,
-      )}
-    >
-      <div className="mb-1.5 flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
-        <h2 className="text-sm font-medium leading-snug">{title}</h2>
-        {action ? (
-          <div className="flex shrink-0 flex-wrap items-center gap-2">
-            {action}
+    <section aria-label={title} className="min-w-0">
+      <Card>
+        <CardHeader className="border-b border-border">
+          <div className="flex min-w-0 flex-wrap items-center justify-between gap-3">
+            <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1">
+              <CardTitle>
+                <h2>{title}</h2>
+              </CardTitle>
+              {description ? (
+                <CardDescription>{description}</CardDescription>
+              ) : null}
+            </div>
+            {action ? (
+              <div className="flex flex-wrap items-center gap-2">{action}</div>
+            ) : null}
           </div>
-        ) : null}
-      </div>
-      {children}
+        </CardHeader>
+        <CardContent>{children}</CardContent>
+      </Card>
     </section>
   );
 }
 
-function FieldRow({ label, value }: { label: string; value: ReactNode }) {
+function FieldRow({
+  label,
+  value,
+  help,
+}: {
+  label: string;
+  value: ReactNode;
+  help?: ReactNode;
+}) {
   return (
-    <div>
-      <dt className="text-sm text-muted-foreground">{label}</dt>
-      <dd className="min-w-0 wrap-break-word">{value}</dd>
+    <div className="min-w-0">
+      <dt className="flex items-center gap-1 text-sm text-muted-foreground">
+        {label}
+        {help ? <HelpPopover label={label}>{help}</HelpPopover> : null}
+      </dt>
+      <dd className="min-w-0 wrap-anywhere">{value}</dd>
     </div>
   );
 }
@@ -178,7 +201,7 @@ function MemberDetailsDialog({ member, feedback }: MemberActionProps) {
         <Button
           type="button"
           variant="outline"
-          className="min-h-11"
+          className="min-h-11 md:min-h-8"
           disabled={pending}
         >
           Editar datos
@@ -275,7 +298,7 @@ function MemberPasswordDialog({ member, feedback }: MemberActionProps) {
         <Button
           type="button"
           variant="outline"
-          className="min-h-11"
+          className="min-h-11 md:min-h-8"
           disabled={pending || !active}
         >
           Resetear contraseña
@@ -371,7 +394,7 @@ function MemberTariffDialog({
         <Button
           type="button"
           variant="outline"
-          className="min-h-11"
+          className="min-h-11 md:min-h-8"
           disabled={pending || !active || assignable.length === 0}
         >
           {member.membership ? "Cambiar tarifa" : "Asignar tarifa"}
@@ -475,52 +498,68 @@ function MemberPaymentBoxForm({
   boxes,
 }: MemberActionProps & { boxes: { id: string; name: string }[] }) {
   const { router, pending, begin, setPending } = feedback;
+  const [open, setOpen] = useState(false);
   return (
-    <form
-      className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-end"
-      onSubmit={(event) => {
-        event.preventDefault();
-        const paymentBoxId = String(
-          new FormData(event.currentTarget).get("paymentBoxId"),
-        );
-        if (!begin()) return;
-        void api(`/api/v1/admin/members/${member.id}/payment-box`, {
-          method: "POST",
-          body: JSON.stringify({ paymentBoxId }),
-        })
-          .then(() => {
-            toast.success("Box de pago actualizado");
-            router.refresh("member");
-          })
-          .catch((error: unknown) => {
-            toast.error(
-              error instanceof Error
-                ? error.message
-                : "No se pudo cambiar el box",
-            );
-          })
-          .finally(() => setPending(false));
-      }}
+    <FormDialog
+      open={open}
+      onOpenChange={setOpen}
+      busy={pending}
+      trigger={
+        <Button
+          type="button"
+          variant="outline"
+          className="min-h-11 md:min-h-8"
+          disabled={pending}
+        >
+          Cambiar box
+        </Button>
+      }
+      title="Cambiar box de pago"
+      description="Cambiarlo no cancela reservas ni modifica pagos ya registrados."
     >
-      <FormSelect
-        label="Box de pago"
-        labelClassName="sr-only"
-        name="paymentBoxId"
-        required
-        disabled={pending}
-        defaultValue={member.paymentBoxId ?? boxes[0]?.id ?? ""}
-        options={boxes.map((box) => ({ value: box.id, label: box.name }))}
-      />
-      <PendingButton
-        type="submit"
-        variant="outline"
-        className="min-h-11"
-        pending={pending}
-        pendingLabel="Guardando…"
+      <form
+        className="flex flex-col gap-4"
+        onSubmit={(event) => {
+          event.preventDefault();
+          const paymentBoxId = String(
+            new FormData(event.currentTarget).get("paymentBoxId"),
+          );
+          if (!begin()) return;
+          void api(`/api/v1/admin/members/${member.id}/payment-box`, {
+            method: "POST",
+            body: JSON.stringify({ paymentBoxId }),
+          })
+            .then(() => {
+              toast.success("Box de pago actualizado");
+              setOpen(false);
+              router.refresh("member");
+            })
+            .catch((error: unknown) => {
+              toast.error(
+                error instanceof Error
+                  ? error.message
+                  : "No se pudo cambiar el box",
+              );
+            })
+            .finally(() => setPending(false));
+        }}
       >
-        Guardar
-      </PendingButton>
-    </form>
+        <FormSelect
+          label="Box de pago"
+          name="paymentBoxId"
+          required
+          disabled={pending}
+          defaultValue={member.paymentBoxId ?? boxes[0]?.id ?? ""}
+          options={boxes.map((box) => ({ value: box.id, label: box.name }))}
+        />
+        <FormActions
+          pending={pending}
+          onCancel={() => setOpen(false)}
+          submitLabel="Guardar"
+          pendingLabel="Guardando…"
+        />
+      </form>
+    </FormDialog>
   );
 }
 
@@ -587,20 +626,16 @@ function MemberStatusActions({
       ) : null}
 
       {active && isAdmin ? (
-        <div className="border-t border-border pt-4">
+        <div>
           <Button
             type="button"
-            variant="destructive"
-            className="min-h-11"
+            variant="outline"
+            className="min-h-11 text-destructive md:min-h-8"
             disabled={pending}
             onClick={() => setConfirmDeactivate(true)}
           >
             Dar de baja
           </Button>
-          <p className="mt-2 text-sm text-muted-foreground">
-            Desactiva la cuenta y cancela reservas futuras. La ficha se conserva
-            en «Dados de baja».
-          </p>
         </div>
       ) : null}
       <ConfirmDialog
@@ -661,242 +696,253 @@ export function MemberProfile({
     ? usesPeriodicQuota(tariff.consumptionModel)
     : false;
 
-  const paymentsHistoryLink = (
-    <Link
-      href={`/staff/socios/${member.id}/pagos`}
-      className={cn(
-        buttonVariants({ variant: "outline", size: "sm" }),
-        "inline-flex h-8 shrink-0 items-center justify-center px-2.5",
-      )}
-    >
-      Pagos registrados
-    </Link>
-  );
-
   return (
-    <div className="flex flex-col gap-3">
-      <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:gap-3">
-        <div className="flex min-w-0 flex-1 flex-col gap-3">
-          <ProfileSection
-            title="Información personal"
-            action={
-              <>
-                <MemberDetailsDialog member={member} feedback={feedback} />
+    <div className="flex w-full min-w-0 flex-col gap-3 md:gap-4">
+      <section aria-label="Identidad del socio">
+        <Card>
+          <CardContent>
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div className="flex min-w-0 items-center gap-3">
+                <ProfileAvatar
+                  name={memberFullName(member.firstName, member.lastName)}
+                  imageUrl={member.profileImageUrl}
+                />
+                <div className="min-w-0">
+                  <h2 className="wrap-anywhere text-lg font-semibold">
+                    {memberFullName(member.firstName, member.lastName)}
+                  </h2>
+                  <div className="mt-1 flex flex-wrap items-center gap-2">
+                    <span className="text-sm text-muted-foreground">Socio</span>
+                    <Badge variant="outline">
+                      {active ? "Activo" : "De baja"}
+                    </Badge>
+                  </div>
+                </div>
+              </div>
+              <div className="flex flex-wrap items-center gap-2">
                 {active ? (
                   <MemberPasswordDialog member={member} feedback={feedback} />
                 ) : null}
-              </>
-            }
-          >
-            <div className="mb-3 flex items-center gap-3">
-              <ProfileAvatar
-                name={memberFullName(member.firstName, member.lastName)}
-                imageUrl={member.profileImageUrl}
-              />
-              <span className="font-medium">
-                {memberFullName(member.firstName, member.lastName)}
-              </span>
+                <MemberStatusActions
+                  member={member}
+                  feedback={feedback}
+                  isAdmin={isAdmin}
+                />
+              </div>
             </div>
-            <dl className="flex flex-col gap-3">
-              <FieldRow
-                label="Nombre"
-                value={memberFullName(member.firstName, member.lastName)}
+          </CardContent>
+        </Card>
+      </section>
+      <ProfileSection
+        title="Información personal"
+        action={<MemberDetailsDialog member={member} feedback={feedback} />}
+      >
+        <dl className="grid min-w-0 grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
+          <FieldRow label="Nombre" value={member.firstName} />
+          <FieldRow label="Apellidos" value={member.lastName} />
+          <FieldRow label="DNI" value={emptyField(member.dni)} />
+          <FieldRow label="Email" value={emptyField(member.email)} />
+          <FieldRow label="Teléfono" value={displayPhone(member.phone)} />
+          <FieldRow label="Usuario de acceso" value={member.loginId} />
+        </dl>
+      </ProfileSection>
+      <ProfileSection
+        title="Tarifa y pagos"
+        action={
+          <>
+            {active ? (
+              <MemberTariffDialog
+                member={member}
+                feedback={feedback}
+                tariffs={tariffs}
               />
-              <FieldRow label="DNI" value={emptyField(member.dni)} />
-              <FieldRow label="Teléfono" value={displayPhone(member.phone)} />
-              <FieldRow label="Email" value={emptyField(member.email)} />
-              <FieldRow label="Usuario" value={member.loginId} />
-            </dl>
-          </ProfileSection>
-
-          {showConsumosSection ? (
-            <ProfileSection
-              title="Consumo"
-              action={
-                active && canAdjustQuota ? (
-                  <ConsumoGestionDialog
-                    memberId={member.id}
-                    disabled={false}
-                    directedUsed={quota.directedUsed}
-                    directedLimit={quota.directedLimit}
-                    directedAdjustment={directedAdjustment}
-                    openUsed={quota.openUsed}
-                    openLimit={quota.openLimit}
-                    openAdjustment={openAdjustment}
-                    periodText={periodText}
-                    periodLabel={periodLabel}
-                  />
-                ) : null
-              }
-            >
-              <dl className="flex flex-col gap-3">
-                <ConsumoRow
-                  label="Dirigidas"
-                  used={quota.directedUsed}
-                  limit={quota.directedLimit}
-                  adjustment={directedAdjustment}
-                />
-                <ConsumoRow
-                  label="Opens"
-                  used={quota.openUsed}
-                  limit={quota.openLimit}
-                  adjustment={openAdjustment}
-                />
-              </dl>
-              <p className="text-xs tabular-nums text-muted-foreground">
-                {periodText} · {periodLabel}
-              </p>
-            </ProfileSection>
-          ) : null}
-        </div>
-
-        <div className="flex min-w-0 flex-1 flex-col gap-3">
-          <ProfileSection title="Box de pago">
-            <p className="text-sm text-muted-foreground">
-              Cambiarlo no cancela reservas ni reescribe pagos ya hechos.
-            </p>
+            ) : null}
             <MemberPaymentBoxForm
               member={member}
               feedback={feedback}
               boxes={boxes}
             />
-          </ProfileSection>
-
-          <ProfileSection title="Pagos" action={paymentsHistoryLink}>
-            {summary.payment ? (
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="text-sm text-muted-foreground">
-                  {summary.payment.periodLabel}
-                </span>
-                {summary.payment.status === "paid" ? (
-                  <Badge className="bg-success text-white">Pagado</Badge>
-                ) : active ? (
-                  <MarkPaidButton
-                    userId={member.id}
-                    billingPeriod={summary.payment.billingPeriod}
-                    periodStart={summary.payment.periodStart}
-                    periodLabel={summary.payment.periodLabel}
-                    amountCents={tariff?.priceCents ?? 0}
-                  />
-                ) : (
-                  <Badge variant="outline">Pendiente</Badge>
-                )}
-              </div>
-            ) : (
-              <p className="text-sm text-muted-foreground">
-                Cobros del socio: periodo en curso (si aplica), pagos únicos y
-                bonos. Desde el historial podés corregir un importe o eliminar
-                un registro erróneo.
-              </p>
-            )}
-          </ProfileSection>
-
-          <ProfileSection
-            title="Tarifa"
-            action={
-              active ? (
-                <MemberTariffDialog
-                  member={member}
-                  feedback={feedback}
-                  tariffs={tariffs}
-                />
-              ) : null
-            }
-          >
-            {!tariff ? (
-              <EmptyState
-                compact
-                title="Sin tarifa activa"
-                description={
-                  active
-                    ? assignable.length > 0
-                      ? "Asigná una tarifa desde el botón de esta sección."
-                      : "El admin tiene que crear o activar una tarifa para poder asignarla."
-                    : "La cuenta está dada de baja. La tarifa podrá asignarse al reactivarla."
-                }
-              />
-            ) : (
-              <div className="flex flex-col gap-2">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-medium">{tariff.name}</span>
-                  <span className="text-sm tabular-nums text-muted-foreground">
-                    {formatPrice(tariff.priceCents)}
-                  </span>
-                </div>
-                {tariff.consumptionModel === "pack" ? (
-                  <div className="flex flex-col gap-2">
-                    <p className="text-sm text-muted-foreground">
-                      Las reservas consumen el saldo de bono; no hay cupo
-                      periódico.
-                    </p>
-                    <FieldRow
-                      label="Facturación"
-                      value={billingPeriodKindLabel(tariff.billingPeriod)}
-                    />
-                  </div>
+          </>
+        }
+      >
+        {tariff ? (
+          <dl className="grid min-w-0 grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-4">
+            <FieldRow
+              label="Tarifa"
+              value={tariff.name}
+              help={
+                tariff.consumptionModel === "pack" ? (
+                  "Sin cupo periódico; usa el saldo de bono."
                 ) : (
                   <>
-                    <dl className="flex flex-col gap-2">
-                      <FieldRow
-                        label={`Incluye cada ${quotaPeriodForConsumption(tariff.consumptionModel) === "month" ? "mes" : "semana"}`}
-                        value={
-                          <span className="tabular-nums">
-                            {formatPeriodicQuotaIncludes(
-                              tariff.quotaDirected,
-                              tariff.quotaOpen,
-                            )}
-                          </span>
-                        }
-                      />
-                      <FieldRow
-                        label="Facturación"
-                        value={billingPeriodKindLabel(tariff.billingPeriod)}
-                      />
-                    </dl>
+                    Incluye cada{" "}
+                    {quotaPeriodForConsumption(tariff.consumptionModel) ===
+                    "month"
+                      ? "mes"
+                      : "semana"}
+                    :{" "}
+                    {formatPeriodicQuotaIncludes(
+                      tariff.quotaDirected,
+                      tariff.quotaOpen,
+                    )}
                   </>
-                )}
-              </div>
-            )}
-          </ProfileSection>
-
-          {showBonoSection ? (
-            <ProfileSection
-              title="Bono"
-              action={
-                active ? (
-                  <BonoGestionDialog
-                    memberId={member.id}
-                    disabled={false}
-                    bonoPacks={bonoPacks}
-                    balance={quota.packBalance}
-                  />
-                ) : null
+                )
               }
-            >
-              <dl>
-                <div>
-                  <dt className="text-sm text-muted-foreground">
-                    Saldo de bono
-                  </dt>
-                  <dd className="text-lg font-medium tabular-nums">
-                    {quota.packBalance}
-                  </dd>
-                </div>
-              </dl>
-              <p className="text-sm text-muted-foreground">
-                Se usa cuando se agota el cupo del periodo o con tarifa bono. No
-                caduca.
-              </p>
-            </ProfileSection>
-          ) : null}
-        </div>
-      </div>
+            />
+            <FieldRow
+              label="Importe"
+              value={
+                <span className="tabular-nums">
+                  {formatPrice(tariff.priceCents)}
+                </span>
+              }
+            />
+            <FieldRow
+              label="Facturación"
+              value={billingPeriodKindLabel(tariff.billingPeriod)}
+            />
+            <FieldRow
+              label="Box de pago"
+              value={emptyField(member.paymentBoxName)}
+            />
+          </dl>
+        ) : (
+          <>
+            <EmptyState
+              compact
+              title="Sin tarifa activa"
+              description={
+                active
+                  ? assignable.length > 0
+                    ? "Asigna una tarifa para empezar."
+                    : "El admin tiene que crear o activar una tarifa para poder asignarla."
+                  : "Podrás asignar una tarifa al reactivar la cuenta."
+              }
+            />
+            <dl className="mt-4">
+              <FieldRow
+                label="Box de pago"
+                value={emptyField(member.paymentBoxName)}
+              />
+            </dl>
+          </>
+        )}
 
-      <MemberStatusActions
-        member={member}
-        feedback={feedback}
-        isAdmin={isAdmin}
-      />
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-3">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+            <span className="text-sm text-muted-foreground">
+              Cobro del periodo
+            </span>
+            {summary.payment ? (
+              <>
+                <span>{summary.payment.periodLabel}</span>
+                <Badge
+                  variant="outline"
+                  className={
+                    summary.payment.status === "paid"
+                      ? "text-success"
+                      : "text-warning"
+                  }
+                >
+                  {summary.payment.status === "paid" ? "Pagado" : "Pendiente"}
+                </Badge>
+              </>
+            ) : (
+              <span>Sin cobro periódico</span>
+            )}
+          </div>
+          <div className="flex flex-wrap items-center gap-3">
+            <Link
+              href={`/staff/socios/${member.id}/pagos`}
+              className={cn(
+                buttonVariants({ variant: "link" }),
+                "min-h-11 px-0 md:min-h-8",
+              )}
+            >
+              Pagos registrados
+            </Link>
+            {summary.payment && summary.payment.status !== "paid" && active ? (
+              <MarkPaidButton
+                variant="default"
+                userId={member.id}
+                billingPeriod={summary.payment.billingPeriod}
+                periodStart={summary.payment.periodStart}
+                periodLabel={summary.payment.periodLabel}
+                amountCents={tariff?.priceCents ?? 0}
+              />
+            ) : null}
+          </div>
+        </div>
+      </ProfileSection>
+      {showConsumosSection || showBonoSection ? (
+        <ProfileSection
+          title="Cupo y bono"
+          description={
+            showConsumosSection ? `${periodText} · ${periodLabel}` : undefined
+          }
+          action={
+            <>
+              {active && showConsumosSection && canAdjustQuota ? (
+                <ConsumoGestionDialog
+                  memberId={member.id}
+                  disabled={false}
+                  directedUsed={quota.directedUsed}
+                  directedLimit={quota.directedLimit}
+                  directedAdjustment={directedAdjustment}
+                  openUsed={quota.openUsed}
+                  openLimit={quota.openLimit}
+                  openAdjustment={openAdjustment}
+                  periodText={periodText}
+                  periodLabel={periodLabel}
+                />
+              ) : null}
+              {active && showBonoSection ? (
+                <BonoGestionDialog
+                  memberId={member.id}
+                  disabled={false}
+                  bonoPacks={bonoPacks}
+                  balance={quota.packBalance}
+                />
+              ) : null}
+            </>
+          }
+        >
+          <dl className="grid min-w-0 grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
+            {showConsumosSection ? (
+              <>
+                <ConsumoRow
+                  label="Dirigidas disponibles"
+                  used={quota.directedUsed}
+                  limit={quota.directedLimit}
+                  adjustment={directedAdjustment}
+                />
+                <ConsumoRow
+                  label="Opens disponibles"
+                  used={quota.openUsed}
+                  limit={quota.openLimit}
+                  adjustment={openAdjustment}
+                />
+              </>
+            ) : null}
+            {showBonoSection ? (
+              <FieldRow
+                label="Saldo de bono"
+                help={
+                  showConsumosSection
+                    ? "Extra al cupo periódico. No caduca."
+                    : "Las reservas consumen el saldo de bono. No caduca."
+                }
+                value={
+                  <>
+                    {quota.packBalance}{" "}
+                    {quota.packBalance === 1 ? "clase" : "clases"}
+                  </>
+                }
+              />
+            ) : null}
+          </dl>
+        </ProfileSection>
+      ) : null}
     </div>
   );
 }
