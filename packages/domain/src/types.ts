@@ -9,6 +9,10 @@ export type InstanceStatus = "scheduled" | "cancelled";
 export type BookingPool = "quota_directed" | "quota_open" | "pack" | "free";
 export type BookingStatus = "active" | "cancelled";
 export type EndedReason = "change" | "cancelled";
+export type PackScope = "directed" | "open" | "mixed";
+export type TariffAccess = "included" | "pack_only" | "prohibited";
+export type QuotaOverflow = "block" | "pack";
+export type QuotaTarget = "total" | "directed" | "open";
 
 /** `null` = cupo ilimitado. Cero sigue significando que ese cupo no entra. */
 export type QuotaLimit = number | null;
@@ -16,8 +20,13 @@ export type QuotaLimit = number | null;
 export type TariffSnapshot = {
   id: string;
   consumptionModel: TariffConsumption;
+  quotaTotal: QuotaLimit;
   quotaDirected: QuotaLimit;
   quotaOpen: QuotaLimit;
+  directedAccess: TariffAccess;
+  openAccess: TariffAccess;
+  directedOverflow: QuotaOverflow;
+  openOverflow: QuotaOverflow;
 };
 
 export type ClassTemplate = {
@@ -55,6 +64,8 @@ export type Booking = {
   instanceId: string;
   userId: string;
   pool: BookingPool;
+  creditGrantId: string | null;
+  quotaTariffId: string | null;
   status: BookingStatus;
   quotaReturned: boolean | null;
   createdBy: string;
@@ -66,6 +77,16 @@ export type CreditGrant = {
   id: string;
   userId: string;
   quantity: number;
+  scope: PackScope;
+  correctionOfId: string | null;
+};
+
+export type AvailablePack = {
+  id: string;
+  scope: PackScope;
+  balance: number;
+  createdAt: Date | string;
+  sourceName: string | null;
 };
 
 export type MembershipSnapshot = {

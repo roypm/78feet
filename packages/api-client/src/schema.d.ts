@@ -1108,6 +1108,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -1165,6 +1173,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -1181,6 +1197,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -1197,6 +1221,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -1213,6 +1245,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -1251,6 +1291,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -1297,6 +1345,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -1313,6 +1369,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -1329,6 +1393,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -1345,6 +1417,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -1361,6 +1441,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -1377,6 +1465,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -1393,6 +1489,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -1409,6 +1513,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -1425,6 +1537,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -1484,6 +1604,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -1500,6 +1628,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -1516,6 +1652,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -1532,6 +1676,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -1548,6 +1700,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -1564,6 +1724,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -1580,6 +1748,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -1596,6 +1772,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -1612,6 +1796,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -1653,6 +1845,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -1669,6 +1869,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -1685,6 +1893,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -1701,6 +1917,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -1717,6 +1941,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -1733,6 +1965,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -1749,6 +1989,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -1765,6 +2013,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -1781,6 +2037,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -1831,6 +2095,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -1847,6 +2119,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -1863,6 +2143,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -1879,6 +2167,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -1895,6 +2191,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -1911,6 +2215,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -1927,6 +2239,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -1943,6 +2263,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -1959,6 +2287,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -2000,6 +2336,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -2016,6 +2360,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -2032,6 +2384,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -2048,6 +2408,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -2064,6 +2432,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -2080,6 +2456,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -2096,6 +2480,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -2112,6 +2504,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -2128,6 +2528,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -2181,6 +2589,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -2197,6 +2613,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -2213,6 +2637,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -2229,6 +2661,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -2245,6 +2685,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -2261,6 +2709,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -2277,6 +2733,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -2293,6 +2757,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -2309,6 +2781,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -2337,8 +2817,20 @@ export interface operations {
                             /** @enum {string} */
                             billingPeriod: "monthly" | "quarterly" | "semiannual" | "annual" | "none" | "one_time";
                             priceCents: number;
+                            quotaTotal: number | null;
                             quotaDirected: number | null;
                             quotaOpen: number | null;
+                            /** @enum {string} */
+                            directedAccess: "included" | "pack_only" | "prohibited";
+                            /** @enum {string} */
+                            openAccess: "included" | "pack_only" | "prohibited";
+                            /** @enum {string} */
+                            directedOverflow: "block" | "pack";
+                            /** @enum {string} */
+                            openOverflow: "block" | "pack";
+                            packClasses: number | null;
+                            /** @enum {string|null} */
+                            packScope: "directed" | "open" | "mixed" | null;
                         } | null;
                         quota: {
                             /** @enum {string|null} */
@@ -2348,13 +2840,30 @@ export interface operations {
                             /** Format: date */
                             periodEnd: string | null;
                             periodLabel: string | null;
+                            totalUsed: number;
+                            totalLimit: number | null;
+                            totalAdjustment: number;
                             directedUsed: number;
                             directedLimit: number | null;
                             directedAdjustment: number;
                             openUsed: number;
                             openLimit: number | null;
                             openAdjustment: number;
-                            packBalance: number;
+                            packBalances: {
+                                directed: number;
+                                open: number;
+                                mixed: number;
+                            };
+                            packs: {
+                                /** Format: uuid */
+                                id: string;
+                                /** @enum {string} */
+                                scope: "directed" | "open" | "mixed";
+                                balance: number;
+                                sourceName: string | null;
+                                /** Format: date-time */
+                                createdAt: string;
+                            }[];
                         };
                         payment: {
                             /** @enum {string} */
@@ -2381,6 +2890,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -2397,6 +2914,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -2413,6 +2938,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -2429,6 +2962,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -2445,6 +2986,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -2461,6 +3010,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -2477,6 +3034,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -2493,6 +3058,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -2509,6 +3082,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -2601,6 +3182,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -2617,6 +3206,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -2633,6 +3230,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -2649,6 +3254,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -2665,6 +3278,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -2681,6 +3302,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -2697,6 +3326,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -2713,6 +3350,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -2729,6 +3374,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -2821,6 +3474,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -2837,6 +3498,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -2853,6 +3522,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -2869,6 +3546,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -2885,6 +3570,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -2901,6 +3594,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -2917,6 +3618,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -2933,6 +3642,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -2949,6 +3666,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -3020,6 +3745,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -3036,6 +3769,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -3052,6 +3793,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -3068,6 +3817,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -3084,6 +3841,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -3100,6 +3865,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -3116,6 +3889,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -3132,6 +3913,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -3148,6 +3937,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -3245,6 +4042,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -3261,6 +4066,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -3277,6 +4090,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -3293,6 +4114,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -3309,6 +4138,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -3325,6 +4162,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -3341,6 +4186,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -3357,6 +4210,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -3373,6 +4234,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -3390,6 +4259,7 @@ export interface operations {
                 "application/json": {
                     /** Format: uuid */
                     instanceId: string;
+                    confirmationToken?: string;
                 };
             };
         };
@@ -3453,6 +4323,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -3469,6 +4347,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -3485,6 +4371,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -3501,6 +4395,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -3517,6 +4419,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -3533,6 +4443,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -3549,6 +4467,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -3565,6 +4491,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -3581,6 +4515,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -3656,6 +4598,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -3672,6 +4622,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -3688,6 +4646,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -3704,6 +4670,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -3720,6 +4694,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -3736,6 +4718,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -3752,6 +4742,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -3768,6 +4766,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -3784,6 +4790,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -3803,6 +4817,7 @@ export interface operations {
                     instanceId: string;
                     /** Format: uuid */
                     userId: string;
+                    confirmationToken?: string;
                 };
             };
         };
@@ -3866,6 +4881,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -3882,6 +4905,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -3898,6 +4929,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -3914,6 +4953,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -3930,6 +4977,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -3946,6 +5001,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -3962,6 +5025,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -3978,6 +5049,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -3994,6 +5073,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -4071,6 +5158,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -4087,6 +5182,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -4103,6 +5206,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -4119,6 +5230,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -4135,6 +5254,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -4151,6 +5278,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -4167,6 +5302,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -4183,6 +5326,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -4199,6 +5350,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -4260,12 +5419,30 @@ export interface operations {
                                 /** @enum {string} */
                                 billingPeriod: "monthly" | "quarterly" | "semiannual" | "annual" | "none" | "one_time";
                                 priceCents: number;
+                                quotaTotal: number | null;
+                                quotaDirected: number | null;
+                                quotaOpen: number | null;
+                                /** @enum {string} */
+                                directedAccess: "included" | "pack_only" | "prohibited";
+                                /** @enum {string} */
+                                openAccess: "included" | "pack_only" | "prohibited";
+                                /** @enum {string} */
+                                directedOverflow: "block" | "pack";
+                                /** @enum {string} */
+                                openOverflow: "block" | "pack";
+                                packClasses: number | null;
+                                /** @enum {string|null} */
+                                packScope: "directed" | "open" | "mixed" | null;
                                 /** Format: date-time */
                                 startedAt: string;
                                 /** Format: date-time */
                                 endedAt: string | null;
                             } | null;
-                            packBalance: number;
+                            packBalances: {
+                                directed: number;
+                                open: number;
+                                mixed: number;
+                            };
                         }[];
                         pageInfo: {
                             page: number;
@@ -4290,6 +5467,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -4306,6 +5491,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -4322,6 +5515,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -4338,6 +5539,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -4354,6 +5563,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -4370,6 +5587,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -4386,6 +5611,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -4402,6 +5635,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -4418,6 +5659,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -4488,6 +5737,20 @@ export interface operations {
                             /** @enum {string} */
                             billingPeriod: "monthly" | "quarterly" | "semiannual" | "annual" | "none" | "one_time";
                             priceCents: number;
+                            quotaTotal: number | null;
+                            quotaDirected: number | null;
+                            quotaOpen: number | null;
+                            /** @enum {string} */
+                            directedAccess: "included" | "pack_only" | "prohibited";
+                            /** @enum {string} */
+                            openAccess: "included" | "pack_only" | "prohibited";
+                            /** @enum {string} */
+                            directedOverflow: "block" | "pack";
+                            /** @enum {string} */
+                            openOverflow: "block" | "pack";
+                            packClasses: number | null;
+                            /** @enum {string|null} */
+                            packScope: "directed" | "open" | "mixed" | null;
                             /** Format: date-time */
                             startedAt: string;
                             /** Format: date-time */
@@ -4509,6 +5772,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -4525,6 +5796,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -4541,6 +5820,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -4557,6 +5844,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -4573,6 +5868,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -4589,6 +5892,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -4605,6 +5916,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -4621,6 +5940,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -4637,6 +5964,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -4679,6 +6014,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -4695,6 +6038,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -4711,6 +6062,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -4727,6 +6086,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -4743,6 +6110,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -4759,6 +6134,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -4775,6 +6158,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -4791,6 +6182,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -4807,6 +6206,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -4863,6 +6270,20 @@ export interface operations {
                             /** @enum {string} */
                             billingPeriod: "monthly" | "quarterly" | "semiannual" | "annual" | "none" | "one_time";
                             priceCents: number;
+                            quotaTotal: number | null;
+                            quotaDirected: number | null;
+                            quotaOpen: number | null;
+                            /** @enum {string} */
+                            directedAccess: "included" | "pack_only" | "prohibited";
+                            /** @enum {string} */
+                            openAccess: "included" | "pack_only" | "prohibited";
+                            /** @enum {string} */
+                            directedOverflow: "block" | "pack";
+                            /** @enum {string} */
+                            openOverflow: "block" | "pack";
+                            packClasses: number | null;
+                            /** @enum {string|null} */
+                            packScope: "directed" | "open" | "mixed" | null;
                             /** Format: date-time */
                             startedAt: string;
                             /** Format: date-time */
@@ -4884,6 +6305,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -4900,6 +6329,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -4916,6 +6353,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -4932,6 +6377,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -4948,6 +6401,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -4964,6 +6425,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -4980,6 +6449,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -4996,6 +6473,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -5012,6 +6497,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -5079,6 +6572,20 @@ export interface operations {
                             /** @enum {string} */
                             billingPeriod: "monthly" | "quarterly" | "semiannual" | "annual" | "none" | "one_time";
                             priceCents: number;
+                            quotaTotal: number | null;
+                            quotaDirected: number | null;
+                            quotaOpen: number | null;
+                            /** @enum {string} */
+                            directedAccess: "included" | "pack_only" | "prohibited";
+                            /** @enum {string} */
+                            openAccess: "included" | "pack_only" | "prohibited";
+                            /** @enum {string} */
+                            directedOverflow: "block" | "pack";
+                            /** @enum {string} */
+                            openOverflow: "block" | "pack";
+                            packClasses: number | null;
+                            /** @enum {string|null} */
+                            packScope: "directed" | "open" | "mixed" | null;
                             /** Format: date-time */
                             startedAt: string;
                             /** Format: date-time */
@@ -5100,6 +6607,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -5116,6 +6631,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -5132,6 +6655,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -5148,6 +6679,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -5164,6 +6703,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -5180,6 +6727,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -5196,6 +6751,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -5212,6 +6775,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -5228,6 +6799,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -5258,8 +6837,20 @@ export interface operations {
                             /** @enum {string} */
                             billingPeriod: "monthly" | "quarterly" | "semiannual" | "annual" | "none" | "one_time";
                             priceCents: number;
+                            quotaTotal: number | null;
                             quotaDirected: number | null;
                             quotaOpen: number | null;
+                            /** @enum {string} */
+                            directedAccess: "included" | "pack_only" | "prohibited";
+                            /** @enum {string} */
+                            openAccess: "included" | "pack_only" | "prohibited";
+                            /** @enum {string} */
+                            directedOverflow: "block" | "pack";
+                            /** @enum {string} */
+                            openOverflow: "block" | "pack";
+                            packClasses: number | null;
+                            /** @enum {string|null} */
+                            packScope: "directed" | "open" | "mixed" | null;
                         } | null;
                         quota: {
                             /** @enum {string|null} */
@@ -5269,13 +6860,30 @@ export interface operations {
                             /** Format: date */
                             periodEnd: string | null;
                             periodLabel: string | null;
+                            totalUsed: number;
+                            totalLimit: number | null;
+                            totalAdjustment: number;
                             directedUsed: number;
                             directedLimit: number | null;
                             directedAdjustment: number;
                             openUsed: number;
                             openLimit: number | null;
                             openAdjustment: number;
-                            packBalance: number;
+                            packBalances: {
+                                directed: number;
+                                open: number;
+                                mixed: number;
+                            };
+                            packs: {
+                                /** Format: uuid */
+                                id: string;
+                                /** @enum {string} */
+                                scope: "directed" | "open" | "mixed";
+                                balance: number;
+                                sourceName: string | null;
+                                /** Format: date-time */
+                                createdAt: string;
+                            }[];
                         };
                         payment: {
                             /** @enum {string} */
@@ -5302,6 +6910,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -5318,6 +6934,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -5334,6 +6958,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -5350,6 +6982,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -5366,6 +7006,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -5382,6 +7030,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -5398,6 +7054,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -5414,6 +7078,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -5430,6 +7102,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -5449,6 +7129,7 @@ export interface operations {
                 "application/json": {
                     /** Format: uuid */
                     tariffId: string;
+                    confirmationToken?: string;
                 };
             };
         };
@@ -5491,6 +7172,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -5507,6 +7196,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -5523,6 +7220,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -5539,6 +7244,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -5555,6 +7268,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -5571,6 +7292,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -5587,6 +7316,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -5603,6 +7340,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -5619,6 +7364,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -5636,8 +7389,24 @@ export interface operations {
         requestBody: {
             content: {
                 "application/json": {
+                    /** @enum {string} */
+                    action: "purchase";
+                    /** Format: uuid */
+                    sourceTariffId: string;
+                } | {
+                    /** @enum {string} */
+                    action: "add";
                     quantity: number;
-                    note?: string | null;
+                    /** @enum {string} */
+                    scope: "directed" | "open" | "mixed";
+                    note: string;
+                } | {
+                    /** @enum {string} */
+                    action: "correct";
+                    /** Format: uuid */
+                    grantId: string;
+                    quantity: number;
+                    note: string;
                 };
             };
         };
@@ -5655,6 +7424,13 @@ export interface operations {
                             /** Format: uuid */
                             userId: string;
                             quantity: number;
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            /** Format: uuid */
+                            sourceTariffId: string | null;
+                            sourceTariffName: string | null;
+                            /** Format: uuid */
+                            correctionOfId: string | null;
                             /** Format: uuid */
                             paymentId: string | null;
                             note: string | null;
@@ -5663,7 +7439,16 @@ export interface operations {
                             /** Format: date-time */
                             createdAt: string;
                         };
-                        balance: number;
+                        packGrants: {
+                            /** Format: uuid */
+                            id: string;
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            balance: number;
+                            /** Format: date-time */
+                            createdAt: string;
+                            sourceName: string | null;
+                        }[];
                     };
                 };
             };
@@ -5680,6 +7465,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -5696,6 +7489,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -5712,6 +7513,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -5728,6 +7537,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -5744,6 +7561,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -5760,6 +7585,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -5776,6 +7609,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -5792,6 +7633,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -5808,6 +7657,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -5826,9 +7683,9 @@ export interface operations {
             content: {
                 "application/json": {
                     /** @enum {string} */
-                    kind: "directed" | "open";
+                    kind: "total" | "directed" | "open";
                     delta: number;
-                    note?: string | null;
+                    note: string;
                 };
             };
         };
@@ -5846,9 +7703,9 @@ export interface operations {
                             /** Format: uuid */
                             userId: string;
                             /** @enum {string} */
-                            kind: "directed" | "open";
+                            kind: "total" | "directed" | "open";
                             delta: number;
-                            note: string | null;
+                            note: string;
                             /** Format: uuid */
                             createdBy: string;
                             /** Format: date-time */
@@ -5875,6 +7732,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -5891,6 +7756,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -5907,6 +7780,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -5923,6 +7804,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -5939,6 +7828,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -5955,6 +7852,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -5971,6 +7876,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -5987,6 +7900,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -6003,6 +7924,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -6053,6 +7982,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -6069,6 +8006,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -6085,6 +8030,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -6101,6 +8054,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -6117,6 +8078,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -6133,6 +8102,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -6149,6 +8126,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -6165,6 +8150,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -6181,6 +8174,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -6227,6 +8228,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -6243,6 +8252,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -6259,6 +8276,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -6275,6 +8300,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -6291,6 +8324,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -6307,6 +8348,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -6323,6 +8372,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -6339,6 +8396,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -6355,6 +8420,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -6399,6 +8472,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -6415,6 +8496,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -6431,6 +8520,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -6447,6 +8544,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -6463,6 +8568,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -6479,6 +8592,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -6495,6 +8616,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -6511,6 +8640,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -6527,6 +8664,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -6570,6 +8715,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -6586,6 +8739,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -6602,6 +8763,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -6618,6 +8787,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -6634,6 +8811,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -6650,6 +8835,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -6666,6 +8859,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -6682,6 +8883,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -6698,6 +8907,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -6761,6 +8978,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -6777,6 +9002,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -6793,6 +9026,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -6809,6 +9050,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -6825,6 +9074,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -6841,6 +9098,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -6857,6 +9122,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -6873,6 +9146,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -6889,6 +9170,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -6963,6 +9252,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -6979,6 +9276,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -6995,6 +9300,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -7011,6 +9324,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -7027,6 +9348,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -7043,6 +9372,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -7059,6 +9396,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -7075,6 +9420,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -7091,6 +9444,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -7152,6 +9513,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -7168,6 +9537,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -7184,6 +9561,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -7200,6 +9585,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -7216,6 +9609,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -7232,6 +9633,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -7248,6 +9657,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -7264,6 +9681,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -7280,6 +9705,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -7354,6 +9787,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -7370,6 +9811,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -7386,6 +9835,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -7402,6 +9859,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -7418,6 +9883,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -7434,6 +9907,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -7450,6 +9931,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -7466,6 +9955,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -7482,6 +9979,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -7525,6 +10030,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -7541,6 +10054,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -7557,6 +10078,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -7573,6 +10102,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -7589,6 +10126,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -7605,6 +10150,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -7621,6 +10174,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -7637,6 +10198,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -7653,6 +10222,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -7678,6 +10255,7 @@ export interface operations {
                         id: string;
                         name: string;
                         priceCents: number;
+                        quotaTotal: number | null;
                         /** @enum {string} */
                         consumptionModel: "weekly_quota" | "monthly_quota" | "pack";
                         /** @enum {string} */
@@ -7685,6 +10263,16 @@ export interface operations {
                         quotaDirected: number | null;
                         quotaOpen: number | null;
                         packClasses: number | null;
+                        /** @enum {string} */
+                        directedAccess: "included" | "pack_only" | "prohibited";
+                        /** @enum {string} */
+                        openAccess: "included" | "pack_only" | "prohibited";
+                        /** @enum {string} */
+                        directedOverflow: "block" | "pack";
+                        /** @enum {string} */
+                        openOverflow: "block" | "pack";
+                        /** @enum {string|null} */
+                        packScope: "directed" | "open" | "mixed" | null;
                         active: boolean;
                         /** Format: date-time */
                         createdAt: string;
@@ -7704,6 +10292,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -7720,6 +10316,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -7736,6 +10340,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -7752,6 +10364,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -7768,6 +10388,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -7784,6 +10412,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -7800,6 +10436,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -7816,6 +10460,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -7832,6 +10484,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -7853,9 +10513,20 @@ export interface operations {
                     /** @enum {string} */
                     billingPeriod: "monthly" | "quarterly" | "semiannual" | "annual" | "none" | "one_time";
                     priceCents: number;
+                    quotaTotal?: number | null;
                     quotaDirected?: number | null;
                     quotaOpen?: number | null;
                     packClasses?: number | null;
+                    /** @enum {string} */
+                    directedAccess?: "included" | "pack_only" | "prohibited";
+                    /** @enum {string} */
+                    openAccess?: "included" | "pack_only" | "prohibited";
+                    /** @enum {string} */
+                    directedOverflow?: "block" | "pack";
+                    /** @enum {string} */
+                    openOverflow?: "block" | "pack";
+                    /** @enum {string|null} */
+                    packScope?: "directed" | "open" | "mixed" | null;
                     active?: boolean;
                 };
             };
@@ -7872,6 +10543,7 @@ export interface operations {
                         id: string;
                         name: string;
                         priceCents: number;
+                        quotaTotal: number | null;
                         /** @enum {string} */
                         consumptionModel: "weekly_quota" | "monthly_quota" | "pack";
                         /** @enum {string} */
@@ -7879,6 +10551,16 @@ export interface operations {
                         quotaDirected: number | null;
                         quotaOpen: number | null;
                         packClasses: number | null;
+                        /** @enum {string} */
+                        directedAccess: "included" | "pack_only" | "prohibited";
+                        /** @enum {string} */
+                        openAccess: "included" | "pack_only" | "prohibited";
+                        /** @enum {string} */
+                        directedOverflow: "block" | "pack";
+                        /** @enum {string} */
+                        openOverflow: "block" | "pack";
+                        /** @enum {string|null} */
+                        packScope: "directed" | "open" | "mixed" | null;
                         active: boolean;
                         /** Format: date-time */
                         createdAt: string;
@@ -7898,6 +10580,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -7914,6 +10604,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -7930,6 +10628,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -7946,6 +10652,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -7962,6 +10676,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -7978,6 +10700,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -7994,6 +10724,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -8010,6 +10748,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -8026,6 +10772,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -8049,9 +10803,21 @@ export interface operations {
                     /** @enum {string} */
                     billingPeriod?: "monthly" | "quarterly" | "semiannual" | "annual" | "none" | "one_time";
                     priceCents?: number;
+                    quotaTotal?: number | null;
                     quotaDirected?: number | null;
                     quotaOpen?: number | null;
                     packClasses?: number | null;
+                    /** @enum {string} */
+                    directedAccess?: "included" | "pack_only" | "prohibited";
+                    /** @enum {string} */
+                    openAccess?: "included" | "pack_only" | "prohibited";
+                    /** @enum {string} */
+                    directedOverflow?: "block" | "pack";
+                    /** @enum {string} */
+                    openOverflow?: "block" | "pack";
+                    /** @enum {string|null} */
+                    packScope?: "directed" | "open" | "mixed" | null;
+                    consumptionConfirmation?: string;
                     active?: boolean;
                 };
             };
@@ -8068,6 +10834,7 @@ export interface operations {
                         id: string;
                         name: string;
                         priceCents: number;
+                        quotaTotal: number | null;
                         /** @enum {string} */
                         consumptionModel: "weekly_quota" | "monthly_quota" | "pack";
                         /** @enum {string} */
@@ -8075,6 +10842,16 @@ export interface operations {
                         quotaDirected: number | null;
                         quotaOpen: number | null;
                         packClasses: number | null;
+                        /** @enum {string} */
+                        directedAccess: "included" | "pack_only" | "prohibited";
+                        /** @enum {string} */
+                        openAccess: "included" | "pack_only" | "prohibited";
+                        /** @enum {string} */
+                        directedOverflow: "block" | "pack";
+                        /** @enum {string} */
+                        openOverflow: "block" | "pack";
+                        /** @enum {string|null} */
+                        packScope: "directed" | "open" | "mixed" | null;
                         active: boolean;
                         /** Format: date-time */
                         createdAt: string;
@@ -8094,6 +10871,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -8110,6 +10895,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -8126,6 +10919,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -8142,6 +10943,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -8158,6 +10967,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -8174,6 +10991,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -8190,6 +11015,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -8206,6 +11039,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -8222,6 +11063,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -8293,6 +11142,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -8309,6 +11166,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -8325,6 +11190,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -8341,6 +11214,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -8357,6 +11238,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -8373,6 +11262,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -8389,6 +11286,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -8405,6 +11310,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -8421,6 +11334,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -8486,6 +11407,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -8502,6 +11431,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -8518,6 +11455,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -8534,6 +11479,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -8550,6 +11503,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -8566,6 +11527,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -8582,6 +11551,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -8598,6 +11575,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -8614,6 +11599,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -8711,6 +11704,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -8727,6 +11728,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -8743,6 +11752,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -8759,6 +11776,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -8775,6 +11800,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -8791,6 +11824,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -8807,6 +11848,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -8823,6 +11872,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -8839,6 +11896,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -8879,6 +11944,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -8895,6 +11968,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -8911,6 +11992,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -8927,6 +12016,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -8943,6 +12040,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -8959,6 +12064,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -8975,6 +12088,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -8991,6 +12112,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -9007,6 +12136,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -9069,6 +12206,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -9085,6 +12230,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -9101,6 +12254,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -9117,6 +12278,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -9133,6 +12302,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -9149,6 +12326,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -9165,6 +12350,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -9181,6 +12374,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -9197,6 +12398,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -9265,6 +12474,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -9281,6 +12498,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -9297,6 +12522,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -9313,6 +12546,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -9329,6 +12570,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -9345,6 +12594,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -9361,6 +12618,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -9377,6 +12642,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -9393,6 +12666,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -9434,6 +12715,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -9450,6 +12739,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -9466,6 +12763,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -9482,6 +12787,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -9498,6 +12811,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -9514,6 +12835,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -9530,6 +12859,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -9546,6 +12883,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -9562,6 +12907,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -9609,6 +12962,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -9625,6 +12986,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -9641,6 +13010,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -9657,6 +13034,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -9673,6 +13058,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -9689,6 +13082,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -9705,6 +13106,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -9721,6 +13130,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -9737,6 +13154,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -9786,6 +13211,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -9802,6 +13235,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -9818,6 +13259,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -9834,6 +13283,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -9850,6 +13307,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -9866,6 +13331,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -9882,6 +13355,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -9898,6 +13379,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -9914,6 +13403,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -9967,6 +13464,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -9983,6 +13488,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -9999,6 +13512,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -10015,6 +13536,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -10031,6 +13560,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -10047,6 +13584,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -10063,6 +13608,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -10079,6 +13632,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -10095,6 +13656,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -10167,6 +13736,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -10183,6 +13760,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -10199,6 +13784,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -10215,6 +13808,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -10231,6 +13832,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -10247,6 +13856,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -10263,6 +13880,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -10279,6 +13904,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -10295,6 +13928,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -10341,6 +13982,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -10357,6 +14006,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -10373,6 +14030,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -10389,6 +14054,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -10405,6 +14078,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -10421,6 +14102,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -10437,6 +14126,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -10453,6 +14150,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -10469,6 +14174,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -10527,6 +14240,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -10543,6 +14264,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -10559,6 +14288,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -10575,6 +14312,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -10591,6 +14336,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -10607,6 +14360,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -10623,6 +14384,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -10639,6 +14408,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -10655,6 +14432,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -10695,6 +14480,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -10711,6 +14504,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -10727,6 +14528,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -10743,6 +14552,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -10759,6 +14576,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -10775,6 +14600,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -10791,6 +14624,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -10807,6 +14648,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -10823,6 +14672,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -10882,6 +14739,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -10898,6 +14763,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -10914,6 +14787,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -10930,6 +14811,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -10946,6 +14835,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -10962,6 +14859,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -10978,6 +14883,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -10994,6 +14907,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -11010,6 +14931,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -11055,6 +14984,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -11071,6 +15008,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -11087,6 +15032,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -11103,6 +15056,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -11119,6 +15080,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -11135,6 +15104,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -11151,6 +15128,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -11167,6 +15152,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -11183,6 +15176,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -11221,6 +15222,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -11237,6 +15246,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -11253,6 +15270,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -11269,6 +15294,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -11285,6 +15318,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -11301,6 +15342,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -11317,6 +15366,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -11333,6 +15390,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -11349,6 +15414,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -11387,6 +15460,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -11403,6 +15484,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -11419,6 +15508,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -11457,6 +15554,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -11473,6 +15578,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -11489,6 +15602,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -11550,6 +15671,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -11566,6 +15695,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -11582,6 +15719,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -11598,6 +15743,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -11614,6 +15767,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -11630,6 +15791,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -11646,6 +15815,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -11662,6 +15839,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -11678,6 +15863,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -11739,6 +15932,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -11755,6 +15956,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -11771,6 +15980,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -11787,6 +16004,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -11803,6 +16028,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -11819,6 +16052,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -11835,6 +16076,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -11851,6 +16100,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -11867,6 +16124,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -11953,6 +16218,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -11969,6 +16242,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -11985,6 +16266,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -12001,6 +16290,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -12017,6 +16314,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -12033,6 +16338,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -12049,6 +16362,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -12065,6 +16386,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -12081,6 +16410,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -12124,6 +16461,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -12140,6 +16485,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -12156,6 +16509,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -12172,6 +16533,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -12188,6 +16557,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -12204,6 +16581,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -12220,6 +16605,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -12236,6 +16629,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -12252,6 +16653,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -12296,6 +16705,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -12312,6 +16729,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -12328,6 +16753,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -12344,6 +16777,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -12360,6 +16801,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -12376,6 +16825,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -12392,6 +16849,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -12408,6 +16873,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -12424,6 +16897,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -12497,6 +16978,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -12513,6 +17002,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -12529,6 +17026,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -12545,6 +17050,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -12561,6 +17074,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -12577,6 +17098,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -12593,6 +17122,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -12609,6 +17146,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -12625,6 +17170,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -12698,6 +17251,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -12714,6 +17275,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -12730,6 +17299,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -12746,6 +17323,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -12762,6 +17347,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -12778,6 +17371,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -12794,6 +17395,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -12810,6 +17419,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -12826,6 +17443,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -12869,6 +17494,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -12885,6 +17518,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -12901,6 +17542,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -12917,6 +17566,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -12933,6 +17590,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -12949,6 +17614,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -12965,6 +17638,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -12981,6 +17662,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -12997,6 +17686,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -13088,6 +17785,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -13104,6 +17809,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -13120,6 +17833,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -13136,6 +17857,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -13152,6 +17881,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -13168,6 +17905,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -13184,6 +17929,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -13200,6 +17953,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -13216,6 +17977,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -13300,6 +18069,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -13316,6 +18093,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -13332,6 +18117,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -13348,6 +18141,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -13364,6 +18165,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -13380,6 +18189,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -13396,6 +18213,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -13412,6 +18237,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -13428,6 +18261,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -13483,6 +18324,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -13499,6 +18348,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -13515,6 +18372,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -13531,6 +18396,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -13547,6 +18420,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -13563,6 +18444,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -13579,6 +18468,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -13595,6 +18492,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -13611,6 +18516,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -13725,6 +18638,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -13741,6 +18662,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -13757,6 +18686,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -13773,6 +18710,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -13789,6 +18734,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -13805,6 +18758,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -13821,6 +18782,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -13837,6 +18806,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -13853,6 +18830,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -13894,6 +18879,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -13910,6 +18903,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -13926,6 +18927,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -13942,6 +18951,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -13958,6 +18975,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -13974,6 +18999,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -13990,6 +19023,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -14006,6 +19047,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -14022,6 +19071,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -14084,6 +19141,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -14100,6 +19165,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -14116,6 +19189,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -14132,6 +19213,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -14148,6 +19237,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -14164,6 +19261,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -14180,6 +19285,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -14196,6 +19309,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -14212,6 +19333,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -14254,6 +19383,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -14270,6 +19407,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -14286,6 +19431,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -14302,6 +19455,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -14318,6 +19479,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -14334,6 +19503,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -14350,6 +19527,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -14366,6 +19551,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -14382,6 +19575,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -14452,6 +19653,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -14468,6 +19677,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -14484,6 +19701,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -14500,6 +19725,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -14516,6 +19749,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -14532,6 +19773,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -14548,6 +19797,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -14564,6 +19821,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -14580,6 +19845,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -14660,6 +19933,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -14676,6 +19957,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -14692,6 +19981,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -14708,6 +20005,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -14724,6 +20029,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -14740,6 +20053,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -14756,6 +20077,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -14772,6 +20101,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -14788,6 +20125,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -14844,6 +20189,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -14860,6 +20213,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -14876,6 +20237,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -14892,6 +20261,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -14908,6 +20285,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -14924,6 +20309,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -14940,6 +20333,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -14956,6 +20357,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -14972,6 +20381,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -15029,6 +20446,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -15045,6 +20470,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -15061,6 +20494,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -15077,6 +20518,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -15093,6 +20542,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -15109,6 +20566,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -15125,6 +20590,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -15141,6 +20614,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -15157,6 +20638,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -15201,6 +20690,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -15217,6 +20714,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -15233,6 +20738,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -15249,6 +20762,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -15265,6 +20786,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -15281,6 +20810,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -15297,6 +20834,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -15313,6 +20858,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -15329,6 +20882,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -15386,6 +20947,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -15402,6 +20971,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -15418,6 +20995,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -15434,6 +21019,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -15450,6 +21043,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -15466,6 +21067,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -15482,6 +21091,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -15498,6 +21115,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -15514,6 +21139,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -15586,6 +21219,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -15602,6 +21243,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -15618,6 +21267,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -15634,6 +21291,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -15650,6 +21315,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -15666,6 +21339,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -15682,6 +21363,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -15698,6 +21387,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };
@@ -15714,6 +21411,14 @@ export interface operations {
                         };
                         detachCount?: number;
                         confirmationToken?: string;
+                        bookingConfirmation?: {
+                            /** @enum {string} */
+                            classKind: "directed" | "open";
+                            /** @enum {string} */
+                            scope: "directed" | "open" | "mixed";
+                            sourceName: string | null;
+                            balanceAfter: number;
+                        };
                     };
                 };
             };

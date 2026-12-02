@@ -69,6 +69,12 @@ Expo (llesca 21 / R7) espera a R6. Las llescas 0–20 son historial; no certific
 
 ## Mantenimiento posterior a v1
 
+| Tarea | Estado | Hecho cuando |
+|---|---|---|
+| Tarifas flexibles y bonos por tipo | hecha | El cupo total compartido y los máximos por tipo se aplican juntos; los bonos específicos y mixtos se imputan y devuelven a su origen. [Decisiones y aceptación](./plans/tarifes-flexibles-i-bons.md) |
+
+La implementación actualizó PRD, TRD y flujo. La migración no reconstruye el origen de saldos universales antiguos: antes de arrancar la versión nueva, reiniciar solo la base desechable local siguiendo el README.
+
 | Tarea | Cuándo abordarla | Hecho cuando |
 |---|---|---|
 | Medir latencia de extremo a extremo de la propagación | Cuando haya un entorno de pruebas representativo, distinto del local | Comparar guardado de plantilla con un conjunto representativo de clases y reservas, registrar tiempos y confirmar que se mantienen las reglas de cupo |

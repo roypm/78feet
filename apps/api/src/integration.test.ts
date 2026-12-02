@@ -87,6 +87,26 @@ try {
       },
       ...(payload === undefined ? {} : { payload: JSON.stringify(payload) }),
     });
+  const sendConfirmed = async (
+    method: "POST" | "PATCH",
+    path: string,
+    payload: Record<string, unknown>,
+    cookie: string,
+    tokenField = "confirmationToken",
+  ) => {
+    const response = await send(method, path, payload, cookie);
+    if (
+      response.statusCode !== 409 ||
+      response.json().error?.code !== "CONFIRM_REQUIRED" ||
+      typeof response.json().confirmationToken !== "string"
+    ) return response;
+    return send(
+      method,
+      path,
+      { ...payload, [tokenField]: response.json().confirmationToken },
+      cookie,
+    );
+  };
   const login = async (
     access: "member" | "staff",
     loginId: string,
@@ -594,14 +614,14 @@ try {
   const credits = await send(
     "POST",
     "/admin/members/" + accounts.member.id + "/credits",
-    { quantity: 2 },
+    { action: "add", quantity: 2, scope: "directed", note: "Saldo para integración" },
     cookies.coach,
   );
   assert.equal(credits.statusCode, 201, credits.body);
   const adjusted = await send(
     "POST",
     "/admin/members/" + accounts.member.id + "/quota-adjustments",
-    { kind: "directed", delta: 1 },
+    { kind: "directed", delta: 1, note: "Ajuste para integración" },
     cookies.coach,
   );
   assert.equal(adjusted.statusCode, 201, adjusted.body);
@@ -630,7 +650,7 @@ try {
     ).statusCode,
     200,
   );
-  const changed = await send(
+  const changed = await sendConfirmed(
     "POST",
     "/admin/members/" + accounts.member.id + "/tariff",
     { tariffId: tariff.json().id },
@@ -802,7 +822,7 @@ try {
   )
     .map((v) => v.split(";")[0])
     .join("; ");
-  const reassigned = await send(
+  const reassigned = await sendConfirmed(
     "POST",
     "/admin/members/" + accounts.member.id + "/tariff",
     { tariffId: tariff.json().id },
@@ -986,14 +1006,12 @@ try {
   assert.equal(concurrentTariff.statusCode, 201, concurrentTariff.body);
   for (const id of [accounts.member.id, other.id])
     assert.equal(
-      (
-        await send(
-          "POST",
-          "/admin/members/" + id + "/tariff",
-          { tariffId: concurrentTariff.json().id },
-          cookies.coach,
-        )
-      ).statusCode,
+      (await sendConfirmed(
+        "POST",
+        "/admin/members/" + id + "/tariff",
+        { tariffId: concurrentTariff.json().id },
+        cookies.coach,
+      )).statusCode,
       200,
     );
   const raceClass = await createExtraInstance(connection.db, {
@@ -1036,14 +1054,14 @@ try {
     undefined,
     validNativeCookie,
   );
-  const extraCredits = beforeQuota.json().quota.packBalance;
-  if (extraCredits > 0)
+  const existingPacks = beforeQuota.json().quota.packs;
+  for (const pack of existingPacks)
     assert.equal(
       (
         await send(
           "POST",
           "/admin/members/" + accounts.member.id + "/credits",
-          { quantity: -extraCredits },
+          { action: "correct", grantId: pack.id, quantity: pack.balance, note: "Limpiar saldo de integración" },
           cookies.coach,
         )
       ).statusCode,
@@ -1072,11 +1090,12 @@ try {
   );
   assert.equal(
     (
-      await send(
+      await sendConfirmed(
         "PATCH",
         "/admin/tariffs/" + concurrentTariff.json().id,
         { quotaDirected: 0 },
         cookies.admin,
+        "consumptionConfirmation",
       )
     ).statusCode,
     200,
@@ -1086,15 +1105,15 @@ try {
       await send(
         "POST",
         "/admin/members/" + other.id + "/credits",
-        { quantity: 1 },
+        { action: "add", quantity: 1, scope: "directed", note: "Bono para carrera" },
         cookies.coach,
       )
     ).statusCode,
     201,
   );
   const packRace = await Promise.all([
-    send("POST", "/bookings", { instanceId: raceClass.id }, otherCookie),
-    send("POST", "/bookings", { instanceId: secondRace.id }, otherCookie),
+    sendConfirmed("POST", "/bookings", { instanceId: raceClass.id }, otherCookie),
+    sendConfirmed("POST", "/bookings", { instanceId: secondRace.id }, otherCookie),
   ]);
   assert.equal(packRace.filter((r) => r.statusCode === 201).length, 1);
   assert.equal(
@@ -1102,7 +1121,7 @@ try {
     1,
   );
   const packSummary = await send("GET", "/me/summary", undefined, otherCookie);
-  assert.equal(packSummary.json().quota.packBalance, 0);
+  assert.equal(packSummary.json().quota.packBalances.directed, 0);
   const logout = await send("POST", "/auth/logout", undefined, otherCookie);
   assert.equal(logout.statusCode, 200, logout.body);
   assert.equal(

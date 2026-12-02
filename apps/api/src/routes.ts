@@ -225,6 +225,7 @@ export function registerRoutes(
             user.id,
             user.id,
             new Date(),
+            body.confirmationToken,
           )
         ).id,
       ),
@@ -258,6 +259,7 @@ export function registerRoutes(
             body.userId,
             user.id,
             new Date(),
+            body.confirmationToken,
           )
         ).id,
       ),
@@ -381,7 +383,7 @@ export function registerRoutes(
       cancelledBookingCount: z.number().int(),
     }),
     async ({ params, body, user }) =>
-      members.changeMemberTariff(db, params.id, body.tariffId, user.id),
+      members.changeMemberTariff(db, params.id, body.tariffId, user.id, new Date(), body.confirmationToken),
     {
       operationId: "changeTariff",
       params: c.idParams,
@@ -557,7 +559,7 @@ export function registerRoutes(
     "/admin/tariffs/:id",
     admin,
     c.tariffDto,
-    async ({ params, body }) => catalog.updateTariff(db, params.id, body),
+    async ({ params, body, user }) => catalog.updateTariff(db, params.id, body, user.id),
     {
       operationId: "updateTariff",
       params: c.idParams,

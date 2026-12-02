@@ -4,7 +4,7 @@ import {
   cancelConsumptionBookings,
 } from "./class-consumption.ts";
 import { validateImage } from "./profiles.ts";
-import { randomUUID } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { asc, desc, eq, sql } from "drizzle-orm";
 import {
   DomainError,
@@ -207,16 +207,58 @@ export async function updateTariff(
   db: Database,
   id: string,
   input: PatchTariff,
+  actorId: string,
 ) {
   const patch = patchTariffSchema.parse(input);
   return db.transaction(async (tx) => {
+    await lockConsumptionRules(tx);
     const [existing] = await tx
       .select()
       .from(tariff)
       .where(eq(tariff.id, id))
       .for("update");
     if (!existing) throw new DomainError("FORBIDDEN");
-    const values = tariffWriteSchema.parse({ ...existing, ...patch });
+    const { consumptionConfirmation, ...patchValues } = patch;
+    const values = tariffWriteSchema.parse({ ...existing, ...patchValues });
+    const ruleFields = [
+      "consumptionModel", "quotaTotal", "quotaDirected", "quotaOpen",
+      "directedAccess", "openAccess", "directedOverflow", "openOverflow",
+    ] as const;
+    const rulesChanged = ruleFields.some((field) => existing[field] !== values[field]);
+
+    if (rulesChanged) {
+      const currentAffected = async () => (await tx.execute<{ id: string; userId: string; instanceId: string }>(sql`
+        SELECT b.id,b.user_id AS "userId",b.instance_id AS "instanceId"
+        FROM booking b JOIN class_instance i ON i.id=b.instance_id
+        WHERE b.quota_tariff_id=${id}::uuid AND b.status='active'
+          AND b.pool IN ('quota_directed','quota_open') AND i.start_at>now()
+        ORDER BY b.id`)).rows;
+      const initial = await currentAffected();
+      for (const instanceId of [...new Set(initial.map((row) => row.instanceId))].sort()) {
+        await tx.execute(sql`SELECT id FROM class_instance WHERE id=${instanceId}::uuid FOR UPDATE`);
+      }
+      for (const userId of [...new Set(initial.map((row) => row.userId))].sort()) {
+        await tx.execute(sql`SELECT id FROM "user" WHERE id=${userId}::uuid FOR UPDATE`);
+      }
+      const affected = await currentAffected();
+      const rules = ruleFields.map((field) => [field, values[field]]);
+      const confirmationToken = createHash("sha256")
+        .update(JSON.stringify([id, rules, affected.map((row) => row.id)]))
+        .digest("hex");
+      if (consumptionConfirmation !== confirmationToken) {
+        throw new DomainError(
+          "CONFIRM_REQUIRED",
+          `Cambiar las reglas de consumo cancelará ${affected.length} reservas futuras pagadas con esta tarifa. Las reservas gratuitas y las pagadas con bono se conservan.`,
+          { detachCount: affected.length, confirmationToken },
+        );
+      }
+      if (affected.length) {
+        await tx.execute(sql`
+          UPDATE booking SET status='cancelled',quota_returned=true,
+            cancelled_at=now(),cancelled_by=${actorId}::uuid
+          WHERE id IN (${sql.join(affected.map((row) => sql`${row.id}::uuid`), sql`,`)})`);
+      }
+    }
     return (
       await tx.update(tariff).set(values).where(eq(tariff.id, id)).returning()
     )[0];

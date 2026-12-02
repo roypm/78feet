@@ -155,3 +155,23 @@ export function formatAvailableQuota(used: number, limit: QuotaLimit, adjustment
   if (total === 0) return "0 clases disponibles";
   return `${available} de ${total} clase${total === 1 ? "" : "s"} disponible${available === 1 ? "" : "s"}`;
 }
+
+export function formatEffectiveQuotaRemaining(
+  used: number,
+  limit: QuotaLimit,
+  adjustment: number,
+  totalUsed: number,
+  totalLimit: QuotaLimit,
+  totalAdjustment: number,
+): string {
+  const typeRemaining = limit === null ? null : Math.max(0, limit + adjustment - used);
+  const totalRemaining = totalLimit === null ? null : Math.max(0, totalLimit + totalAdjustment - totalUsed);
+  const remaining = typeRemaining === null
+    ? totalRemaining
+    : totalRemaining === null
+      ? typeRemaining
+      : Math.min(typeRemaining, totalRemaining);
+  return remaining === null
+    ? "Ilimitadas"
+    : `${remaining} clase${remaining === 1 ? "" : "s"} disponible${remaining === 1 ? "" : "s"}`;
+}

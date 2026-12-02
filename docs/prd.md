@@ -76,45 +76,46 @@ Cada cuenta nueva sigue el tema del sistema por defecto. Puede elegir Sistema, C
 
 ### 4.1 Tipos de tarifa
 
-Cada fila del catálogo combina **dos ejes** independientes:
+Cada fila del catálogo combina el modelo de consumo con una facturación independiente:
 
-| Consumo | Facturación | Precio | Cupo | Comportamiento |
-|---|---|---|---|---|
-| **Cupo semanal** | mensual, trimestral, semestral o anual | € / periodo | N dirigidas + M opens por semana (número, cero o Ilimitadas, por separado) | El cupo se renueva solo cada semana. No vence. |
-| **Cupo mensual** | mensual, trimestral, semestral o anual | € / periodo | N dirigidas + M opens por mes natural (número, cero o Ilimitadas, por separado) | El cupo se renueva el día 1. No vence. |
-| **Cupo semanal o mensual** | sin cobro (`0 €`) | 0 € | ej. 3 dirigidas + 0 opens por periodo | Prueba: misma mecánica de reservas, sin estado de pago periódico. |
-| **Bono** | pago único | pago único | X clases | Saldo que se consume hasta agotarse. Sin caducidad. |
+| Producto | Consumo | Configuración |
+|---|---|---|
+| Tarifa semanal | Semana natural, lunes a domingo | Máximo total y máximos de dirigidas y Open. Cada máximo puede ser finito o ilimitado. |
+| Tarifa mensual | Mes natural | Máximo total y máximos de dirigidas y Open. Cada máximo puede ser finito o ilimitado. |
+| Bono | Pago único | Cantidad de clases y alcance: dirigidas, Open o mixto. |
 
-El catálogo de tarifas lo administra **solo el admin**. El ciclo de consumo (semana o mes natural) es independiente del ciclo de facturación. Coach y admin pueden ajustar por separado dirigidas y opens del periodo de consumo en curso, solo en un cupo que tiene tope. Un cupo ilimitado no se ajusta. El bono no tiene opción de ilimitado.
+Una tarifa indica por separado si cada tipo está incluido en el cupo, disponible solo con bono o no incluido por la tarifa. El bono compatible da acceso por separado en los dos últimos casos. Para cada tipo incluido se configura si, al agotar el cupo aplicable, se bloquea la reserva o se ofrece un bono compatible.
 
-### 4.2 Cupo semanal (tarifas mensuales)
+El catálogo de tarifas lo administra **solo el admin**. El ciclo de consumo es independiente del ciclo de facturación. Los máximos de la tarifa se comprueban simultáneamente: una reserva de cupo debe caber tanto en el máximo total compartido como en el máximo de su tipo. Por ejemplo, 4 totales, 2 dirigidas y 4 Open permite combinaciones hasta 4 reservas, pero nunca más de 2 dirigidas. La disponibilidad efectiva de un tipo es el menor restante entre su máximo propio y el total.
 
-- La semana es **natural, de lunes a domingo** (zona `Europe/Madrid`).
-- El cupo se cuenta **contra la semana a la que pertenece la clase**, no contra la semana en que se reserva. Reservar el martes la clase del lunes siguiente consume cupo de la semana siguiente.
-- Dirigidas y opens son **contadores separados**. Cada uno admite un número, cero o Ilimitadas. Cero significa que ese cupo no entra. Ilimitadas no pide número: quien reserva no choca con ese tope (siguen valiendo plazas, solape y el otro cupo si tiene tope).
-- El cupo **no se acumula**: lo que no se usa, se pierde.
-- Con el calendario abierto a 4 semanas, un socio puede comprometer su cupo de varias semanas a la vez. Es aceptado: quien reserva temprano gana.
+### 4.2 Periodo de consumo
 
-### 4.3 Cupo mensual
+- La semana es **natural, de lunes a domingo**, y el mes es **natural**, ambos en `Europe/Madrid`.
+- El cupo se cuenta contra la fecha local de la clase, no contra la fecha de reserva. Una reserva futura compromete el periodo de la clase.
+- Los máximos no usados no se acumulan. Un máximo ilimitado no bloquea la reserva; siguen aplicándose el total, el otro máximo, el aforo, los solapes y las demás reglas.
+- Un alta o cambio a una tarifa mensual a mitad de mes da el cupo completo, sin prorrateo. El consumo de cupo que ya cuenta en el periodo se compara con los máximos nuevos.
 
-- El periodo es el **mes natural**, del día 1 al último día del mes, en la zona `Europe/Madrid`.
-- Se cuenta contra el **mes de la clase**, no el mes en que se hace la reserva.
-- Dirigidas y opens son contadores separados; el cupo no usado no pasa al mes siguiente. Cada uno admite un número, cero o Ilimitadas, con las mismas reglas que el cupo semanal.
-- Reservar con antelación una clase de otro mes compromete el cupo de ese mes.
-- Un alta o cambio a una tarifa mensual a mitad de mes da el cupo mensual completo, sin prorrateo. Las reservas con pool de cupo que ya cuenten en ese mes se consideran consumidas frente al nuevo límite; las reservas futuras se cancelan al cambiar de tarifa según §4.5.
-- Coach y admin pueden ajustar por separado el cupo de dirigidas y opens del mes en curso. Los ajustes no se trasladan al mes siguiente.
+### 4.3 Bonos compatibles
 
-### 4.4 Saldo de bono (desborde del cupo)
+- Los bonos tienen alcance **dirigidas**, **Open** o **mixto**. El saldo mixto es compartido: no se duplica para cada tipo.
+- Puede haber varios bonos y alcances activos por socio. El saldo se conserva al cambiar de tarifa y no caduca.
+- La reserva consume primero el cupo incluido. El bono se usa solo cuando el cupo está agotado o el tipo requiere bono, y la tarifa permite ese desbordamiento.
+- Si hay varios bonos compatibles, se consume primero uno específico del tipo y luego uno mixto; dentro de cada grupo, el más antiguo primero. Antes de reservar, el socio o staff confirma qué bono se consumirá y cuánto quedará. No hay selector manual de bono.
+- Un socio activo sin tarifa puede reservar una sesión que consume si tiene un bono compatible. Una clase sin consumo sigue admitiendo socios activos sin tarifa ni saldo.
+- El catálogo permite conceder productos de bono y conserva nombre, alcance y cantidad en cada concesión. Cambiar el producto afecta a futuras concesiones, no a bonos ya concedidos.
 
-- El cupo del periodo (semanal o mensual) **se consume primero**. Cuando se agota, la reserva sale del **saldo de bono**, tanto para dirigidas como para opens.
-- El saldo es **único**: "te quedan 4 clases" sirve para cualquier tipo de sesión.
-- **Cualquier socio puede llevar saldo de bono**, no solo el que empezó con bono: es la misma mecánica para vender "5 clases extra" a un mensual.
-- El saldo **no caduca**.
-- El staff **recarga** el saldo cuando el socio paga.
-- En la ficha del socio, coach y admin pueden ajustar por separado el cupo de dirigidas y opens del periodo en curso, solo si ese cupo tiene tope. En Mi tarifa y en la ficha, un cupo ilimitado se lee con las usadas y la palabra Ilimitadas; uno que es cero se lee como cero.
-- Al cambiar de tarifa, **el saldo se conserva** y sigue funcionando como desborde.
-- Un socio **solo bono** no tiene límite periódico: puede gastar el saldo cuando quiera.
-- En su pantalla de tarifa, el socio ve tres números: `2 dirigidas + 2 opens + 4 bono`.
+### 4.4 Ajustes manuales
+
+Coach y admin pueden ajustar por separado el máximo total, el de dirigidas o el de Open del periodo actual. Cada movimiento requiere motivo y conserva autor y periodo. No se puede ajustar un máximo ilimitado, habilitar un tipo no incluido ni dejar el límite efectivo por debajo del consumo que ya cuenta. Los ajustes no pasan al periodo siguiente.
+
+### 4.5 Cambios de tarifa y reglas
+
+- El cambio de tarifa de un socio se aplica de inmediato y requiere confirmar el impacto exacto. Cancela todas sus reservas futuras y devuelve el recurso original, incluido el bono; los bonos no gastados se conservan.
+- Cambiar los límites, accesos o reglas de desbordamiento de una tarifa también exige confirmación. Cancela solo las reservas futuras pagadas con cupo de esa tarifa; las gratuitas y las pagadas con bono se conservan.
+- El consumo ya realizado en el periodo cuenta frente a los máximos nuevos. No hay prorrateo ni recarga automática.
+- Si cambia el número de reservas afectadas antes de confirmar, se presenta el nuevo impacto antes de guardar.
+- Editar el nombre o precio no cancela reservas. Cambiar el alcance o la cantidad del producto de bono afecta solo a las concesiones nuevas.
+- Motivo del cambio de tarifa: evitar que un socio reserve con una tarifa y conserve esas plazas después de cambiarla.
 
 ### 4.5 Cambio de tarifa
 
@@ -219,7 +220,7 @@ Un socio puede reservar una instancia si:
 1. la instancia está programada y **no empezó**;
 2. **quedan plazas**;
 3. no tiene **otra reserva solapada** en el tiempo (no puede estar en dos sesiones a la vez);
-4. si la clase consume, tiene membresía y **cupo del periodo de consumo o saldo de bono** disponible para el mes o semana de la clase; una clase sin consumo no exige tarifa ni saldo.
+4. si la clase consume, puede pagar con cupo cuando caben el máximo total y el máximo del tipo, o con un bono compatible si el acceso o la regla de desbordamiento lo permite. Una clase sin consumo no exige tarifa ni saldo; un socio sin tarifa puede reservar con un bono compatible.
 
 - **No hay lista de espera**: si está llena, no hay más opción.
 - El staff puede **crear reservas a nombre de un socio** (teléfono, mostrador), con las mismas reglas de cupo, **desde el detalle de la clase** (Semana, Hoy o Excepciones). No hay pantalla aparte de «Reservas» en el panel.
@@ -252,15 +253,15 @@ Las pantallas del socio y del staff están en [`app-flow.md`](./app-flow.md).
 | # | Regla |
 |---|---|
 | 1 | Una sola empresa. Puede haber más de un box. Tarifas, biblioteca, tipos de clase y equipo son de la empresa. Horario, cierres, plantilla y clases son de cada box. |
-| 2 | Como máximo una tarifa activa por socio, más un saldo de bono opcional. Las clases sin consumo admiten socios activos sin tarifa. |
+| 2 | Como máximo una tarifa activa por socio; los bonos compatibles se guardan como concesiones independientes y pueden convivir. Las clases sin consumo admiten socios activos sin tarifa. |
 | 3 | El cupo se cuenta por la fecha de la clase: semana natural para tarifa semanal y mes natural para tarifa mensual. |
-| 4 | Dirigidas y opens tienen contadores separados; cada uno puede ser número, cero o Ilimitadas. El cupo del periodo se consume antes que el saldo de bono. Un cupo ilimitado no bloquea la reserva. |
-| 5 | El cupo no se acumula; el saldo de bono no caduca. |
+| 4 | El cupo de tarifa tiene un máximo total compartido y máximos por tipo; una reserva de cupo debe caber en ambos. El cupo compatible se consume primero; luego se puede ofrecer un bono compatible según la regla de desbordamiento. |
+| 5 | Los máximos de cupo pueden ser finitos o ilimitados. El cupo no se acumula; los bonos dirigidos, Open o mixtos no caducan. |
 | 6 | No hay ventana de reserva: todo lo del calendario a 4 semanas es reservable. |
 | 7 | Dentro de un box no pueden solaparse dos sesiones de la **misma** grilla (dos dirigidas o dos opens). Una dirigida y un open sí pueden coincidir en hora. Entre boxes, las clases pueden coincidir en hora. |
 | 8 | Un socio no puede tener dos reservas solapadas, aunque las clases sean de boxes distintos. El cupo sigue siendo de la empresa. |
 | 9 | Cancelación del socio hasta 2 h antes; después el botón se deshabilita. |
-| 10 | El staff puede cancelar siempre y decide si devuelve cupo. |
+| 10 | El staff puede cancelar siempre y decide si devuelve el cupo o el bono consumido. |
 | 11 | La membresía no vence; el estado de pago sigue el periodo de facturación configurado (mensual, trimestral, semestral o anual) y es informativo. |
 | 12 | Sin pagos online, sin notificaciones, sin asistencia, sin lista de espera. |
 | 13 | El roster se muestra como "Nombre I.". |
@@ -278,6 +279,7 @@ Las pantallas del socio y del staff están en [`app-flow.md`](./app-flow.md).
 | 25 | Editar un entrenamiento cambia el texto vivo en todas las clases que lo señalan. No hay versiones. |
 | 26 | Asociar o borrar un entrenamiento no toca las reservas. |
 | 27 | Un tipo con entrenamientos en la biblioteca no se borra. |
+| 28 | Cambiar reglas de consumo de una tarifa exige confirmar el número de reservas futuras de cupo que cancelará. Las reservas gratuitas y las de bono se conservan. |
 
 ### Paginación de listados
 

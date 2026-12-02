@@ -7,8 +7,8 @@ import {
   evaluateMemberCancellation,
   evaluateStaffCancellation,
 } from "./booking";
-import { packBalance, quotaUsed } from "./quota";
-import { instanceMap, makeBooking, makeGrant, makeInstance, resetIds } from "./test/fixtures";
+import { bookingCountsTowardQuota, quotaUsed } from "./quota";
+import { instanceMap, makeBooking, makeInstance, resetIds } from "./test/fixtures";
 import type { MembershipSnapshot, TariffSnapshot } from "./types";
 
 function expectCode(run: () => unknown, code: ErrorCode): void {
@@ -25,8 +25,13 @@ const userId = "member-1";
 const monthly: TariffSnapshot = {
   id: "tariff-monthly",
   consumptionModel: "weekly_quota",
+  quotaTotal: 4,
   quotaDirected: 2,
   quotaOpen: 2,
+  directedAccess: "included",
+  openAccess: "included",
+  directedOverflow: "pack",
+  openOverflow: "pack",
 };
 const membership: MembershipSnapshot = {
   userId,
@@ -41,8 +46,8 @@ beforeEach(() => {
 describe("evaluateBooking", () => {
   it("reserves without consumption or membership while preserving capacity and overlap guards", () => {
     const instance=makeInstance({date:"2026-10-27",kind:"directed",capacity:1});
-    const params={now:atBoxTime("2026-10-26","09:00"),instance,membership:null,tariff:null,userId,bookings:[],instancesById:instanceMap([instance]),consumption:{usedDirected:0,usedOpen:0,packBalance:0},consumesQuota:false};
-    expect(evaluateBooking(params)).toEqual({pool:"free"});
+    const params={now:atBoxTime("2026-10-26","09:00"),instance,membership:null,tariff:null,userId,bookings:[],instancesById:instanceMap([instance]),consumption:{usedTotal:0,usedDirected:0,usedOpen:0,packGrants:[]},consumesQuota:false};
+    expect(evaluateBooking(params)).toEqual({pool:"free", creditGrantId:null, sourceName:null});
     expectCode(()=>evaluateBooking({...params,bookings:[makeBooking({instanceId:instance.id,userId:"other",pool:"free"})]}),"FULL");
     expectCode(()=>evaluateBooking({...params,bookings:[makeBooking({instanceId:instance.id,userId,pool:"free"})]}),"OVERLAP");
   });
@@ -57,7 +62,7 @@ describe("evaluateBooking", () => {
       userId,
       bookings: [],
       instancesById: instanceMap([instance]),
-      consumption: { usedDirected: 0, usedOpen: 0, packBalance: 0 },
+      consumption: { usedTotal: 0, usedDirected: 0, usedOpen: 0, packGrants: [] },
     });
     expect(result.pool).toBe("quota_directed");
   });
@@ -72,13 +77,13 @@ describe("evaluateBooking", () => {
       userId,
       bookings: [],
       instancesById: instanceMap([instance]),
-      consumption: { usedDirected: 0, usedOpen: 0, packBalance: 0 },
+      consumption: { usedTotal: 0, usedDirected: 0, usedOpen: 0, packGrants: [] },
     };
-    expect(evaluateBooking({ ...params, consumption: { usedDirected: 2, usedOpen: 0, packBalance: 1 } }).pool).toBe(
+    expect(evaluateBooking({ ...params, consumption: { usedTotal: 2, usedDirected: 2, usedOpen: 0, packGrants: [{ id: "grant-1", scope: "mixed", balance: 1, createdAt: atBoxTime("2026-10-01", "00:00"), sourceName: "Bono" }] } }).pool).toBe(
       "pack",
     );
     expectCode(
-      () => evaluateBooking({ ...params, consumption: { usedDirected: 2, usedOpen: 0, packBalance: 0 } }),
+      () => evaluateBooking({ ...params, consumption: { usedTotal: 2, usedDirected: 2, usedOpen: 0, packGrants: [] } }),
       "QUOTA_EXHAUSTED",
     );
   });
@@ -95,7 +100,7 @@ describe("evaluateBooking", () => {
           userId,
           bookings: [],
           instancesById: instanceMap([instance]),
-          consumption: { usedDirected: 0, usedOpen: 0, packBalance: 0 },
+          consumption: { usedTotal: 0, usedDirected: 0, usedOpen: 0, packGrants: [] },
         }),
       "FORBIDDEN",
     );
@@ -113,7 +118,7 @@ describe("evaluateBooking", () => {
           userId,
           bookings: [],
           instancesById: instanceMap([instance]),
-          consumption: { usedDirected: 0, usedOpen: 0, packBalance: 0 },
+          consumption: { usedTotal: 0, usedDirected: 0, usedOpen: 0, packGrants: [] },
         }),
       "NO_MEMBERSHIP",
     );
@@ -140,7 +145,7 @@ describe("evaluateBooking", () => {
           userId,
           bookings,
           instancesById: instanceMap([first, second]),
-          consumption: { usedDirected: 0, usedOpen: 0, packBalance: 0 },
+          consumption: { usedTotal: 0, usedDirected: 0, usedOpen: 0, packGrants: [] },
         }),
       "OVERLAP",
     );
@@ -173,7 +178,7 @@ describe("evaluateBooking", () => {
           userId,
           bookings,
           instancesById: instanceMap([first, second]),
-          consumption: { usedDirected: 0, usedOpen: 0, packBalance: 0 },
+          consumption: { usedTotal: 0, usedDirected: 0, usedOpen: 0, packGrants: [] },
         }),
       "OVERLAP",
     );
@@ -204,7 +209,7 @@ describe("evaluateBooking", () => {
       userId,
       bookings,
       instancesById: instanceMap([first, second]),
-      consumption: { usedDirected: 0, usedOpen: 0, packBalance: 0 },
+      consumption: { usedTotal: 0, usedDirected: 0, usedOpen: 0, packGrants: [] },
     });
     expect(result.pool).toBe("quota_open");
   });
@@ -224,7 +229,7 @@ describe("evaluateBooking", () => {
         makeBooking({ instanceId: second.id, userId, pool: "quota_directed" }),
       ],
       instancesById: instanceMap([first, second, target]),
-      consumption: { usedDirected: 2, usedOpen: 0, packBalance: 0 },
+      consumption: { usedTotal: 2, usedDirected: 2, usedOpen: 0, packGrants: [] },
     });
     expect(result.pool).toBe("quota_directed");
   });
@@ -243,11 +248,11 @@ describe("evaluateBooking", () => {
           now: atBoxTime("2026-10-26", "09:00"),
           instance,
           membership,
-          tariff: { ...monthly, quotaDirected: null, quotaOpen: null },
+          tariff: { ...monthly, quotaTotal: null, quotaDirected: null, quotaOpen: null },
           userId,
           bookings,
           instancesById: instanceMap([instance]),
-          consumption: { usedDirected: 0, usedOpen: 0, packBalance: 0 },
+          consumption: { usedTotal: 0, usedDirected: 0, usedOpen: 0, packGrants: [] },
         }),
       "FULL",
     );
@@ -306,12 +311,6 @@ describe("cancellation", () => {
         kind: "directed",
       }),
     ).toBe(0);
-    expect(
-      packBalance({
-        grants: [makeGrant({ userId: "b", quantity: 5 })],
-        bookings: next,
-        userId: "b",
-      }),
-    ).toBe(5);
+    expect(bookingCountsTowardQuota(next[1]!)).toBe(false);
   });
 });

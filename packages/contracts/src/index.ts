@@ -7,6 +7,12 @@ export const error = z.object({
   error: z.object({ code: z.string(), message: z.string() }),
   detachCount: z.number().int().nonnegative().optional(),
   confirmationToken: z.string().optional(),
+  bookingConfirmation: z.object({
+    classKind: z.enum(["directed", "open"]),
+    scope: z.enum(["directed", "open", "mixed"]),
+    sourceName: z.string().nullable(),
+    balanceAfter: z.number().int().nonnegative(),
+  }).optional(),
 });
 export const ok = z.object({ ok: z.boolean() });
 export const identified = z.object({ id });
@@ -24,6 +30,7 @@ export const tariffDto = z.object({
   id,
   name: z.string(),
   priceCents: z.number().int(),
+  quotaTotal: z.number().int().nullable(),
   consumptionModel: z.enum(["weekly_quota", "monthly_quota", "pack"]),
   billingPeriod: z.enum([
     "monthly",
@@ -36,6 +43,11 @@ export const tariffDto = z.object({
   quotaDirected: z.number().int().nullable(),
   quotaOpen: z.number().int().nullable(),
   packClasses: z.number().int().nullable(),
+  directedAccess: z.enum(["included", "pack_only", "prohibited"]),
+  openAccess: z.enum(["included", "pack_only", "prohibited"]),
+  directedOverflow: z.enum(["block", "pack"]),
+  openOverflow: z.enum(["block", "pack"]),
+  packScope: z.enum(["directed", "open", "mixed"]).nullable(),
   active: z.boolean(),
   createdAt: dateTime,
 });
@@ -191,8 +203,15 @@ export const summaryDto = z.object({
       consumptionModel: true,
       billingPeriod: true,
       priceCents: true,
+      quotaTotal: true,
       quotaDirected: true,
       quotaOpen: true,
+      directedAccess: true,
+      openAccess: true,
+      directedOverflow: true,
+      openOverflow: true,
+      packClasses: true,
+      packScope: true,
     })
     .nullable(),
   quota: z.object({
@@ -200,13 +219,27 @@ export const summaryDto = z.object({
     periodStart: z.iso.date().nullable(),
     periodEnd: z.iso.date().nullable(),
     periodLabel: z.string().nullable(),
+    totalUsed: z.number().int(),
+    totalLimit: z.number().int().nullable(),
+    totalAdjustment: z.number().int(),
     directedUsed: z.number().int(),
     directedLimit: z.number().int().nullable(),
     directedAdjustment: z.number().int(),
     openUsed: z.number().int(),
     openLimit: z.number().int().nullable(),
     openAdjustment: z.number().int(),
-    packBalance: z.number().int(),
+    packBalances: z.object({
+      directed: z.number().int(),
+      open: z.number().int(),
+      mixed: z.number().int(),
+    }),
+    packs: z.array(z.object({
+      id,
+      scope: z.enum(["directed", "open", "mixed"]),
+      balance: z.number().int().positive(),
+      sourceName: z.string().nullable(),
+      createdAt: dateTime,
+    })),
   }),
   payment: z
     .object({
@@ -259,6 +292,15 @@ export const memberMembership = z.object({
   consumptionModel: tariffDto.shape.consumptionModel,
   billingPeriod: tariffDto.shape.billingPeriod,
   priceCents: z.number().int(),
+  quotaTotal: z.number().int().nullable(),
+  quotaDirected: z.number().int().nullable(),
+  quotaOpen: z.number().int().nullable(),
+  directedAccess: tariffDto.shape.directedAccess,
+  openAccess: tariffDto.shape.openAccess,
+  directedOverflow: tariffDto.shape.directedOverflow,
+  openOverflow: tariffDto.shape.openOverflow,
+  packClasses: z.number().int().nullable(),
+  packScope: tariffDto.shape.packScope,
   startedAt: dateTime,
   endedAt: dateTime.nullable(),
 });
@@ -267,7 +309,11 @@ export const memberDto = personDto.extend({
   paymentBoxName: z.string().nullable(),
 });
 export const memberListDto = memberDto.extend({
-  packBalance: z.number().int(),
+  packBalances: z.object({
+    directed: z.number().int(),
+    open: z.number().int(),
+    mixed: z.number().int(),
+  }),
 });
 export const staffDto = personDto.extend({ role: z.enum(["coach", "admin"]) });
 export const trainingView = trainingDto.extend({
@@ -342,20 +388,30 @@ export const creditDto = z.object({
     id,
     userId: id,
     quantity: z.number().int(),
+    scope: z.enum(["directed", "open", "mixed"]),
+    sourceTariffId: id.nullable(),
+    sourceTariffName: z.string().nullable(),
+    correctionOfId: id.nullable(),
     paymentId: id.nullable(),
     note: z.string().nullable(),
     createdBy: id,
     createdAt: dateTime,
   }),
-  balance: z.number().int(),
+  packGrants: z.array(z.object({
+    id,
+    scope: z.enum(["directed", "open", "mixed"]),
+    balance: z.number().int().positive(),
+    createdAt: dateTime,
+    sourceName: z.string().nullable(),
+  })),
 });
 export const adjustmentDto = z.object({
   adjustment: z.object({
     id,
     userId: id,
-    kind: z.enum(["directed", "open"]),
+    kind: z.enum(["total", "directed", "open"]),
     delta: z.number().int(),
-    note: z.string().nullable(),
+    note: z.string(),
     createdBy: id,
     createdAt: dateTime,
     period: z.enum(["week", "month"]),

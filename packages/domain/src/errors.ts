@@ -46,11 +46,23 @@ export function apiErrorBody(error: DomainError): {
   error: { code: ErrorCode; message: string };
   detachCount?: number;
   confirmationToken?: string;
+  bookingConfirmation?: {
+    classKind: "directed" | "open";
+    scope: "directed" | "open" | "mixed";
+    sourceName: string | null;
+    balanceAfter: number;
+  };
 } {
   const body: {
     error: { code: ErrorCode; message: string };
     detachCount?: number;
     confirmationToken?: string;
+    bookingConfirmation?: {
+      classKind: "directed" | "open";
+      scope: "directed" | "open" | "mixed";
+      sourceName: string | null;
+      balanceAfter: number;
+    };
   } = {
     error: { code: error.code, message: error.message },
   };
@@ -58,5 +70,22 @@ export function apiErrorBody(error: DomainError): {
   if (typeof detachCount === "number") body.detachCount = detachCount;
   if (typeof error.details?.confirmationToken === "string")
     body.confirmationToken = error.details.confirmationToken;
+  const bookingConfirmation = error.details?.bookingConfirmation;
+  if (bookingConfirmation && typeof bookingConfirmation === "object") {
+    const value = bookingConfirmation as Record<string, unknown>;
+    if (
+      (value.classKind === "directed" || value.classKind === "open") &&
+      (value.scope === "directed" || value.scope === "open" || value.scope === "mixed") &&
+      (value.sourceName === null || typeof value.sourceName === "string") &&
+      typeof value.balanceAfter === "number"
+    ) {
+      body.bookingConfirmation = {
+        classKind: value.classKind,
+        scope: value.scope,
+        sourceName: value.sourceName,
+        balanceAfter: value.balanceAfter,
+      };
+    }
+  }
   return body;
 }

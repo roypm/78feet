@@ -13,7 +13,7 @@ Qué debe hacer el sistema está en [`prd.md`](./prd.md).
 
 ## 1. Arquitectura
 
-Estado comprobado el 13/11/2026, corte R6: la web es una SPA Vite + React Router. Todas las lecturas y mutaciones consultan Fastify. TanStack Query posee la caché remota y React Hook Form + Zod cubren el acceso y las altas de socio, equipo y sede; el resto de editores conserva validación de campo y bloqueo de doble envío. API y worker consumen `packages/application` y Drizzle/pg/PostgreSQL. Better Auth es la única autenticación; el worker independiente es el único planificador. Compose migra y arranca estos servicios. No hay Next, Prisma, Neon ni Vercel en el árbol activo. Expo corresponde a R7; alojamiento pendiente. No GraphQL, Redis ni microservicios. Imágenes en tablas Postgres con autorización.
+Estado comprobado el 02/12/2026: la web es una SPA Vite + React Router. Todas las lecturas y mutaciones consultan Fastify. TanStack Query posee la caché remota y React Hook Form + Zod cubren el acceso y las altas de socio, equipo y sede; el resto de editores conserva validación de campo y bloqueo de doble envío. API y worker consumen `packages/application` y Drizzle/pg/PostgreSQL. Better Auth es la única autenticación; el worker independiente es el único planificador. Compose migra y arranca estos servicios. No hay Next, Prisma, Neon ni Vercel en el árbol activo. Expo corresponde a R7; alojamiento pendiente. No GraphQL, Redis ni microservicios. Imágenes en tablas Postgres con autorización. Las tarifas comparten un máximo total y límites por tipo; los bonos tienen alcance y concesión identificable.
 
 ## 2. Paquetes y contratos del destino
 
@@ -96,13 +96,16 @@ identificador de login es `login_id` y no el DNI.
 | `consumption_model` | enum | `weekly_quota` \| `monthly_quota` \| `pack` |
 | `billing_period` | enum | `monthly` \| `quarterly` \| `semiannual` \| `annual` \| `none` \| `one_time` |
 | `price_cents` | int | |
-| `quota_directed` | int, nullable | límite de dirigidas por el periodo de consumo. `null` = ilimitado. Cero = ese cupo no entra. Solo en cupo semanal o mensual; el bono va a 0. |
-| `quota_open` | int, nullable | límite de opens por el periodo de consumo. `null` = ilimitado. Cero = ese cupo no entra. Solo en cupo semanal o mensual; el bono va a 0. |
-| `pack_classes` | int, nullable | tamaño por defecto del bono, solo `pack` |
+| `quota_total` | int, nullable | máximo compartido del periodo; `null` = ilimitado. Solo para tarifas semanales o mensuales. |
+| `quota_directed`, `quota_open` | int, nullable | máximos por tipo; `null` = ilimitado. Un tipo sin cupo incluido guarda cero. |
+| `directed_access`, `open_access` | enum | `included` \| `pack_only` \| `prohibited`; un bono compatible mantiene acceso independiente. |
+| `directed_overflow`, `open_overflow` | enum | `block` \| `pack`; aplica al agotar el cupo compatible. |
+| `pack_classes` | int, nullable | cantidad por concesión de un producto `pack` |
+| `pack_scope` | enum, nullable | `directed` \| `open` \| `mixed`, solo en productos `pack` |
 | `active` | bool | las inactivas no se asignan pero se conservan |
 | `created_at` | timestamptz | |
 
-La "tarifa de prueba" es una fila más con `price_cents = 0`. `weekly_quota` consume por semana natural de lunes a domingo; `monthly_quota`, por mes natural. Ambos periodos usan la fecha local de la clase (`Europe/Madrid`) y son independientes de `billing_period`.
+Una tarifa semanal o mensual compara cada reserva con `quota_total` y con el máximo del tipo. `weekly_quota` consume por semana natural de lunes a domingo; `monthly_quota`, por mes natural. Ambos periodos usan la fecha local de la clase (`Europe/Madrid`) y son independientes de `billing_period`. Un producto `pack` define alcance y cantidad de cada concesión; editar el producto no altera concesiones existentes.
 
 ### `membership`
 
@@ -124,23 +127,27 @@ Invariante: **como máximo una membresía con `ended_at IS NULL` por `user_id`**
 |---|---|---|
 | `id` | uuid | |
 | `user_id` | uuid | FK `user` |
-| `quantity` | int | siempre positivo |
+| `quantity` | int | concesión raíz positiva; corrección vinculada negativa |
+| `scope` | enum | `directed` \| `open` \| `mixed`; copia del alcance al conceder |
+| `source_tariff_id`, `source_tariff_name` | uuid, text | producto de origen y nombre copiado, ambos nulos para saldo manual |
+| `correction_of_id` | uuid, nullable | FK a la concesión raíz corregida |
 | `payment_id` | uuid, nullable | FK `payment` |
-| `note` | text, nullable | |
+| `note` | text, nullable | motivo para movimientos manuales y correcciones |
 | `created_by` | uuid | FK `user` (staff) |
 | `created_at` | timestamptz | |
 
-El saldo de bono **no se guarda como contador**. Se calcula:
+El saldo no se guarda como contador. Cada reserva con `pool = pack` referencia una concesión concreta. Su saldo se calcula:
 
 ```
-pack_balance = sum(credit_grant.quantity) - reservas que consumieron bono y cuentan
+balance(g) = g.quantity + sum(correcciones vinculadas a g)
+             - reservas que referencian g y siguen contando
 ```
 
-Sin contadores mutables no hay deriva, y cancelar una reserva devuelve el saldo solo.
+Una corrección no puede superar el saldo libre de esa concesión. Las devoluciones vuelven al mismo bono. Para reservar se elige primero el alcance específico y luego el mixto; dentro de cada alcance se priorizan las concesiones más antiguas, con id como desempate estable.
 
 ### `quota_adjustment`
 
-Ajustes puntuales por socio, periodo de consumo y grilla, aplicados a la semana o al mes actual según la tarifa. Coach y admin pueden sumar o restar cupo; cada ajuste conserva autor, fecha y nota opcional. Los registros semanales existentes se migran como `period = week`.
+Ajustes puntuales por socio, periodo de consumo y objetivo (total, dirigidas u Open), aplicados a la semana o al mes actual según la tarifa. Coach y admin pueden sumar o restar cupo; cada ajuste conserva autor, fecha y motivo obligatorio. No se ajustan máximos ilimitados, tipos no incluidos ni límites que quedarían por debajo del consumo actual.
 
 | Campo | Tipo | Notas |
 |---|---|---|
@@ -148,9 +155,9 @@ Ajustes puntuales por socio, periodo de consumo y grilla, aplicados a la semana 
 | `user_id` | uuid | FK `user` (socio) |
 | `period` | enum | `week` | `month` |
 | `period_start` | date | lunes de la semana o día 1 del mes local del box |
-| `kind` | enum | `directed` \| `open` |
+| `kind` | enum | `total` \| `directed` \| `open` |
 | `delta` | int | distinto de cero |
-| `note` | text, nullable | |
+| `note` | text | motivo obligatorio |
 | `created_by` | uuid | FK `user` (staff) |
 | `created_at` | timestamptz | |
 
@@ -289,6 +296,8 @@ Invariante: un entrenamiento guardado tiene al menos una fase y cada fase al men
 | `instance_id` | uuid | FK `class_instance` |
 | `user_id` | uuid | FK `user` (siempre rol `member`) |
 | `pool` | enum | `quota_directed` \| `quota_open` \| `pack` \| `free` |
+| `credit_grant_id` | uuid, nullable | FK a la concesión exacta si `pool = pack` |
+| `quota_tariff_id` | uuid, nullable | FK a la tarifa que financia la reserva si el pool es cupo |
 | `status` | enum | `active` \| `cancelled` |
 | `created_by` | uuid | el propio socio o un staff |
 | `created_at` | timestamptz | |
@@ -302,6 +311,8 @@ Invariantes:
   El staff que cancela sin devolver el cupo deja la reserva contando.
 - `pool` se fija al crear la reserva y no se recalcula después. Si el socio cancela con devolución,
   el cupo o el saldo vuelven a su pool original; si no, quedan consumidos.
+- Las reservas `pack` deben tener `credit_grant_id`; las reservas de cupo deben tener `quota_tariff_id`. `free` no lleva ninguno.
+- Índices por concesión de bono y tarifa de cupo sostienen el cálculo de saldo y la previsualización de cambios.
 
 ### `class_exception`
 
@@ -373,31 +384,32 @@ for each inst in affected:
 
 ### 4.2 Cálculo de cupo
 
-El periodo se deriva del consumo de la tarifa vigente. Se usa la fecha de la instancia, en `Europe/Madrid`:
+El periodo se deriva de la tarifa vigente y se usa la fecha local de la instancia, en `Europe/Madrid`:
 
 ```
 weekPeriod(d)  = lunes a domingo de la semana de d
 monthPeriod(d) = día 1 al último día del mes de d
 ```
 
-Consumo del periodo `P` para un socio:
+Consumo incluido del periodo `P` para un socio:
 
 ```
-used(P, kind) = count(bookings b
-                      join class_instance i on i.id = b.instance_id
-                      where b.user_id = :u
-                        and b.pool = (kind == 'directed' ? 'quota_directed' : 'quota_open')
-                        and i.date between start(P) and end(P)
-                        and (b.status = 'active' or b.quota_returned = false))
+used(P, kind) = count(bookings b where b.user_id = :u
+  and b.pool = poolFor(kind) and classDate(b) in P and counts(b))
+usedTotal(P) = used(P, directed) + used(P, open)
+remaining(P, kind) = min(remainingTotal(P), remainingKind(P, kind))
 ```
 
-Saldo de bono:
+`null` en un límite significa ilimitado. `counts(b)` es estado activo o cancelada sin devolución. Los pools `pack` y `free` no gastan cupo periódico.
+
+Saldo por concesión de bono:
 
 ```
-pack_balance(u) = sum(credit_grant.quantity)
-                - count(bookings b where b.user_id = :u and b.pool = 'pack'
-                        and (b.status = 'active' or b.quota_returned = false))
+balance(g) = g.quantity + sum(corrections(correction_of_id = g.id))
+  - count(bookings where credit_grant_id = g.id and counts(booking))
 ```
+
+Solo las concesiones raíz positivas con saldo mayor que cero son candidatas. Las correcciones son negativas y requieren referencia a la concesión raíz.
 
 ### 4.3 Asignación de pool al reservar
 
@@ -406,33 +418,43 @@ reservar(u, instance):
   require instance.status == 'scheduled'
   require instance.start_at > now()
   require instance.kind in ('directed', 'open')
-  si la clase consume: require membership(u) vigente, sino 409 NO_MEMBERSHIP
+  require cuenta activa y sesión reservable
   require no solape con otra reserva activa de u, sino 409 OVERLAP
   require plazas libres (ver 4.4), sino 409 FULL
 
   if consumo_efectivo(instance) == false:
       pool = 'free'  # no requiere membresía ni saldo
-  else if membership.consumption_model in ('weekly_quota', 'monthly_quota'):
+  else:
+      leer membresía vigente, si existe, y bonos compatibles
+      si no hay membresía y no hay bono compatible: 409 NO_MEMBERSHIP
+      si el modelo es weekly_quota o monthly_quota:
       period = week(instance) if weekly_quota else month(instance)
-      limit = kind == 'directed' ? tariff.quota_directed : tariff.quota_open
-      if limit is null or used(period, kind) < limit + adjustment(user, period, kind):
-          pool = kind == 'directed' ? 'quota_directed' : 'quota_open'
-      else if pack_balance(u) > 0:
-          pool = 'pack'
+      access = tarifa.accessFor(kind)
+      if access == included and hay cupo total y del tipo:
+          pool = quotaPool(kind)
+      else if access != included or tarifa.overflowFor(kind) == pack:
+          grant = first compatible grant (específico del tipo antes de mixto; FIFO por grupo)
+          si no grant: 409 QUOTA_EXHAUSTED
+          exigir confirmationToken para grant, saldo y contexto exactos
+          pool = pack; credit_grant_id = grant.id
       else:
           409 QUOTA_EXHAUSTED
-  else:  # consumption_model pack
-      require pack_balance(u) > 0, sino 409 QUOTA_EXHAUSTED
-      pool = 'pack'
+      si el modelo es pack:
+          grant = first compatible grant
+          si no grant: 409 QUOTA_EXHAUSTED
+          exigir confirmationToken
+          pool = pack; credit_grant_id = grant.id
 ```
+
+Al reservar con bono, la API responde `CONFIRM_REQUIRED` con el nombre/alcance del bono, el saldo posterior y un token del contexto. Confirmar vuelve a calcular dentro de la transacción; si cambió el bono, el saldo o el uso del periodo, el token deja de valer y se presenta un aviso nuevo. Socio y staff usan el mismo motor.
 
 ### 4.4 Concurrencia
 
-- Reservar corre en una transacción con `SELECT … FOR UPDATE` sobre la fila de `class_instance`,
-  y cuenta las reservas activas de esa instancia dentro de la transacción. Sin eso, dos socios
-  pueden quedarse con la última plaza.
+- Las mutaciones de consumo adquieren primero el advisory lock común `lockConsumptionRules`, luego filas de clase y socio en UUID ascendente. Reservar bloquea la instancia y al socio antes de releer aforo, solapes y saldo dentro de la transacción.
 - El índice único parcial `(instance_id, user_id) WHERE status = 'active'` evita el doble clic.
-- Después de bloquear la clase se bloquea el socio y se releen reservas/consumo. No se permite sobreconsumo de cupo/bono ni solape entre sedes. Cambios de tarifa coordinan el mismo bloqueo de cuenta. Los tests de concurrencia actuales fallan en la referencia R0: esta garantía requiere aceptación de nuevo contra Postgres aislado.
+- Cambios de tarifa, ajustes, concesiones/correcciones de bono y cambios de reglas usan el mismo bloqueo de consumo. No se permite sobreconsumo de cuota, bono, aforo ni solape entre sedes.
+- Cambiar la tarifa de un socio requiere token de impacto y cancela todas sus reservas activas futuras con devolución. Cambiar límites, accesos o desbordamientos de una tarifa cancela, tras confirmar el número actual, solo reservas futuras financiadas por cupo de esa tarifa. Reservas gratuitas y bonos se conservan. Editar nombre o precio no las cancela.
+- Los ajustes manuales requieren motivo, no pueden cambiar un máximo ilimitado ni dejar el límite efectivo por debajo del consumo actual.
 
 ### 4.5 Cancelación
 
@@ -510,11 +532,11 @@ Errores con `{ error: { code, message } }` y códigos estables (`FULL`, `QUOTA_E
 | GET | `/api/v1/instances/:id` | detalle (imagen, nombre, coach) + roster (`Nombre I.`) + entrenamiento asociado, si hay |
 | GET | `/api/v1/trainings?classTypeId` | biblioteca de socio: nombre y tipo, del último editado al más antiguo. Sin `classTypeId`, todos |
 | GET | `/api/v1/trainings/:id` | ficha: fases y bloques en orden |
-| POST | `/api/v1/bookings` | reservar `{ instanceId }` |
+| POST | `/api/v1/bookings` | reservar `{ instanceId, confirmationToken? }`; si se usa bono devuelve `CONFIRM_REQUIRED` con el token y el consumo exacto |
 | DELETE | `/api/v1/bookings/:id` | cancelar (regla de 2 h) |
 | GET | `/api/v1/me/bookings?pagina` | próximas reservas, paginadas (25 por página, `pagina` ≥ 1) |
 | GET | `/api/v1/me/bookings/history?pagina` | reservas cuya clase ya empezó, paginadas (25 por página, `pagina` ≥ 1) |
-| GET | `/api/v1/me/summary` | tarifa, cupos usados/límite (`null` = ilimitado), saldo de bono, estado del mes |
+| GET | `/api/v1/me/summary` | tarifa, cupo total y por tipo, disponibilidades, bonos separados por alcance/concesión y estado de pago |
 | GET/PATCH | `/api/v1/me/preferences` | consultar o guardar tema (`theme`) y sede por defecto (`preferenceBoxId`, uuid o null); todos los roles con sesión; rechaza campos extra; la sede solo cambia por este endpoint, no al navegar el selector |
 | POST/DELETE | `/api/v1/me/profile-image` | subir/reemplazar o quitar la foto propia (multipart `image`) | sesión activa |
 
@@ -545,20 +567,20 @@ Errores con `{ error: { code, message } }` y códigos estables (`FULL`, `QUOTA_E
 | POST | `/api/v1/admin/instances/:id/restore-template` | restaurar una instancia modificada a los valores actuales de su plantilla activa; valida día, apertura y solapes, y aplica las reglas de reservas de tipo/aforo | coach, admin |
 | GET/POST/PATCH | `/api/v1/admin/members` | alta, edición y listado de socios | coach, admin |
 | GET | `/api/v1/admin/members/:id` | ficha: membresía, pagos, créditos, reservas | coach, admin |
-| POST | `/api/v1/admin/members/:id/tariff` | cambiar tarifa | coach, admin |
-| POST | `/api/v1/admin/members/:id/credits` | cargar saldo de bono | coach, admin |
-| POST | `/api/v1/admin/members/:id/quota-adjustments` | ajustar dirigidas u opens del periodo de consumo en curso (semana o mes natural); rechaza un cupo ilimitado | coach, admin |
+| POST | `/api/v1/admin/members/:id/tariff` | cambiar tarifa con `{ tariffId, confirmationToken? }`; el cambio confirma impacto y devuelve recursos de reservas futuras | coach, admin |
+| POST | `/api/v1/admin/members/:id/credits` | comprar producto de bono del catálogo, conceder saldo manual por alcance o corregir una concesión concreta con motivo | coach, admin |
+| POST | `/api/v1/admin/members/:id/quota-adjustments` | ajustar total, dirigidas u Open del periodo actual con motivo; rechaza máximos ilimitados o reducciones por debajo del uso | coach, admin |
 | POST | `/api/v1/admin/members/:id/reset-password` | resetear clave | coach, admin |
 | POST | `/api/v1/admin/members/:id/deactivate` | dar de baja | admin |
 | POST | `/api/v1/admin/members/:id/reactivate` | reactivar socio | admin |
-| GET | `/api/v1/admin/tariffs` | ver catálogo (`quotaDirected`/`quotaOpen` `null` = ilimitado) | coach, admin |
-| POST/PATCH | `/api/v1/admin/tariffs` | crear y editar tarifas | admin |
+| GET | `/api/v1/admin/tariffs` | ver catálogo: total y máximos por tipo (`null` = ilimitado), acceso, desbordamiento y alcance/cantidad del bono | coach, admin |
+| POST/PATCH | `/api/v1/admin/tariffs` | crear y editar tarifas; cambios de consumo llevan `consumptionConfirmation` tras mostrar reservas que se cancelarán | admin |
 | GET/POST | `/api/v1/admin/staff` | listar y crear cuentas de staff con DNI obligatorio y teléfono/email opcionales | admin |
 | GET/PATCH | `/api/v1/admin/staff/:id` | consultar perfil y editar nombre, teléfono y email | admin |
 | GET | `/api/v1/admin/unpaid?date` | socios con periodo de facturación pendiente a esa fecha (por defecto hoy) | coach, admin |
 | POST | `/api/v1/admin/payments` | registrar pago | coach, admin |
 | PATCH/DELETE | `/api/v1/admin/payments/:id` | corregir importe o método, o eliminar un pago mal registrado | coach, admin |
-| POST | `/api/v1/admin/bookings` | reservar a nombre de un socio | coach, admin |
+| POST | `/api/v1/admin/bookings` | reservar a nombre de un socio con `{ userId, instanceId, confirmationToken? }`; muestra el bono antes de gastarlo | coach, admin |
 | DELETE | `/api/v1/admin/bookings/:id?returnQuota=` | cancelar a nombre de un socio | coach, admin |
 | POST | `/api/v1/cron/materialize` | cron diario (protegido por secreto) | sistema |
 
@@ -652,7 +674,7 @@ multi-tenant, i18n, exportaciones, panel de métricas, offline. Docker local ya 
 
 Las pantallas de Socios, Impagos y Biblioteca consultan páginas de 25 filas con `skip`/`take` y un recuento filtrado. El orden añade `id` como desempate estable. El servidor normaliza páginas inválidas a 1 y ajusta las que exceden el total.
 
-El historial de pagos de cada socio también pagina de 25 en 25 mediante `?pagina=N`, con orden por fecha de registro e ID. Reservar y consultar el resumen calculan el consumo periódico con recuentos por periodo y el saldo de bono con sumas y recuentos SQL; no cargan el historial completo. La comprobación de solapes de una reserva solo consulta reservas activas que coinciden con el intervalo solicitado. El dominio recibe los totales calculados y conserva la decisión sobre el cupo o bono a consumir.
+El historial de pagos de cada socio también pagina de 25 en 25 mediante `?pagina=N`, con orden por fecha de registro e ID. Reservar y consultar el resumen calculan el consumo periódico con recuentos por periodo y el saldo de cada bono con sumas de concesiones/correcciones y reservas ligadas por `credit_grant_id`; no cargan el historial completo. La comprobación de solapes de una reserva solo consulta reservas activas que coinciden con el intervalo solicitado. El dominio recibe los totales y concesiones compatibles y conserva la decisión sobre cupo o bono.
 
 ### Coordinación de escrituras y límites
 
@@ -660,13 +682,13 @@ El acceso bloquea la fila de la cuenta antes de leer y actualizar los intentos d
 
 Los esquemas de enteros persistidos respetan el rango `Int` de PostgreSQL. Importes y cantidades de los formularios comparten el máximo `2_147_483_647`; los importes se expresan en céntimos. Una cookie de sesión con codificación inválida se trata como ausencia de sesión.
 
-La migración vigente es la inicial de Drizzle. Los tests recrean `feet_test` desde cero, la aplican dos veces y comprueban los cuatro índices únicos parciales y los checks de negocio. Las regresiones de concurrencia se ejecutan contra ese PostgreSQL y verifican acceso paralelo, solapes, conservación de cambios puntuales, cancelaciones y cambio de tarifa durante una reserva. Git conserva el historial SQL anterior; el árbol activo no lo ejecuta.
+Las migraciones Drizzle `0000`–`0003` crean el esquema vigente. La migración de bonos rechaza datos anteriores con saldos universales o reservas sin origen rastreable; el README documenta reiniciar solo la base desechable local antes de aplicarla. Los runners recrean `feet_test` desde cero y aplican las migraciones. En este cambio se regeneraron OpenAPI/clientes y pasó `pnpm typecheck`; no se ejecutaron suites.
 
 El filtrado de texto de Socios, Impagos y Biblioteca staff se aplica en el cliente a la página cargada; Equipo filtra la lista de cuentas cargada. Comparten la normalización de mayúsculas y acentos en `apps/web/src/lib/ui/search.ts`, sin parámetros ni peticiones adicionales de búsqueda. Biblioteca staff solo indexa nombre y tipo, no el contenido del entrenamiento.
 
 Los GET de `/api/v1/admin/members`, `/api/v1/admin/unpaid`, `/api/v1/admin/trainings` y `/api/v1/trainings` devuelven siempre `{ items, pageInfo: { page, pageSize, total, totalPages } }`. `page=N` es opcional y por defecto vale 1. Impagos añade `asOf` y Biblioteca de socio añade `types`. Los selectores internos usan las funciones de servidor que necesitan listas completas.
 
-El saldo de bonos del listado se calcula con agregaciones `SUM(quantity)` de créditos y recuento de reservas consumidas para los IDs cargados: `pool=pack` y (`status=active` o `quotaReturned=false`). Impagos filtra en SQL por tarifa vigente y ausencia del pago de su periodo, antes de contar y paginar; no carga el historial de pagos.
+El saldo de bonos del listado se calcula por socio y alcance: suma cantidad raíz y correcciones por concesión y resta reservas ligadas a cada concesión que cuentan. Impagos filtra en SQL por tarifa vigente y ausencia del pago de su periodo, antes de contar y paginar; no carga el historial de pagos.
 
 ### Organización de componentes web
 

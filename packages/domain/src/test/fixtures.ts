@@ -68,6 +68,8 @@ export function makeBooking(
 ): Booking {
   return {
     id: nextId("bk"),
+    creditGrantId: null,
+    quotaTariffId: null,
     status: "active",
     quotaReturned: null,
     createdBy: overrides.userId,
@@ -82,6 +84,8 @@ export function makeGrant(
 ): CreditGrant {
   return {
     id: nextId("cg"),
+    scope: "mixed",
+    correctionOfId: null,
     ...overrides,
   };
 }

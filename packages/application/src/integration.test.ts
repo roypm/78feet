@@ -11,6 +11,7 @@ import { applyTemplateDraft } from './templates.ts';
 import { verifyIdentity } from './identity.integration.ts';
 import { execFileSync } from 'node:child_process';
 import { connect } from '@78feet/db/connection';
+import { DomainError } from '@78feet/domain';
 import { seed, fixtureIds } from './seed.ts';
 import { reserve, cancel } from './bookings.ts';
 import { memberConsumption } from './consumption.ts';
@@ -20,6 +21,28 @@ import { changeMemberTariff, grantMemberCredits, adjustMemberQuota, deactivateMe
 const url = new URL(process.env.TEST_DATABASE_URL ?? '');
 if (!['localhost','127.0.0.1','db-test'].includes(url.hostname) || url.pathname !== '/feet_test') throw new Error('Tests require isolated local feet_test; never development');
 const c = connect(url.toString());
+async function reserveWithBonusConfirmation(instanceId: string, userId: string, now: Date) {
+  try {
+    return await reserve(c.db, instanceId, userId, userId, now);
+  } catch (error) {
+    if (!(error instanceof DomainError) || error.code !== 'CONFIRM_REQUIRED' || typeof error.details?.confirmationToken !== 'string') throw error;
+    return reserve(c.db, instanceId, userId, userId, now, error.details.confirmationToken);
+  }
+}
+async function changeTariffWithConfirmation(memberId: string, tariffId: string, actorId: string, now: Date) {
+  let token: string | undefined;
+  for (let attempt = 0; attempt < 4; attempt++) {
+    try { return await changeMemberTariff(c.db, memberId, tariffId, actorId, now, token); }
+    catch (error) {
+      if (!(error instanceof DomainError) || error.code !== 'CONFIRM_REQUIRED' || typeof error.details?.confirmationToken !== 'string') throw error;
+      token = error.details.confirmationToken;
+    }
+  }
+  throw new Error('Tariff impact kept changing during the integration scenario');
+}
+async function availablePackCount(memberId: string, date: string) {
+  return (await memberConsumption(c.db, memberId, date, null)).packGrants.reduce((total, grant) => total + grant.balance, 0);
+}
 try {
   await c.pool.query('DROP SCHEMA public CASCADE; DROP SCHEMA IF EXISTS drizzle CASCADE; CREATE SCHEMA public');
   const migrate = () => execFileSync('pnpm',['--filter','@78feet/db','migrate'],{env:{...process.env,DATABASE_URL:url.toString()},stdio:'pipe'});
@@ -29,7 +52,7 @@ try {
   const indexes = (await c.pool.query("SELECT indexname FROM pg_indexes WHERE schemaname='public' AND indexdef LIKE '%WHERE%'")).rows.map(r=>r.indexname).sort();
   assert.deepEqual(indexes, ['booking_one_active','class_instance_template_date','membership_one_current','payment_one_period']);
   const checks = (await c.pool.query("SELECT conname FROM pg_constraint WHERE contype='c' AND connamespace='public'::regnamespace")).rows.map(r=>r.conname);
-  for (const name of ['credit_grant_quantity_nonzero','quota_adjustment_delta_nonzero','class_template_time_order','class_template_weekday_iso','class_instance_time_order','user_auth_role']) assert.ok(checks.includes(name),name);
+  for (const name of ['credit_grant_root_positive','credit_grant_source_snapshot','booking_pack_grant_source','booking_quota_tariff_source','quota_adjustment_delta_nonzero','class_template_time_order','class_template_weekday_iso','class_instance_time_order','user_auth_role']) assert.ok(checks.includes(name),name);
   const member = '00000000-0000-4000-8000-000000000010';
   await c.pool.query(`INSERT INTO member_auth_user(id,name,email,username,created_at,updated_at) VALUES('m','Socio','shared@example.org','12345678A',now(),now());
     INSERT INTO staff_auth_user(id,name,email,username,created_at,updated_at) VALUES('s','Staff','shared@example.org','coach',now(),now())`);
@@ -38,9 +61,10 @@ try {
   const race = await Promise.allSettled([insertMembership(),insertMembership()]);
   assert.equal(race.filter(r=>r.status==='fulfilled').length,1);
   assert.equal(race.filter(r=>r.status==='rejected').length,1);
-  await c.pool.query('INSERT INTO credit_grant(id,user_id,quantity,created_by) VALUES(gen_random_uuid(),$1,3,$1),(gen_random_uuid(),$1,-1,$1)',[member]);
-  assert.deepEqual(await memberConsumption(c.db,member,'2026-11-12','week'),{usedDirected:0,usedOpen:0,packBalance:2});
-  await assert.rejects(c.pool.query('INSERT INTO credit_grant(id,user_id,quantity,created_by) VALUES(gen_random_uuid(),$1,0,$1)',[member]));
+  const initialGrant = (await c.pool.query('INSERT INTO credit_grant(id,user_id,quantity,scope,created_by) VALUES(gen_random_uuid(),$1,3,\'mixed\',$1) RETURNING id',[member])).rows[0].id;
+  await c.pool.query('INSERT INTO credit_grant(id,user_id,quantity,scope,correction_of_id,created_by) VALUES(gen_random_uuid(),$1,-1,\'mixed\',$2,$1)',[member,initialGrant]);
+  assert.equal(await availablePackCount(member,'2026-11-12'),2);
+  await assert.rejects(c.pool.query('INSERT INTO credit_grant(id,user_id,quantity,scope,created_by) VALUES(gen_random_uuid(),$1,0,\'mixed\',$1)',[member]));
   await assert.rejects(c.db.transaction(async tx=> { await tx.execute((await import('drizzle-orm')).sql`UPDATE "user" SET first_name='rollback' WHERE id=${member}::uuid`); throw new Error('rollback'); }));
   assert.equal((await c.pool.query('SELECT first_name FROM "user" WHERE id=$1',[member])).rows[0].first_name,'Socio');
   const second = '00000000-0000-4000-8000-000000000011';
@@ -64,9 +88,19 @@ try {
   await c.pool.query(`UPDATE booking SET status='cancelled',quota_returned=true WHERE status='active'`);
   await c.pool.query('UPDATE tariff SET quota_directed=0 WHERE id=$1',[fixtureIds.tariff]);
   await c.pool.query('INSERT INTO credit_grant(id,user_id,quantity,created_by) VALUES(gen_random_uuid(),$1,1,$1)',[member]);
-  const pack = await Promise.allSettled([reserve(c.db,instances[1],member,member,now),reserve(c.db,instances[2],member,member,now)]);
+  const packToken = async (instanceId: string) => {
+    try { await reserve(c.db,instanceId,member,member,now); }
+    catch (error) {
+      assert.ok(error instanceof DomainError);
+      assert.equal(error.code,'CONFIRM_REQUIRED');
+      return error.details?.confirmationToken as string;
+    }
+    throw new Error('Expected bonus confirmation');
+  };
+  const [firstPackToken, secondPackToken] = await Promise.all([packToken(instances[1]!),packToken(instances[2]!)]);
+  const pack = await Promise.allSettled([reserve(c.db,instances[1]!,member,member,now,firstPackToken),reserve(c.db,instances[2]!,member,member,now,secondPackToken)]);
   assert.equal(pack.filter(r=>r.status==='fulfilled').length,1,'last pack credit');
-  assert.equal((await memberConsumption(c.db,member,'2026-11-13','week')).packBalance,0);
+  assert.equal(await availablePackCount(member,'2026-11-13'),0);
   // Quota and overlap are shared across boxes, even when the classes differ.
   await c.pool.query("UPDATE booking SET status='cancelled',quota_returned=true WHERE status='active'");
   await c.pool.query('UPDATE tariff SET quota_directed=2 WHERE id=$1',[fixtureIds.tariff]);
@@ -90,20 +124,20 @@ try {
   assert.equal((await memberConsumption(c.db,member,'2026-11-13','week')).usedDirected,1,'staff cancellation without refund keeps consumption');
   await c.pool.query("UPDATE booking SET status='cancelled',quota_returned=true WHERE user_id=$1",[member]);
   await c.pool.query('DELETE FROM credit_grant WHERE user_id=$1',[member]);
-  await grantMemberCredits(c.db,member,{quantity:1},second,now);
-  const removeCredits = await Promise.allSettled([grantMemberCredits(c.db,member,{quantity:-1},second,now),grantMemberCredits(c.db,member,{quantity:-1},second,now)]);
+  const correctionBase = await grantMemberCredits(c.db,member,{action:'add',quantity:1,scope:'mixed',note:'Ajuste de integración'},second,now);
+  const removeCredits = await Promise.allSettled([grantMemberCredits(c.db,member,{action:'correct',grantId:correctionBase.grant.id,quantity:1,note:'Corrección de integración'},second,now),grantMemberCredits(c.db,member,{action:'correct',grantId:correctionBase.grant.id,quantity:1,note:'Corrección concurrente'},second,now)]);
   assert.equal(removeCredits.filter(r=>r.status==='fulfilled').length,1,'last credit correction');
-  assert.equal((await memberConsumption(c.db,member,'2026-11-13',null)).packBalance,0);
-  const adjust = await Promise.allSettled([adjustMemberQuota(c.db,member,{kind:'directed',delta:-2},second,now),adjustMemberQuota(c.db,member,{kind:'directed',delta:-2},second,now)]);
+  assert.equal(await availablePackCount(member,'2026-11-13'),0);
+  const adjust = await Promise.allSettled([adjustMemberQuota(c.db,member,{kind:'directed',delta:-2,note:'Reducción de integración'},second,now),adjustMemberQuota(c.db,member,{kind:'directed',delta:-2,note:'Ajuste concurrente'},second,now)]);
   assert.equal(adjust.filter(r=>r.status==='fulfilled').length,1,'concurrent adjustments cannot make quota negative');
   await c.pool.query('DELETE FROM quota_adjustment WHERE user_id=$1',[member]);
   const nextTariff = '00000000-0000-4000-8000-000000000040';
-  await c.pool.query("INSERT INTO tariff(id,name,price_cents,consumption_model,billing_period,quota_directed,quota_open) VALUES($1,'Nueva',5000,'weekly_quota','monthly',2,0)",[nextTariff]);
-  await grantMemberCredits(c.db,member,{quantity:3},second,now);
-  const tariffRace = await Promise.allSettled([reserve(c.db,instances[1],member,member,now),changeMemberTariff(c.db,member,nextTariff,second,now)]);
+  await c.pool.query("INSERT INTO tariff(id,name,price_cents,consumption_model,billing_period,quota_total,quota_directed,quota_open,directed_access,open_access) VALUES($1,'Nueva',5000,'weekly_quota','monthly',2,2,0,'included','pack_only')",[nextTariff]);
+  await grantMemberCredits(c.db,member,{action:'add',quantity:3,scope:'directed',note:'Bono de integración'},second,now);
+  const tariffRace = await Promise.allSettled([reserve(c.db,instances[1]!,member,member,now),changeTariffWithConfirmation(member,nextTariff,second,now)]);
   assert.equal(tariffRace.filter(r=>r.status==='fulfilled').length,2,'tariff and reservation serialize without deadlock');
   assert.equal((await c.pool.query('SELECT tariff_id FROM membership WHERE user_id=$1 AND ended_at IS NULL',[member])).rows[0].tariff_id,nextTariff);
-  assert.equal((await memberConsumption(c.db,member,'2026-11-13',null)).packBalance,3,'tariff preserves pack balance');
+  assert.equal(await availablePackCount(member,'2026-11-13'),3,'tariff preserves pack balance');
   // If reserve wins, change cancels it; if change wins, reserve uses the new tariff.
   const activeAfterChange = (await c.pool.query("SELECT count(*)::int n FROM booking WHERE user_id=$1 AND status='active'",[member])).rows[0].n;
   const changeResult = tariffRace[1];
@@ -120,9 +154,9 @@ try {
   assert.equal((await c.pool.query("SELECT count(*)::int n FROM member_auth_session WHERE user_id='m'")).rows[0].n,0,'member sessions revoked');
   assert.equal((await c.pool.query("SELECT count(*)::int n FROM staff_auth_session WHERE user_id='s'")).rows[0].n,1,'other realm session untouched');
   await reactivateMember(c.db,member,now);
-  await assert.rejects(reserve(c.db,instances[2],member,member,now),{code:'NO_MEMBERSHIP'});
-  assert.equal((await memberConsumption(c.db,member,'2026-11-13',null)).packBalance,3);
-  await changeMemberTariff(c.db,member,nextTariff,second,now);
+  assert.equal((await reserveWithBonusConfirmation(instances[2]!,member,now)).pool,'pack','bonus permits a reservation without an active tariff');
+  assert.equal(await availablePackCount(member,'2026-11-13'),2);
+  await changeTariffWithConfirmation(member,nextTariff,second,now);
   const extra = await createExtraInstance(c.db,{date:'2026-11-14',startTime:'10:00',endTime:'11:00',classTypeId:fixtureIds.type,boxId:fixtureIds.box,capacity:2},now);
   const extraReservation = await reserve(c.db,extra.id,member,member,now);
   await reserve(c.db,extra.id,second,second,now);

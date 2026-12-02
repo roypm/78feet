@@ -20,6 +20,18 @@ async function confirmation(run: () => Promise<unknown>) {
     return e.details!.confirmationToken as string;
   }
 }
+
+async function reserveWithBonusConfirmation(db: Database, instanceId: string, userId: string, now: Date) {
+  try {
+    return await reserve(db, instanceId, userId, userId, now);
+  } catch (error) {
+    assert.ok(error instanceof DomainError);
+    assert.equal(error.code, "CONFIRM_REQUIRED");
+    const token = error.details?.confirmationToken;
+    assert.equal(typeof token, "string");
+    return reserve(db, instanceId, userId, userId, now, token as string);
+  }
+}
 export async function verifyClassConsumption(db: Database, pool: Pool) {
   const now = new Date("2030-01-01T00:00:00Z");
   const box = randomUUID(),
@@ -174,7 +186,7 @@ export async function verifyClassConsumption(db: Database, pool: Pool) {
   );
   assert.equal((await reserve(db, empty.id, other, other, now)).pool, "free");
   await pool.query(
-    `INSERT INTO tariff(id,name,price_cents,consumption_model,billing_period,quota_directed,quota_open) VALUES($1,'QA plan',1000,'weekly_quota','monthly',1,0)`,
+    `INSERT INTO tariff(id,name,price_cents,consumption_model,billing_period,quota_total,quota_directed,quota_open,directed_access,open_access) VALUES($1,'QA plan',1000,'weekly_quota','monthly',1,1,0,'included','pack_only')`,
     [plan],
   );
   await pool.query(
@@ -218,15 +230,15 @@ export async function verifyClassConsumption(db: Database, pool: Pool) {
   );
   await pool.query("UPDATE tariff SET quota_directed=0 WHERE id=$1", [plan]);
   await pool.query(
-    "INSERT INTO credit_grant(user_id,quantity,created_by) VALUES($1,1,$1)",
+    "INSERT INTO credit_grant(user_id,quantity,scope,created_by) VALUES($1,1,'directed',$1)",
     [member],
   );
   assert.equal(
-    (await reserve(db, normal.id, member, member, now)).pool,
+    (await reserveWithBonusConfirmation(db, normal.id, member, now)).pool,
     "pack",
   );
   assert.equal(
-    (await memberConsumption(db, member, "2031-01-06", "week")).packBalance,
+    (await memberConsumption(db, member, "2031-01-06", "week")).packGrants.reduce((total, grant) => total + grant.balance, 0),
     0,
   );
   const packRefund = await confirmation(() =>
@@ -240,7 +252,7 @@ export async function verifyClassConsumption(db: Database, pool: Pool) {
     now,
   );
   assert.equal(
-    (await memberConsumption(db, member, "2031-01-06", "week")).packBalance,
+    (await memberConsumption(db, member, "2031-01-06", "week")).packGrants.reduce((total, grant) => total + grant.balance, 0),
     1,
     "consumption change refunds pack balance",
   );

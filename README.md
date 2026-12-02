@@ -9,6 +9,7 @@ Documentos vigentes del proyecto:
 - **Producto y experiencia:** [PRD](docs/prd.md), [flujo de la aplicación](docs/app-flow.md) y [sistema de diseño](docs/design-system.md).
 - **Arquitectura y ejecución:** [TRD](docs/trd.md), [auditoría de despliegue](docs/auditoria-despliegue.md) y [guía del entorno local](#entorno-local).
 - **Planificación:** [hoja de ruta](docs/hoja-de-ruta.md) y [auditoría web](docs/auditoria-web.md).
+- **Tarifas flexibles y bonos por tipo:** [decisiones y plan implementado](docs/plans/tarifes-flexibles-i-bons.md), recogidos también en el PRD, TRD y flujo vigentes.
 - **Colaboración:** [instrucciones del repositorio](AGENTS.md) y [convenciones de Git](docs/git-flow.md).
 
 El [plan de refactor archivado](docs/historial/PLAN-REFACTOR.md), la [auditoría web](docs/auditoria-web.md) y las carpetas `docs/refactor-*` son historial y evidencia de etapas cerradas; no son el estado actual ni el backlog. `docs/grilling-results/` conserva los documentos de origen y no es fuente de verdad vigente. Para trabajo asistido, `.cursor/skills/` enruta las skills activas de `.agents/skills/`; `docs/setup-roy/` conserva el pack opcional instalado y su procedencia. La skill React requerida está en ese pack, en `docs/setup-roy/skills/vercel-react-best-practices/SKILL.md`.
@@ -47,6 +48,8 @@ pnpm local:seed
 ```
 
 La autorización de reset no se extiende a otras bases. Los runners de integración exigen PostgreSQL local y nombre `feet_test`, recrean sus schemas y no omiten casos sin configuración válida. `local:test` proporciona esa configuración y no usa el seed de desarrollo.
+
+La migración de tarifas flexibles exige ese reset si la base local contiene bonos o reservas pagadas con el saldo universal anterior, porque esos datos no identifican el origen exacto del consumo. Reinicia `feet_dev` solo en el entorno local desechable; nunca uses este reset para otra base.
 
 ## Contratos y comprobaciones
 

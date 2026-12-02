@@ -12,7 +12,7 @@ export async function seed(db: ReturnType<typeof connect>['db'], admin?: { login
   await db.transaction(async tx => {
     await tx.insert(box).values({ id: fixtureIds.box, name: 'Box local', slug: 'box-local', weeklyHours: Array.from({length:7}, (_,i)=>({weekday:i+1,intervals:[{openTime:'07:00',closeTime:'21:00'}]})), createdAt: new Date('2026-01-01T00:00:00Z') }).onConflictDoNothing();
     await tx.insert(classType).values({id:fixtureIds.type,name:'Dirigida',kind:'directed',slug:'dirigida'}).onConflictDoNothing();
-    await tx.insert(tariff).values({id:fixtureIds.tariff,name:'Semanal local',priceCents:5000,consumptionModel:'weekly_quota',billingPeriod:'monthly',quotaDirected:2,quotaOpen:0,createdAt:new Date('2026-01-01T00:00:00Z')}).onConflictDoNothing();
+    await tx.insert(tariff).values({id:fixtureIds.tariff,name:'Semanal local',priceCents:5000,consumptionModel:'weekly_quota',billingPeriod:'monthly',quotaTotal:2,quotaDirected:2,quotaOpen:0,directedAccess:'included',openAccess:'pack_only',directedOverflow:'pack',openOverflow:'pack',packScope:null,createdAt:new Date('2026-01-01T00:00:00Z')}).onConflictDoNothing();
   });
   if (admin && !(await db.select({ id: user.id }).from(user).where(eq(user.id, fixtureIds.admin)))[0]) {
     await provisionAccount(db, { id: fixtureIds.admin, role: 'admin', firstName: 'Admin', lastName: 'Local', boxId: fixtureIds.box, ...admin });

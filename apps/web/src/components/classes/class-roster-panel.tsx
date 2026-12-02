@@ -4,6 +4,7 @@ import { FormActions } from "@/components/common/forms/form-actions";
 import { EmptyState } from "@/components/common/feedback/empty-state";
 
 import { useMemo, useState, type FormEvent } from "react";
+import { ApiError } from "@78feet/api-client";
 import { NavigationLink as Link } from "@/components/common/navigation/navigation-link";
 import { useActionFeedback } from "@/hooks/use-action-feedback";
 import { toast } from "sonner";
@@ -16,6 +17,8 @@ import { ConfirmDialog } from "@/components/common/dialogs/confirm-dialog";
 import { MemberPicker } from "@/components/members/member-picker";
 import { ModulePrimaryAction } from "@/components/common/layout/module-page";
 import { ProfileAvatar } from "@/components/common/media/profile-avatar";
+import { PendingButton } from "@/components/common/feedback/pending-button";
+import { DialogFooter } from "@/components/ui/dialog";
 
 export function ClassRosterPanel({
   instanceId,
@@ -37,6 +40,7 @@ export function ClassRosterPanel({
   const { router, pending, begin, setPending } = useActionFeedback();
   const [open, setOpen] = useState(false);
   const [selectedUserId, setSelectedUserId] = useState("");
+  const [bookingConfirmation, setBookingConfirmation] = useState<{ token: string; message: string } | null>(null);
   const [removal, setRemoval] = useState<{
     bookingId: string;
     returnQuota: boolean;
@@ -54,11 +58,11 @@ export function ClassRosterPanel({
 
   function changeDialogOpen(next: boolean) {
     setOpen(next);
+    setBookingConfirmation(null);
     if (next) setSelectedUserId("");
   }
 
-  async function book(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
+  async function book(token?: string) {
     if (!selectedAvailableUserId) return;
     if (!begin()) return;
     try {
@@ -67,12 +71,18 @@ export function ClassRosterPanel({
         body: JSON.stringify({
           userId: selectedAvailableUserId,
           instanceId,
+          ...(token ? { confirmationToken: token } : {}),
         }),
       });
+      setBookingConfirmation(null);
       toast.success("Socio apuntado");
       setOpen(false);
       router.refresh("roster");
     } catch (error) {
+      if (error instanceof ApiError && error.code === "CONFIRM_REQUIRED" && error.confirmationToken && error.bookingConfirmation) {
+        setBookingConfirmation({ token: error.confirmationToken, message: error.message });
+        return;
+      }
       toast.error(error instanceof Error ? error.message : "No se pudo apuntar");
     } finally {
       setPending(false);
@@ -118,21 +128,31 @@ export function ClassRosterPanel({
                 </Button>
               }
               title="Añadir socio a la clase"
-              description={`Apuntar un socio a ${instanceLabel}.`}
+              description={bookingConfirmation ? `Confirmá cómo se pagará la reserva para ${instanceLabel}.` : `Apuntar un socio a ${instanceLabel}.`}
             >
-              <form onSubmit={(event) => void book(event)} className="flex flex-col gap-4">
-        <fieldset disabled={pending} aria-busy={pending} className="contents">
-          <MemberPicker
-            key={open ? "open" : "closed"}
-            members={available}
-            value={selectedAvailableUserId}
-            onChange={setSelectedUserId}
-            disabled={pending}
-            required
-          />
-          <FormActions pending={pending} onCancel={() => setOpen(false)} submitLabel={"Apuntar"} pendingLabel={"Apuntando…"} submitDisabled={pending || available.length === 0 || !selectedAvailableUserId} />
-        </fieldset>
-      </form>
+              {bookingConfirmation ? (
+                <div className="flex flex-col gap-4">
+                  <p className="text-sm">{bookingConfirmation.message}</p>
+                  <DialogFooter>
+                    <Button type="button" variant="outline" className="min-h-11" disabled={pending} onClick={() => setBookingConfirmation(null)}>Volver</Button>
+                    <PendingButton type="button" className="min-h-11" disabled={pending} pending={pending} pendingLabel="Apuntando…" onClick={() => void book(bookingConfirmation.token)}>Apuntar con bono</PendingButton>
+                  </DialogFooter>
+                </div>
+              ) : (
+                <form onSubmit={(event: FormEvent<HTMLFormElement>) => { event.preventDefault(); void book(); }} className="flex flex-col gap-4">
+                  <fieldset disabled={pending} aria-busy={pending} className="contents">
+                    <MemberPicker
+                      key={open ? "open" : "closed"}
+                      members={available}
+                      value={selectedAvailableUserId}
+                      onChange={setSelectedUserId}
+                      disabled={pending}
+                      required
+                    />
+                    <FormActions pending={pending} onCancel={() => setOpen(false)} submitLabel={"Apuntar"} pendingLabel={"Apuntando…"} submitDisabled={pending || available.length === 0 || !selectedAvailableUserId} />
+                  </fieldset>
+                </form>
+              )}
             </FormDialog>
           </ModulePrimaryAction>
         ) : (

@@ -1,7 +1,7 @@
 import { DomainError } from "./errors";
-import { assignPool } from "./quota";
+import { assignPool, type BookingAssignment } from "./quota";
 import { instanceHasStarted, intervalsOverlap, memberCanCancel } from "./time";
-import type { Booking, BookingPool, ClassInstance, MembershipSnapshot, TariffSnapshot } from "./types";
+import type { AvailablePack, Booking, ClassInstance, MembershipSnapshot, TariffSnapshot } from "./types";
 
 export function activeBookingsOnInstance(bookings: readonly Booking[], instanceId: string): Booking[] {
   return bookings.filter((booking) => booking.instanceId === instanceId && booking.status === "active");
@@ -33,18 +33,21 @@ export function evaluateBooking(params: {
   userId: string;
   bookings: readonly Booking[];
   instancesById: ReadonlyMap<string, Pick<ClassInstance, "date" | "startAt" | "endAt">>;
-  consumption: { usedDirected: number; usedOpen: number; packBalance: number };
+  consumption: {
+    usedTotal: number;
+    usedDirected: number;
+    usedOpen: number;
+    packGrants: AvailablePack[];
+  };
+  totalAdjustment?: number;
   directedAdjustment?: number;
   openAdjustment?: number;
-}): { pool: BookingPool } {
+}): BookingAssignment {
   if (params.instance.status !== "scheduled") {
     throw new DomainError("FORBIDDEN");
   }
   if (instanceHasStarted(params.now, params.instance.startAt)) {
     throw new DomainError("FORBIDDEN");
-  }
-  if (params.consumesQuota !== false && (!params.membership || params.membership.endedAt !== null || !params.tariff)) {
-    throw new DomainError("NO_MEMBERSHIP");
   }
   if (
     memberHasOverlap({
@@ -60,20 +63,26 @@ export function evaluateBooking(params: {
     throw new DomainError("FULL");
   }
 
-  if (params.consumesQuota === false) return { pool: "free" };
-  if (!params.tariff) throw new DomainError("NO_MEMBERSHIP");
+  if (params.consumesQuota === false) return { pool: "free", creditGrantId: null, sourceName: null };
+  if (
+    (params.membership !== null && params.membership.endedAt !== null) ||
+    (params.membership === null && params.tariff !== null) ||
+    (params.membership !== null && (params.tariff === null || params.membership.tariffId !== params.tariff.id))
+  ) {
+    throw new DomainError("NO_MEMBERSHIP");
+  }
 
-  const pool = assignPool({
-    consumptionModel: params.tariff.consumptionModel,
+  return assignPool({
+    tariff: params.tariff,
     classKind: params.instance.kind,
-    quotaDirected: params.tariff.quotaDirected,
-    quotaOpen: params.tariff.quotaOpen,
+    usedTotal: params.consumption.usedTotal,
+    usedDirected: params.consumption.usedDirected,
+    usedOpen: params.consumption.usedOpen,
+    totalAdjustment: params.totalAdjustment,
     directedAdjustment: params.directedAdjustment,
     openAdjustment: params.openAdjustment,
-    ...params.consumption,
+    packGrants: params.consumption.packGrants,
   });
-
-  return { pool };
 }
 
 export function evaluateMemberCancellation(now: Date, startAt: Date): { quotaReturned: true } {

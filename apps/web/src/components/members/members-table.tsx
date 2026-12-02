@@ -1,7 +1,6 @@
 import { useMemo, useRef, useState, type ReactNode } from "react";
 import { useActionFeedback } from "@/hooks/use-action-feedback";
 import { Spinner } from "@/components/ui/spinner";
-import { usesPeriodicQuota } from "@78feet/domain";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { MemberListSearch } from "@/components/members/member-list-search";
 import { ListSearchToolbar } from "@/components/common/lists/list-search-toolbar";
@@ -25,7 +24,7 @@ export type MemberListRow = {
     consumptionModel: import("@78feet/domain").TariffConsumption;
     billingPeriod: import("@78feet/domain").TariffBilling;
   } | null;
-  packBalance: number;
+  packBalances: { directed: number; open: number; mixed: number };
   paymentBoxName: string | null;
 };
 
@@ -39,8 +38,8 @@ function memberAriaLabel(member: MemberListRow): string {
     member.email,
     member.paymentBoxName,
     member.membership?.tariffName ?? null,
-    member.membership && usesPeriodicQuota(member.membership.consumptionModel) && member.packBalance > 0
-      ? `Bono · ${member.packBalance}`
+    Object.values(member.packBalances).some((balance) => balance > 0)
+      ? `Bonos · ${formatPackBalances(member.packBalances)}`
       : null,
   ].filter((part): part is string => Boolean(part));
   return parts.join(", ");
@@ -48,29 +47,36 @@ function memberAriaLabel(member: MemberListRow): string {
 
 function TariffLabels({
   membership,
-  packBalance,
+  packBalances,
 }: {
   membership: MemberListRow["membership"];
-  packBalance: number;
+  packBalances: MemberListRow["packBalances"];
 }) {
-  if (!membership) {
+  const showPackLine = Object.values(packBalances).some((balance) => balance > 0);
+  if (!membership && !showPackLine) {
     return <span className="text-sm text-muted-foreground">—</span>;
   }
 
-  const showPackLine = usesPeriodicQuota(membership.consumptionModel) && packBalance > 0;
-
   return (
     <div className="min-w-0">
-      <span className="block min-w-0 truncate text-sm" title={membership.tariffName}>
-        {membership.tariffName}
+      <span className="block min-w-0 truncate text-sm" title={membership?.tariffName}>
+        {membership?.tariffName ?? "Sin tarifa"}
       </span>
       {showPackLine ? (
         <span className="mt-0.5 block truncate text-sm tabular-nums text-muted-foreground">
-          Bono · {packBalance}
+          Bonos · {formatPackBalances(packBalances)}
         </span>
       ) : null}
     </div>
   );
+}
+
+function formatPackBalances(balances: MemberListRow["packBalances"]): string {
+  return [
+    balances.directed > 0 ? `${balances.directed} dir.` : null,
+    balances.open > 0 ? `${balances.open} Open` : null,
+    balances.mixed > 0 ? `${balances.mixed} mixto` : null,
+  ].filter(Boolean).join(" · ");
 }
 
 function CellText({
@@ -212,7 +218,7 @@ export function MembersTable({
                   <CellText value={emptyField(member.paymentBoxName)} title={member.paymentBoxName ?? undefined} />
                 </TableCell>
                 <TableCell className="max-w-[14rem] px-3 py-2.5 align-middle">
-                  <TariffLabels membership={member.membership} packBalance={member.packBalance} />
+                  <TariffLabels membership={member.membership} packBalances={member.packBalances} />
                 </TableCell>
               </TableRow>
             );

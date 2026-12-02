@@ -5,6 +5,7 @@ import { PendingButton } from "@/components/common/feedback/pending-button";
 import { EmptyState } from "@/components/common/feedback/empty-state";
 
 import { useState, type FormEvent, type ReactNode } from "react";
+import { ApiError } from "@78feet/api-client";
 import { NavigationLink as Link } from "@/components/common/navigation/navigation-link";
 import { useActionFeedback } from "@/hooks/use-action-feedback";
 import { toast } from "sonner";
@@ -12,13 +13,14 @@ import { api } from "@/lib/box/api";
 import type { MemberSummary } from "@/lib/box/summary";
 import {
   billingPeriodKindLabel,
-  formatPeriodicQuotaIncludes,
+  formatQuotaLimit,
   isUnlimitedQuota,
   quotaPeriodForConsumption,
   usesPeriodicQuota,
 } from "@78feet/domain";
 import {
   formatAvailableQuota,
+  formatEffectiveQuotaRemaining,
   displayPhone,
   emptyField,
   formatPrice,
@@ -53,7 +55,15 @@ type Tariff = {
   consumptionModel: import("@78feet/domain").TariffConsumption;
   billingPeriod: import("@78feet/domain").TariffBilling;
   priceCents: number;
+  quotaTotal: number | null;
+  quotaDirected: number | null;
+  quotaOpen: number | null;
+  directedAccess: import("@78feet/domain").TariffAccess;
+  openAccess: import("@78feet/domain").TariffAccess;
+  directedOverflow: import("@78feet/domain").QuotaOverflow;
+  openOverflow: import("@78feet/domain").QuotaOverflow;
   packClasses: number | null;
+  packScope: import("@78feet/domain").PackScope | null;
 };
 
 export type MemberProfileData = {
@@ -137,15 +147,19 @@ function ConsumoRow({
   used,
   limit,
   adjustment,
+  total,
 }: {
   label: string;
   used: number;
   limit: number | null;
   adjustment: number;
+  total?: { used: number; limit: number | null; adjustment: number };
 }) {
   const value = (
     <span className="tabular-nums">
-      {formatAvailableQuota(used, limit, adjustment)}
+      {total
+        ? formatEffectiveQuotaRemaining(used, limit, adjustment, total.used, total.limit, total.adjustment)
+        : formatAvailableQuota(used, limit, adjustment)}
     </span>
   );
 
@@ -342,6 +356,9 @@ function MemberTariffDialog({
   const [tariffConfirmation, setTariffConfirmation] = useState<{
     tariffId: string;
     hasMembership: boolean;
+    token?: string;
+    message?: string;
+    count?: number;
   } | null>(null);
   const assignable = tariffs.filter((tariff) => tariff.active);
   const active = member.status === "active";
@@ -355,25 +372,36 @@ function MemberTariffDialog({
 
   async function confirmTariffChange() {
     if (!tariffConfirmation) return;
-    const { tariffId, hasMembership } = tariffConfirmation;
+    const { tariffId, hasMembership, token } = tariffConfirmation;
     if (!begin()) return;
     try {
       const result = await api<{ cancelledBookingCount: number }>(
         `/api/v1/admin/members/${member.id}/tariff`,
         {
           method: "POST",
-          body: JSON.stringify({ tariffId }),
+          body: JSON.stringify({ tariffId, ...(token ? { confirmationToken: token } : {}) }),
         },
       );
       toast.success(
         hasMembership
-          ? `Tarifa actualizada. ${result.cancelledBookingCount} reservas canceladas.`
-          : "Tarifa asignada.",
+          ? `Tarifa actualizada. ${result.cancelledBookingCount} reservas canceladas y devueltas.`
+          : result.cancelledBookingCount > 0
+            ? `Tarifa asignada. ${result.cancelledBookingCount} reservas canceladas y devueltas.`
+            : "Tarifa asignada.",
       );
       setTariffConfirmation(null);
       setOpen(false);
       router.refresh("tariff");
     } catch (error) {
+      if (error instanceof ApiError && error.code === "CONFIRM_REQUIRED" && error.confirmationToken) {
+        setTariffConfirmation((current) => current ? {
+          ...current,
+          token: error.confirmationToken,
+          message: error.message,
+          count: error.detachCount ?? 0,
+        } : current);
+        return;
+      }
       toast.error(
         error instanceof Error ? error.message : "No se pudo cambiar",
       );
@@ -409,9 +437,9 @@ function MemberTariffDialog({
       }
       description={
         tariffConfirmation
-          ? tariffConfirmation.hasMembership
-            ? "Este cambio cancela todas las reservas futuras del socio y devuelve el cupo o saldo. Tendrá que volver a apuntarse con la tarifa nueva."
-            : "Se asignará esta tarifa al socio."
+          ? tariffConfirmation.message ?? (tariffConfirmation.hasMembership
+            ? "El cambio cancelará las reservas futuras del socio y devolverá el cupo o bono utilizado. El servidor calculará cuántas hay antes de aplicarlo."
+            : "Se asignará esta tarifa al socio.")
           : "Elige la tarifa que tendrá el socio."
       }
     >
@@ -421,6 +449,11 @@ function MemberTariffDialog({
             {assignable.find((item) => item.id === tariffConfirmation.tariffId)
               ?.name ?? "Tarifa seleccionada"}
           </p>
+          {tariffConfirmation.count !== undefined ? (
+            <p className="text-sm text-muted-foreground">
+              Se cancelarán {tariffConfirmation.count} reservas futuras y se devolverá el recurso utilizado.
+            </p>
+          ) : null}
           <DialogFooter>
             <Button
               type="button"
@@ -442,9 +475,13 @@ function MemberTariffDialog({
               pending={pending}
               pendingLabel={"Guardando…"}
             >
-              {tariffConfirmation.hasMembership
-                ? "Cambiar y cancelar reservas"
-                : "Asignar tarifa"}
+              {!tariffConfirmation.token
+                ? "Revisar impacto"
+                : (tariffConfirmation.count ?? 0) > 0
+                  ? "Confirmar y cancelar reservas"
+                  : tariffConfirmation.hasMembership
+                    ? "Confirmar cambio"
+                    : "Asignar tarifa"}
             </PendingButton>
           </DialogFooter>
         </>
@@ -676,22 +713,24 @@ export function MemberProfile({
         tariff.active &&
         tariff.consumptionModel === "pack" &&
         tariff.packClasses != null &&
-        tariff.packClasses > 0,
+        tariff.packClasses > 0 && tariff.packScope !== null,
     )
     .sort((left, right) => (left.packClasses ?? 0) - (right.packClasses ?? 0));
   const active = member.status === "active";
   const { tariff, quota } = summary;
   const directedAdjustment = quota.directedAdjustment ?? 0;
   const openAdjustment = quota.openAdjustment ?? 0;
-  const canAdjustQuota =
-    !isUnlimitedQuota(quota.directedLimit) ||
-    !isUnlimitedQuota(quota.openLimit);
+  const canAdjustQuota = Boolean(tariff && usesPeriodicQuota(tariff.consumptionModel)) && (
+    !isUnlimitedQuota(quota.totalLimit) ||
+    (tariff?.directedAccess === "included" && !isUnlimitedQuota(quota.directedLimit)) ||
+    (tariff?.openAccess === "included" && !isUnlimitedQuota(quota.openLimit))
+  );
   const periodText = quota.period === "month" ? "Este mes" : "Esta semana";
   const periodLabel = quota.periodLabel ?? "";
   const showBonoSection =
     (tariff && usesPeriodicQuota(tariff.consumptionModel)) ||
     tariff?.consumptionModel === "pack" ||
-    quota.packBalance > 0;
+    quota.packs.length > 0;
   const showConsumosSection = tariff
     ? usesPeriodicQuota(tariff.consumptionModel)
     : false;
@@ -772,19 +811,16 @@ export function MemberProfile({
               value={tariff.name}
               help={
                 tariff.consumptionModel === "pack" ? (
-                  "Sin cupo periódico; usa el saldo de bono."
+                  "Tarifa de bono; solo permite reservar si hay saldo de un bono compatible."
                 ) : (
                   <>
-                    Incluye cada{" "}
+                    Cada{" "}
                     {quotaPeriodForConsumption(tariff.consumptionModel) ===
                     "month"
                       ? "mes"
                       : "semana"}
                     :{" "}
-                    {formatPeriodicQuotaIncludes(
-                      tariff.quotaDirected,
-                      tariff.quotaOpen,
-                    )}
+                    {formatQuotaLimit(tariff.quotaTotal)} en total · Dirigidas {tariff.directedAccess === "included" ? formatQuotaLimit(tariff.quotaDirected) : tariff.directedAccess === "pack_only" ? "con bono" : "no incluidas"} · Open {tariff.openAccess === "included" ? formatQuotaLimit(tariff.quotaOpen) : tariff.openAccess === "pack_only" ? "con bono" : "no incluido"}. Los bonos compatibles son independientes.
                   </>
                 )
               }
@@ -892,6 +928,11 @@ export function MemberProfile({
                   openUsed={quota.openUsed}
                   openLimit={quota.openLimit}
                   openAdjustment={openAdjustment}
+                  totalUsed={quota.totalUsed}
+                  totalLimit={quota.totalLimit}
+                  totalAdjustment={quota.totalAdjustment}
+                  directedIncluded={tariff?.directedAccess === "included"}
+                  openIncluded={tariff?.openAccess === "included"}
                   periodText={periodText}
                   periodLabel={periodLabel}
                 />
@@ -901,7 +942,8 @@ export function MemberProfile({
                   memberId={member.id}
                   disabled={false}
                   bonoPacks={bonoPacks}
-                  balance={quota.packBalance}
+                  packBalances={quota.packBalances}
+                  packs={quota.packs}
                 />
               ) : null}
             </>
@@ -910,35 +952,17 @@ export function MemberProfile({
           <dl className="grid min-w-0 grid-cols-1 gap-x-6 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
             {showConsumosSection ? (
               <>
-                <ConsumoRow
-                  label="Dirigidas disponibles"
-                  used={quota.directedUsed}
-                  limit={quota.directedLimit}
-                  adjustment={directedAdjustment}
-                />
-                <ConsumoRow
-                  label="Opens disponibles"
-                  used={quota.openUsed}
-                  limit={quota.openLimit}
-                  adjustment={openAdjustment}
-                />
+                <ConsumoRow label="Cupo total disponible" used={quota.totalUsed} limit={quota.totalLimit} adjustment={quota.totalAdjustment} />
+                {tariff?.directedAccess === "included" ? <ConsumoRow label="Dirigidas disponibles" used={quota.directedUsed} limit={quota.directedLimit} adjustment={directedAdjustment} total={{ used: quota.totalUsed, limit: quota.totalLimit, adjustment: quota.totalAdjustment }} /> : null}
+                {tariff?.openAccess === "included" ? <ConsumoRow label="Open disponible" used={quota.openUsed} limit={quota.openLimit} adjustment={openAdjustment} total={{ used: quota.totalUsed, limit: quota.totalLimit, adjustment: quota.totalAdjustment }} /> : null}
               </>
             ) : null}
             {showBonoSection ? (
-              <FieldRow
-                label="Saldo de bono"
-                help={
-                  showConsumosSection
-                    ? "Extra al cupo periódico. No caduca."
-                    : "Las reservas consumen el saldo de bono. No caduca."
-                }
-                value={
-                  <>
-                    {quota.packBalance}{" "}
-                    {quota.packBalance === 1 ? "clase" : "clases"}
-                  </>
-                }
-              />
+              <>
+                <FieldRow label="Bonos de dirigidas" value={`${quota.packBalances.directed} clases`} help="Solo sirven para dirigidas. Se consume primero el bono específico más antiguo." />
+                <FieldRow label="Bonos de Open" value={`${quota.packBalances.open} clases`} help="Solo sirven para Open. Se consume primero el bono específico más antiguo." />
+                <FieldRow label="Bonos mixtos" value={`${quota.packBalances.mixed} clases`} help="Comparten un mismo saldo entre dirigidas y Open. No caducan." />
+              </>
             ) : null}
           </dl>
         </ProfileSection>

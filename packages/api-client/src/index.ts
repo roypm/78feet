@@ -8,6 +8,12 @@ export class ApiError extends Error {
     message: string,
     readonly detachCount?: number,
     readonly confirmationToken?: string,
+    readonly bookingConfirmation?: {
+      classKind: "directed" | "open";
+      scope: "directed" | "open" | "mixed";
+      sourceName: string | null;
+      balanceAfter: number;
+    },
   ) {
     super(message);
     this.name = "ApiError";
@@ -65,6 +71,7 @@ export function createApiClient(options: ClientOptions = {}) {
           error?: { code?: string; message?: string };
           detachCount?: number;
           confirmationToken?: string;
+          bookingConfirmation?: ApiError["bookingConfirmation"];
         } | null;
         throw new ApiError(
           response.status,
@@ -72,6 +79,7 @@ export function createApiClient(options: ClientOptions = {}) {
           value?.error?.message ?? "No se pudo completar la operación",
           value?.detachCount,
           value?.confirmationToken,
+          value?.bookingConfirmation,
         );
       }
     },
@@ -106,6 +114,7 @@ export async function requestJson<T>(
       error?: { code?: string; message?: string };
       detachCount?: number;
       confirmationToken?: string;
+      bookingConfirmation?: ApiError["bookingConfirmation"];
     } | null;
     throw new ApiError(
       response.status,
@@ -113,6 +122,7 @@ export async function requestJson<T>(
       value?.error?.message ?? "No se pudo completar la operación",
       value?.detachCount,
       value?.confirmationToken,
+      value?.bookingConfirmation,
     );
   }
   return response.json() as Promise<T>;

@@ -67,10 +67,30 @@ export async function listMembersPage(
 ) {
   return page(
     db,
-    sql`SELECT ${personProjection},((SELECT coalesce(sum(quantity),0) FROM credit_grant WHERE user_id=u.id)-(SELECT count(*) FROM booking WHERE user_id=u.id AND pool='pack' AND (status='active' OR quota_returned=false)))::int AS "packBalance",t.name AS "tariffName",pb.name AS "paymentBoxName",CASE WHEN m.id IS NULL THEN NULL ELSE jsonb_build_object('id',m.id,'tariffId',t.id,'tariffName',t.name,'consumptionModel',t.consumption_model,'billingPeriod',t.billing_period,'priceCents',t.price_cents,'startedAt',m.started_at,'endedAt',m.ended_at) END AS membership ${personJoins} LEFT JOIN membership m ON m.user_id=u.id AND m.ended_at IS NULL LEFT JOIN tariff t ON t.id=m.tariff_id LEFT JOIN box pb ON pb.id=u.payment_box_id WHERE u.role='member' ${status === "all" ? sql`` : sql`AND u.status=${status}`}`,
+    sql`SELECT ${personProjection},jsonb_build_object(
+      'directed',${memberPackBalanceSql('directed')},
+      'open',${memberPackBalanceSql('open')},
+      'mixed',${memberPackBalanceSql('mixed')}
+    ) AS "packBalances",t.name AS "tariffName",pb.name AS "paymentBoxName",
+    CASE WHEN m.id IS NULL THEN NULL ELSE jsonb_build_object(
+      'id',m.id,'tariffId',t.id,'tariffName',t.name,'consumptionModel',t.consumption_model,
+      'billingPeriod',t.billing_period,'priceCents',t.price_cents,'quotaTotal',t.quota_total,
+      'quotaDirected',t.quota_directed,'quotaOpen',t.quota_open,
+      'directedAccess',t.directed_access,'openAccess',t.open_access,
+      'directedOverflow',t.directed_overflow,'openOverflow',t.open_overflow,
+      'packClasses',t.pack_classes,'packScope',t.pack_scope,
+      'startedAt',m.started_at,'endedAt',m.ended_at
+    ) END AS membership ${personJoins} LEFT JOIN membership m ON m.user_id=u.id AND m.ended_at IS NULL LEFT JOIN tariff t ON t.id=m.tariff_id LEFT JOIN box pb ON pb.id=u.payment_box_id WHERE u.role='member' ${status === "all" ? sql`` : sql`AND u.status=${status}`}`,
     personOrders[order] ?? personOrders["apellidos-asc"],
     requested,
   );
+}
+
+function memberPackBalanceSql(scope: "directed" | "open" | "mixed") {
+  return sql`(SELECT coalesce(sum(
+      g.quantity + coalesce((SELECT sum(c.quantity) FROM credit_grant c WHERE c.correction_of_id=g.id),0)
+      - (SELECT count(*) FROM booking b WHERE b.credit_grant_id=g.id AND (b.status='active' OR b.quota_returned=false))
+    ),0)::int FROM credit_grant g WHERE g.user_id=u.id AND g.correction_of_id IS NULL AND g.scope=${scope})`;
 }
 export async function listStaff(
   db: Reader,
@@ -238,6 +258,9 @@ export async function getMemberSummary(
     periodStart,
     periodEnd,
     periodLabel: label,
+    totalUsed: consumption.usedTotal,
+    totalLimit: plan?.quotaTotal ?? null,
+    totalAdjustment: adjustments.rows.find((a) => a.kind === "total")?.delta ?? 0,
     directedUsed: consumption.usedDirected,
     directedLimit: plan?.quotaDirected ?? null,
     directedAdjustment:
@@ -245,7 +268,18 @@ export async function getMemberSummary(
     openUsed: consumption.usedOpen,
     openLimit: plan?.quotaOpen ?? null,
     openAdjustment: adjustments.rows.find((a) => a.kind === "open")?.delta ?? 0,
-    packBalance: consumption.packBalance,
+    packBalances: {
+      directed: consumption.packGrants.filter((grant) => grant.scope === "directed").reduce((sum, grant) => sum + grant.balance, 0),
+      open: consumption.packGrants.filter((grant) => grant.scope === "open").reduce((sum, grant) => sum + grant.balance, 0),
+      mixed: consumption.packGrants.filter((grant) => grant.scope === "mixed").reduce((sum, grant) => sum + grant.balance, 0),
+    },
+    packs: consumption.packGrants.map((grant) => ({
+      id: grant.id,
+      scope: grant.scope,
+      balance: grant.balance,
+      sourceName: grant.sourceName,
+      createdAt: grant.createdAt,
+    })),
   };
   let payment: {
     status: "paid" | "pending";
@@ -272,8 +306,15 @@ export async function getMemberSummary(
           consumptionModel: plan.consumptionModel,
           billingPeriod: plan.billingPeriod,
           priceCents: plan.priceCents,
+          quotaTotal: plan.quotaTotal,
           quotaDirected: plan.quotaDirected,
           quotaOpen: plan.quotaOpen,
+          directedAccess: plan.directedAccess,
+          openAccess: plan.openAccess,
+          directedOverflow: plan.directedOverflow,
+          openOverflow: plan.openOverflow,
+          packClasses: plan.packClasses,
+          packScope: plan.packScope,
         }
       : null,
     quota,

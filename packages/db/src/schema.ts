@@ -11,9 +11,13 @@ export const endedReason = pgEnum("EndedReason", ['change', 'cancelled'])
 export const instanceStatus = pgEnum("InstanceStatus", ['scheduled', 'cancelled'])
 export const paymentBilling = pgEnum("PaymentBilling", ['monthly', 'quarterly', 'semiannual', 'annual', 'one_time'])
 export const quotaPeriod = pgEnum("QuotaPeriod", ['week', 'month'])
+export const quotaTarget = pgEnum("QuotaTarget", ['total', 'directed', 'open'])
 export const role = pgEnum("Role", ['member', 'coach', 'admin'])
 export const tariffBilling = pgEnum("TariffBilling", ['monthly', 'quarterly', 'semiannual', 'annual', 'none', 'one_time'])
 export const tariffConsumption = pgEnum("TariffConsumption", ['weekly_quota', 'pack', 'monthly_quota'])
+export const tariffAccess = pgEnum("TariffAccess", ['included', 'pack_only', 'prohibited'])
+export const tariffOverflow = pgEnum("TariffOverflow", ['block', 'pack'])
+export const packScope = pgEnum("PackScope", ['directed', 'open', 'mixed'])
 export const userStatus = pgEnum("UserStatus", ['active', 'inactive'])
 export const userTheme = pgEnum("UserTheme", ['light', 'dark', 'system'])
 
@@ -22,9 +26,15 @@ export const tariff = pgTable("tariff", {
 	id: uuid().defaultRandom().primaryKey().notNull(),
 	name: text().notNull(),
 	priceCents: integer("price_cents").notNull(),
+	quotaTotal: integer("quota_total"),
 	quotaDirected: integer("quota_directed").default(0),
 	quotaOpen: integer("quota_open").default(0),
 	packClasses: integer("pack_classes"),
+	directedAccess: tariffAccess("directed_access").default('included').notNull(),
+	openAccess: tariffAccess("open_access").default('included').notNull(),
+	directedOverflow: tariffOverflow("directed_overflow").default('pack').notNull(),
+	openOverflow: tariffOverflow("open_overflow").default('pack').notNull(),
+	packScope: packScope("pack_scope"),
 	active: boolean().default(true).notNull(),
 	createdAt: timestamp("created_at", { withTimezone: true, mode: 'date' }).default(sql`CURRENT_TIMESTAMP`).notNull(),
 	consumptionModel: tariffConsumption("consumption_model").notNull(),
@@ -35,12 +45,17 @@ export const creditGrant = pgTable("credit_grant", {
 	id: uuid().defaultRandom().primaryKey().notNull(),
 	userId: uuid("user_id").notNull(),
 	quantity: integer().notNull(),
+	scope: packScope().notNull(),
+	sourceTariffId: uuid("source_tariff_id"),
+	sourceTariffName: text("source_tariff_name"),
+	correctionOfId: uuid("correction_of_id"),
 	paymentId: uuid("payment_id"),
 	note: text(),
 	createdBy: uuid("created_by").notNull(),
 	createdAt: timestamp("created_at", { withTimezone: true, mode: 'date' }).default(sql`CURRENT_TIMESTAMP`).notNull(),
 }, (table) => [
 	index("credit_grant_user_id_idx").using("btree", table.userId.asc().nullsLast()),
+	index("credit_grant_correction_of_id_idx").using("btree", table.correctionOfId.asc().nullsLast()),
 	foreignKey({
 			columns: [table.userId],
 			foreignColumns: [user.id],
@@ -56,7 +71,18 @@ export const creditGrant = pgTable("credit_grant", {
 			foreignColumns: [payment.id],
 			name: "credit_grant_payment_id_fkey"
 		}).onUpdate("cascade").onDelete("set null"),
-	check("credit_grant_quantity_nonzero", sql`quantity <> 0`),
+	foreignKey({
+			columns: [table.sourceTariffId],
+			foreignColumns: [tariff.id],
+			name: "credit_grant_source_tariff_id_fkey"
+		}).onUpdate("cascade").onDelete("restrict"),
+	foreignKey({
+			columns: [table.correctionOfId],
+			foreignColumns: [table.id],
+			name: "credit_grant_correction_of_id_fkey"
+		}).onUpdate("cascade").onDelete("restrict"),
+	check("credit_grant_root_positive", sql`(correction_of_id IS NULL AND quantity > 0) OR (correction_of_id IS NOT NULL AND quantity < 0)`),
+	check("credit_grant_source_snapshot", sql`(source_tariff_id IS NULL AND source_tariff_name IS NULL) OR (source_tariff_id IS NOT NULL AND source_tariff_name IS NOT NULL)`),
 ]);
 
 export const payment = pgTable("payment", {
@@ -95,6 +121,8 @@ export const booking = pgTable("booking", {
 	instanceId: uuid("instance_id").notNull(),
 	userId: uuid("user_id").notNull(),
 	pool: bookingPool().notNull(),
+	creditGrantId: uuid("credit_grant_id"),
+	quotaTariffId: uuid("quota_tariff_id"),
 	status: bookingStatus().notNull(),
 	createdBy: uuid("created_by").notNull(),
 	createdAt: timestamp("created_at", { withTimezone: true, mode: 'date' }).default(sql`CURRENT_TIMESTAMP`).notNull(),
@@ -105,6 +133,8 @@ export const booking = pgTable("booking", {
 	index("booking_instance_id_idx").using("btree", table.instanceId.asc().nullsLast()),
 	uniqueIndex("booking_one_active").using("btree", table.instanceId.asc().nullsLast(), table.userId.asc().nullsLast()).where(sql`(status = 'active'::"BookingStatus")`),
 	index("booking_user_id_idx").using("btree", table.userId.asc().nullsLast()),
+	index("booking_credit_grant_id_idx").using("btree", table.creditGrantId.asc().nullsLast()),
+	index("booking_quota_tariff_id_idx").using("btree", table.quotaTariffId.asc().nullsLast()),
 	foreignKey({
 			columns: [table.instanceId],
 			foreignColumns: [classInstance.id],
@@ -125,6 +155,18 @@ export const booking = pgTable("booking", {
 			foreignColumns: [user.id],
 			name: "booking_cancelled_by_fkey"
 		}).onUpdate("cascade").onDelete("set null"),
+	foreignKey({
+			columns: [table.creditGrantId],
+			foreignColumns: [creditGrant.id],
+			name: "booking_credit_grant_id_fkey"
+		}).onUpdate("cascade").onDelete("restrict"),
+	foreignKey({
+			columns: [table.quotaTariffId],
+			foreignColumns: [tariff.id],
+			name: "booking_quota_tariff_id_fkey"
+		}).onUpdate("cascade").onDelete("restrict"),
+	check("booking_pack_grant_source", sql`(pool = 'pack'::"BookingPool" AND credit_grant_id IS NOT NULL) OR (pool <> 'pack'::"BookingPool" AND credit_grant_id IS NULL)`),
+	check("booking_quota_tariff_source", sql`(pool IN ('quota_directed'::"BookingPool", 'quota_open'::"BookingPool") AND quota_tariff_id IS NOT NULL) OR (pool NOT IN ('quota_directed'::"BookingPool", 'quota_open'::"BookingPool") AND quota_tariff_id IS NULL)`),
 ]);
 
 export const classTemplate = pgTable("class_template", {
@@ -336,9 +378,9 @@ export const quotaAdjustment = pgTable("quota_adjustment", {
 	id: uuid().defaultRandom().primaryKey().notNull(),
 	userId: uuid("user_id").notNull(),
 	periodStart: date("period_start").notNull(),
-	kind: classKind().notNull(),
+	kind: quotaTarget().notNull(),
 	delta: integer().notNull(),
-	note: text(),
+	note: text().notNull(),
 	createdBy: uuid("created_by").notNull(),
 	createdAt: timestamp("created_at", { withTimezone: true, mode: 'date' }).default(sql`CURRENT_TIMESTAMP`).notNull(),
 	period: quotaPeriod().default('week').notNull(),

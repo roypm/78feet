@@ -26,6 +26,10 @@ export const tariffConsumptionSchema = z.enum(["weekly_quota", "monthly_quota", 
 export const tariffBillingSchema = z.enum(["monthly", "quarterly", "semiannual", "annual", "none", "one_time"]);
 export const paymentBillingSchema = z.enum(["monthly", "quarterly", "semiannual", "annual", "one_time"]);
 export const classKindSchema = z.enum(["directed", "open"]);
+export const packScopeSchema = z.enum(["directed", "open", "mixed"]);
+export const tariffAccessSchema = z.enum(["included", "pack_only", "prohibited"]);
+export const tariffOverflowSchema = z.enum(["block", "pack"]);
+export const quotaTargetSchema = z.enum(["total", "directed", "open"]);
 export const instanceStatusSchema = z.enum(["scheduled", "cancelled"]);
 export const bookingPoolSchema = z.enum(["quota_directed", "quota_open", "pack", "free"]);
 export const bookingStatusSchema = z.enum(["active", "cancelled"]);
@@ -36,6 +40,14 @@ export const apiErrorSchema = z.object({
     code: errorCodeSchema,
     message: z.string(),
   }),
+  detachCount: z.number().int().nonnegative().optional(),
+  confirmationToken: z.string().optional(),
+  bookingConfirmation: z.object({
+    classKind: classKindSchema,
+    scope: packScopeSchema,
+    sourceName: z.string().nullable(),
+    balanceAfter: z.number().int().nonnegative(),
+  }).optional(),
 });
 
 export const loginRequestSchema = z.object({
@@ -67,11 +79,13 @@ export const calendarQuerySchema = z.object({
 
 export const createBookingRequestSchema = z.object({
   instanceId: z.string().uuid(),
+  confirmationToken: z.string().optional(),
 });
 
 export const createAdminBookingRequestSchema = z.object({
   instanceId: z.string().uuid(),
   userId: z.string().uuid(),
+  confirmationToken: z.string().optional(),
 });
 
 export const cancelAdminBookingQuerySchema = z.object({
@@ -96,15 +110,25 @@ export const tariffWriteSchema = z
     consumptionModel: tariffConsumptionSchema,
     billingPeriod: tariffBillingSchema,
     priceCents: storageInteger.min(0, "El precio no puede ser negativo"),
+    quotaTotal: storageInteger.min(0).nullable().optional(),
     quotaDirected: storageInteger.min(0).nullable().optional(),
     quotaOpen: storageInteger.min(0).nullable().optional(),
     packClasses: storageInteger.positive().nullable().optional(),
+    directedAccess: tariffAccessSchema.optional(),
+    openAccess: tariffAccessSchema.optional(),
+    directedOverflow: tariffOverflowSchema.optional(),
+    openOverflow: tariffOverflowSchema.optional(),
+    packScope: packScopeSchema.nullable().optional(),
     active: z.boolean().optional(),
   })
   .superRefine((value, ctx) => {
+    const quotaTotal = value.quotaTotal ?? null;
     const quotaDirected = value.quotaDirected === undefined ? 0 : value.quotaDirected;
     const quotaOpen = value.quotaOpen === undefined ? 0 : value.quotaOpen;
     const packClasses = value.packClasses ?? null;
+    const packScope = value.packScope ?? null;
+    const directedAccess = value.directedAccess ?? "included";
+    const openAccess = value.openAccess ?? "included";
     if (usesPeriodicQuota(value.consumptionModel) && packClasses !== null) {
       ctx.addIssue({
         code: "custom",
@@ -119,11 +143,14 @@ export const tariffWriteSchema = z
         path: ["packClasses"],
       });
     }
-    if (value.consumptionModel === "pack" && (quotaDirected !== 0 || quotaOpen !== 0)) {
+    if (value.consumptionModel === "pack" && packScope === null) {
+      ctx.addIssue({ code: "custom", message: "El bono necesita un tipo de clase compatible", path: ["packScope"] });
+    }
+    if (value.consumptionModel === "pack" && (quotaTotal !== 0 && quotaTotal !== null || quotaDirected !== 0 || quotaOpen !== 0)) {
       ctx.addIssue({
         code: "custom",
         message: "Un bono no tiene cupo periódico",
-        path: ["quotaDirected"],
+        path: ["quotaTotal"],
       });
     }
     if (value.consumptionModel === "pack" && value.billingPeriod !== "one_time") {
@@ -140,19 +167,38 @@ export const tariffWriteSchema = z
         path: ["billingPeriod"],
       });
     }
+    if (usesPeriodicQuota(value.consumptionModel) && (packScope !== null || packClasses !== null)) {
+      ctx.addIssue({ code: "custom", message: "El cupo periódico no lleva configuración de bono", path: ["packScope"] });
+    }
+    if (usesPeriodicQuota(value.consumptionModel) && directedAccess !== "included" && quotaDirected !== 0) {
+      ctx.addIssue({ code: "custom", message: "Un tipo sin cupo incluido debe tener límite cero", path: ["quotaDirected"] });
+    }
+    if (usesPeriodicQuota(value.consumptionModel) && openAccess !== "included" && quotaOpen !== 0) {
+      ctx.addIssue({ code: "custom", message: "Un tipo sin cupo incluido debe tener límite cero", path: ["quotaOpen"] });
+    }
   })
   .transform((value) => ({
     name: value.name,
     consumptionModel: value.consumptionModel,
     billingPeriod: value.billingPeriod,
     priceCents: value.priceCents,
+    quotaTotal: usesPeriodicQuota(value.consumptionModel) ? (value.quotaTotal ?? null) : 0,
     quotaDirected: usesPeriodicQuota(value.consumptionModel)
-      ? value.quotaDirected === undefined
-        ? 0
-        : value.quotaDirected
+      ? (value.directedAccess ?? "included") === "included"
+        ? value.quotaDirected === undefined ? 0 : value.quotaDirected
+        : 0
       : 0,
-    quotaOpen: usesPeriodicQuota(value.consumptionModel) ? (value.quotaOpen === undefined ? 0 : value.quotaOpen) : 0,
+    quotaOpen: usesPeriodicQuota(value.consumptionModel)
+      ? (value.openAccess ?? "included") === "included"
+        ? value.quotaOpen === undefined ? 0 : value.quotaOpen
+        : 0
+      : 0,
     packClasses: value.consumptionModel === "pack" ? (value.packClasses ?? null) : null,
+    directedAccess: usesPeriodicQuota(value.consumptionModel) ? (value.directedAccess ?? "included") : "pack_only",
+    openAccess: usesPeriodicQuota(value.consumptionModel) ? (value.openAccess ?? "included") : "pack_only",
+    directedOverflow: usesPeriodicQuota(value.consumptionModel) ? (value.directedOverflow ?? "pack") : "block",
+    openOverflow: usesPeriodicQuota(value.consumptionModel) ? (value.openOverflow ?? "pack") : "block",
+    packScope: value.consumptionModel === "pack" ? (value.packScope ?? null) : null,
     active: value.active ?? true,
   }));
 
@@ -162,9 +208,16 @@ export const patchTariffSchema = z
     consumptionModel: tariffConsumptionSchema.optional(),
     billingPeriod: tariffBillingSchema.optional(),
     priceCents: storageInteger.min(0, "El precio no puede ser negativo").optional(),
+    quotaTotal: storageInteger.min(0).nullable().optional(),
     quotaDirected: storageInteger.min(0).nullable().optional(),
     quotaOpen: storageInteger.min(0).nullable().optional(),
     packClasses: storageInteger.positive().nullable().optional(),
+    directedAccess: tariffAccessSchema.optional(),
+    openAccess: tariffAccessSchema.optional(),
+    directedOverflow: tariffOverflowSchema.optional(),
+    openOverflow: tariffOverflowSchema.optional(),
+    packScope: packScopeSchema.nullable().optional(),
+    consumptionConfirmation: z.string().optional(),
     active: z.boolean().optional(),
   })
   .refine((value) => Object.keys(value).length > 0, { message: "Nada para actualizar" });
@@ -192,27 +245,35 @@ export const patchMemberSchema = z
 
 export const changeTariffSchema = z.object({
   tariffId: z.string().uuid(),
+  confirmationToken: z.string().optional(),
 });
 
-export const grantCreditsSchema = z.object({
-  quantity: z
-    .number()
-    .int()
-    .min(-2_147_483_648)
-    .max(STORAGE_INT_MAX, "El valor supera el máximo permitido")
-    .refine((value) => value !== 0, { message: "La cantidad no puede ser cero" }),
-  note: z.string().trim().min(1).nullable().optional(),
-});
+const positiveQuantity = storageInteger.positive("La cantidad debe ser mayor que cero");
+export const grantCreditsSchema = z.discriminatedUnion("action", [
+  z.object({ action: z.literal("purchase"), sourceTariffId: z.string().uuid() }),
+  z.object({
+    action: z.literal("add"),
+    quantity: positiveQuantity,
+    scope: packScopeSchema,
+    note: z.string().trim().min(1, "Indicá un motivo para el ajuste"),
+  }),
+  z.object({
+    action: z.literal("correct"),
+    grantId: z.string().uuid(),
+    quantity: positiveQuantity,
+    note: z.string().trim().min(1, "Indicá un motivo para la corrección"),
+  }),
+]);
 
 export const quotaAdjustmentSchema = z.object({
-  kind: classKindSchema,
+  kind: quotaTargetSchema,
   delta: z
     .number()
     .int()
     .min(-2_147_483_648)
     .max(STORAGE_INT_MAX, "El valor supera el máximo permitido")
     .refine((value) => value !== 0, { message: "Indicá cuántas clases" }),
-  note: z.string().trim().min(1).nullable().optional(),
+  note: z.string().trim().min(1, "Indicá un motivo para el ajuste"),
 });
 
 export const resetPasswordSchema = z.object({
